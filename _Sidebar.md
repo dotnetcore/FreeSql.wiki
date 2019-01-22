@@ -12,16 +12,16 @@
         * [批量保存](https://github.com/2881099/FreeSql/wiki/%e4%bf%ae%e6%94%b9#%e6%89%b9%e9%87%8f%e4%bf%9d%e5%ad%98)
         * [更新指定的列](https://github.com/2881099/FreeSql/wiki/%e4%bf%ae%e6%94%b9#%e6%9b%b4%e6%96%b0%e6%8c%87%e5%ae%9a%e5%88%97)
         * [忽略](https://github.com/2881099/FreeSql/wiki/%e4%bf%ae%e6%94%b9#%e4%bf%9d%e5%ad%98%e5%ae%9e%e4%bd%93%ef%bc%8c%e5%bf%bd%e7%95%a5%e4%b8%80%e4%ba%9b%e5%88%97)
-    * 查询
-        * 分页
-        * 单表
-        * 多表
-        * 利用导航属性
-        * 分组聚合
-        * 返回查询的数据
-        * 缓存
-        * 延时加载
-        * 贪婪加载
+    * [查询](https://github.com/2881099/FreeSql/wiki/%e6%9f%a5%e8%af%a2)
+        * [分页](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e9%a1%b5)
+        * [单表](https://github.com/2881099/FreeSql/wiki/%e6%9f%a5%e8%af%a2#%e5%8d%95%e8%a1%a8)
+        * [多表](https://github.com/2881099/FreeSql/wiki/%e5%a4%9a%e8%a1%a8%e6%9f%a5%e8%af%a2)
+        * [利用导航属性](https://github.com/2881099/FreeSql/wiki/%e5%a4%9a%e8%a1%a8%e6%9f%a5%e8%af%a2#%e4%bd%bf%e7%94%a8%e5%af%bc%e8%88%aa%e5%b1%9e%e6%80%a7%e8%81%94%e8%a1%a8)
+        * [分组聚合](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e7%bb%84%e8%81%9a%e5%90%88)
+        * [返回查询的数据](https://github.com/2881099/FreeSql/wiki/%e8%bf%94%e5%9b%9e%e6%9f%a5%e8%af%a2%e7%9a%84%e6%95%b0%e6%8d%ae)
+        * [缓存](https://github.com/2881099/FreeSql/wiki/%e7%bc%93%e5%ad%98)
+        * [延时加载](https://github.com/2881099/FreeSql/wiki/)
+        * [贪婪加载](https://github.com/2881099/FreeSql/wiki/)
 * CodeFirst
     * 实体特性
     * 外部配置实体
@@ -32,6 +32,7 @@
     * 字符串
     * 日期/时间
     * 其他
+* 读写分离
 * API参考
 
 ## 使用指南
