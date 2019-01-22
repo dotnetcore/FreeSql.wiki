@@ -20,8 +20,8 @@
         * [分组聚合](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e7%bb%84%e8%81%9a%e5%90%88)
         * [返回查询的数据](https://github.com/2881099/FreeSql/wiki/%e8%bf%94%e5%9b%9e%e6%9f%a5%e8%af%a2%e7%9a%84%e6%95%b0%e6%8d%ae)
         * [缓存](https://github.com/2881099/FreeSql/wiki/%e7%bc%93%e5%ad%98)
-        * [延时加载](https://github.com/2881099/FreeSql/wiki/)
-        * [贪婪加载](https://github.com/2881099/FreeSql/wiki/)
+        * [延时加载](https://github.com/2881099/FreeSql/wiki/%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd)
+        * [贪婪加载](https://github.com/2881099/FreeSql/wiki/%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
 * CodeFirst
     * 实体特性
     * 外部配置实体
