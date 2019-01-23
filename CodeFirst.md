@@ -136,6 +136,10 @@ fsql.CodeFirst
 ```
 只能在程序初始化执行，否则配置可能不生效。原因：FreeSql在使用实体的初次会缓存，以便提升后续的运行性能，若上段配置代码在缓存之后执行则不能生效。打个比方飞机起飞了，能马上降落吗？
 
+## 参考资料
+
+- [《DbFirst模式开发介绍》](https://github.com/2881099/FreeSql/wiki/DbFirst)
+
 ## 类型映射
 
 | csharp | MySql | SqlServer | PostgreSQL | Oracle | Sqlite |
