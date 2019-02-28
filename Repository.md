@@ -52,10 +52,10 @@ TEntity Insert(TEntity entity);
 Task<TEntity> InsertAsync(TEntity entity);
 ```
 
-于是我们现实了两种仓库层实现：
+于是我们做了两种仓库层实现：
 
-- BaseRepository 采用了 ExecuteInserted 执行；
-- GuidRepository 采用了 ExecuteAffrows 执行（兼容性好）；
+- BaseRepository 采用 ExecuteInserted 执行；
+- GuidRepository 采用 ExecuteAffrows 执行（兼容性好）；
 
 当采用了不支持的数据库时（Sqlite/MySql/Oracle），建议：
 
