@@ -1,0 +1,63 @@
+FreeSql.Repository 作为扩展，现实了通用仓储层功能。与其他规范标准一样，仓储层也有相应的规范定义。FreeSql.Repository 参考 abp vnext 代码，定义和实现基础的仓储层（CURD），应该算比较通用的方法吧。
+
+## 安装
+
+> dotnet add package FreeSql.Repository
+
+## 定义
+
+```csharp
+var fsql = new FreeSql.FreeSqlBuilder()
+    .UseConnectionString(FreeSql.DataType.Sqlite, @"Data Source=|DataDirectory|\document.db;Pooling=true;Max Pool Size=10")
+    .UseLogger(loggerFactory.CreateLogger<IFreeSql>())
+    .UseAutoSyncStructure(true) //自动迁移实体的结构到数据库
+    .Build();
+
+public class Song {
+    [Column(IsIdentity = true)]
+    public int Id { get; set; }
+    public string Title { get; set; }
+}
+```
+
+## 使用方法
+
+1、IFreeSql 的扩展方法；
+
+```csharp
+var curd1 = fsq.GetRepository<Song, int>();
+var curd2 = fsq.GetGuidRepository<Song>();
+```
+
+2、继承现实；
+
+```csharp
+public class SongRepository : BaseRepository<Song, int> {
+    public SongRepository(IFreeSql fsql) : base(fsql) {}
+
+    //在这里增加 CURD 以外的方法
+}
+```
+
+## 兼容问题
+
+FreeSql 支持五种数据库，分别为 MySql/SqlServer/PostgreSQL/Oracle/Sqlite，虽然他们都为关系型数据库，但各自有着独特的技术亮点，有许多亮点是值得我们使用的；
+
+比如 SqlServer 提供的 output inserted 特性，在表使用了自增或数据库定义了默认值的时候，使用它可以快速将 insert 的数据返回。这样的功能如此方便，但并不是每个数据库都支持，已经支持的有 SqlServer、PostgreSQL。FreeSql 在 IInsert 接口定义了 ExecuteInserted 接口，针对其他几种数据库，使用该方法会抛出异常。
+
+BaseRepository 采用了 ExecuteInserted 执行；
+GuidRepository 采用了 ExecuteAffrows 执行（兼容性好）；
+
+当采用了不支持的数据库时（Sqlite/MySql/Oracle），建议如下：
+
+* 使用 uuid 作为主键（即 Guid）；
+* 避免使用数据库的默认值功能；
+* 仓储层实现请使用 GuidRepository；
+
+## 参考资料
+
+- [《学习FreeSql之一：添加数据》](https://github.com/2881099/FreeSql/wiki/%e6%b7%bb%e5%8a%a0)
+- [《学习FreeSql之二：删除数据》](https://github.com/2881099/FreeSql/wiki/%e5%88%a0%e9%99%a4)
+- [《学习FreeSql之三：修改数据》](https://github.com/2881099/FreeSql/wiki/%e4%bf%ae%e6%94%b9)
+- [《学习FreeSql之四：查询数据》](https://github.com/2881099/FreeSql/wiki/%e6%9f%a5%e8%af%a2)
+- [《仓储层Repository》](https://github.com/2881099/FreeSql/wiki/Repository)
