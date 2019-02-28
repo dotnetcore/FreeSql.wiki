@@ -41,12 +41,12 @@ public class SongRepository : BaseRepository<Song, int> {
 
 ## 兼容问题
 
-FreeSql 支持五种数据库，分别为 MySql/SqlServer/PostgreSQL/Oracle/Sqlite，虽然他们都为关系型数据库，但各自有着独特的技术亮点，有许多亮点是值得我们使用的；
+FreeSql 支持五种数据库，分别为 MySql/SqlServer/PostgreSQL/Oracle/Sqlite，虽然他们都为关系型数据库，但各自有着独特的技术亮点，有许多亮点值得我们使用；
 
-比如 SqlServer 提供的 output inserted 特性，在表使用了自增或数据库定义了默认值的时候，使用它可以快速将 insert 的数据返回。这样的功能如此方便，但并不是每个数据库都支持，已经支持的有 SqlServer、PostgreSQL。FreeSql 在 IInsert 接口定义了 ExecuteInserted 接口，针对其他几种数据库，使用该方法会抛出异常。
+比如 SqlServer 提供的 output inserted 特性，在表使用了自增或数据库定义了默认值的时候，使用它可以快速将 insert 的数据返回。PostgreSQL 也有相应的功能，如此方便却不是每个数据库都支持。
 
-BaseRepository 采用了 ExecuteInserted 执行；
-GuidRepository 采用了 ExecuteAffrows 执行（兼容性好）；
+- BaseRepository 采用了 ExecuteInserted 执行；
+- GuidRepository 采用了 ExecuteAffrows 执行（兼容性好）；
 
 当采用了不支持的数据库时（Sqlite/MySql/Oracle），建议如下：
 
