@@ -2,7 +2,7 @@ FreeSql 支持 CodeFirst 迁移结构至数据库，这应该是(O/RM)必须标�
 
 与其他(O/RM)不同FreeSql支持更多的数据库特性，而不只是支持基础的数据类型，这既是优点也是缺点，优点是充分利用数据库特性辅助开发，缺点是切换数据库变得困难。不同程序员的理念可能不太一致，作为功能库FreeSql支持到了极致，至于是否使用是项目组技术衡量的另一个问题。
 
-尽管多种数据库适配逻辑非常复杂，FreeSql始终秉承优化程序开发习惯的原则尽量去现实，中间碰到了一些非技术无法攻克的难题，比如数据库的自定义类型，和实体类本身就是一种冲突，为了减少使用成本，诸如此类的数据库功能没有得到支持。
+尽管多种数据库适配逻辑非常复杂，FreeSql始终秉承优化程序开发习惯的原则尽量去实现，中间碰到了一些非技术无法攻克的难题，比如数据库的自定义类型，和实体类本身就是一种冲突，为了减少使用成本，诸如此类的数据库功能没有得到支持。
 
 ```csharp
 IFreeSql fsql = new FreeSql.FreeSqlBuilder()
@@ -39,7 +39,7 @@ fsql.CodeFirst.IsAutoSyncDataStructure = true;
 
 ### 手工同步实体结构
 
-提供接口方法现实对比实体，与数据库中的变化部分，返回SQL语句。
+提供接口方法实现对比实体，与数据库中的变化部分，返回SQL语句。
 
 ```csharp
 var t1 = mysql.CodeFirst.GetComparisonDDLStatements<Topic>();
@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS `cccddd`.`Topic` (
 ) Engine=InnoDB CHARACTER SET utf8;
 ```
 
-提供接口方法现实同步结构
+提供接口方法实现同步结构
 
 ```csharp
 var t2 = fsql.CodeFirst.SyncStructure<Topic>();

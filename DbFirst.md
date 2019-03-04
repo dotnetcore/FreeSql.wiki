@@ -1,6 +1,6 @@
 FreeSql 同样支持 DbFirst 的开发模式，即先有数据库再有项目，这种传统的开发模式永远不会过时，特别适合老项目仍然在维护，或者数据库重构成本过高的项目。关系型数据库有许多成熟的运维和开发类配套工具，例如我们所关注的ER图工具 PowerdeSigner，使用它可以更直观的查看表之间的关系。除了FreeSql作者同时在维护超过十年的[代码生成器dotnetGen](https://github.com/2881099/dotnetGen_postgresql)项目，它是一款支持超快速开发且高度可控的解决方案，作者非常喜欢 DbFirst 的开发模式，因此在 FreeSql for DbFirst 功能上会有不错的支持。
 
-DbFirst 模式开发主要提供了不同数据库的表结构查询适配，配合模板生成器现实从数据库导入模型到c#代码中。
+DbFirst 模式开发主要提供了不同数据库的表结构查询适配，配合模板生成器实现从数据库导入模型到c#代码中。
 
 ```csharp
 IFreeSql fsql = new FreeSql.FreeSqlBuilder()
@@ -35,7 +35,7 @@ var t2 = fsql.DbFirst.GetTablesByDatabase(fsql.DbFirst.GetDatabases()[0]);
 > 更多模板逐步开发中。。。
 
 ```csharp
-//创建模板生成类现实
+//创建模板生成类实现
 var gen = new FreeSql.Generator.TemplateGenerator();
 gen.Build(fsql.DbFirst, 
     @"C:\Users\28810\Desktop\github\FreeSql\Templates\MySql\simple-entity",  //模板目录（事先下载）
