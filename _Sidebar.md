@@ -36,6 +36,7 @@
     * [其他](https://github.com/2881099/FreeSql/wiki/%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0#%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0%e5%85%a8%e8%a7%88)
 * [事务](https://github.com/2881099/FreeSql/wiki/%e4%ba%8b%e5%8a%a1)
 * [读写分离](https://github.com/2881099/FreeSql/wiki/%e8%af%bb%e5%86%99%e5%88%86%e7%a6%bb)
+* [分区分表](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e5%8c%ba%e5%88%86%e8%a1%a8)
 * [性能](https://github.com/2881099/FreeSql/wiki/%e6%80%a7%e8%83%bd)
 * API参考
 

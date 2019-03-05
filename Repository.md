@@ -58,6 +58,18 @@ var topicRepository = fsql.GetGuidRepository<Topic>(a => a.UserId == 1);
 * 在查询/修改/删除时附加此条件，从而达到不会修改其他用户的数据；
 * 在添加时，使用表达式验证数据的合法性，若不合法则抛出异常；
 
+## 分表与分库
+
+FreeSql 提供 AsTable 分表的基础方法，GuidRepository 作为分存式仓储将实现了分表与分库（不支持跨服务器分库）的封装。
+
+```csharp
+var logRepository = fsql.GetGuidRepository<Log>(null, oldname => $"{oldname}_{DateTime.Now.ToString("YYYYMM")}");
+```
+
+上面我们得到一个日志仓储按年月分表，使用它 CURD 最终会操作 Log_201903 表。
+
+注意：不能使用 CodeFirst 迁移分表，开发环境时仍然可以迁移 Log 表。
+
 ## 兼容问题
 
 FreeSql 支持五种数据库，分别为 MySql/SqlServer/PostgreSQL/Oracle/Sqlite，虽然他们都为关系型数据库，但各自有着独特的技术亮点，有许多亮点值得我们使用；
@@ -88,4 +100,4 @@ Task<TEntity> InsertAsync(TEntity entity);
 - [《学习FreeSql之二：删除数据》](https://github.com/2881099/FreeSql/wiki/%e5%88%a0%e9%99%a4)
 - [《学习FreeSql之三：修改数据》](https://github.com/2881099/FreeSql/wiki/%e4%bf%ae%e6%94%b9)
 - [《学习FreeSql之四：查询数据》](https://github.com/2881099/FreeSql/wiki/%e6%9f%a5%e8%af%a2)
-- [《仓储层Repository》](https://github.com/2881099/FreeSql/wiki/Repository)
+- [《分区、分表、分库》](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e5%8c%ba%e5%88%86%e8%a1%a8)
