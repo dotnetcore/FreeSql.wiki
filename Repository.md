@@ -39,6 +39,31 @@ public class SongRepository : BaseRepository<Song, int> {
 }
 ```
 
+3、Autofac 注入；
+
+```csharp
+public IServiceProvider ConfigureServices(IServiceCollection services) {
+
+    services.AddSingleton<IFreeSql>(fsql);
+    services.AddMvc();
+
+    var builder = new ContainerBuilder();
+
+    builder.RegisterFreeGuidRepository<Song>(null, null);
+
+    builder.Populate(services);
+    var container = builder.Build();
+
+    return new AutofacServiceProvider(container);
+}
+
+//在控制器使用
+public SongsController(GuidRepository<Song> repos1, GuidRepository<xxxx> repos2) {
+}
+```
+
+> Autofac 注入方式实现了全局【过滤与验证】、【分表分库】的设定，方便租户功能的设计；
+
 ## 过滤与验证
 
 假设我们有User(用户)、Topic(主题)两个实体，在领域类中定义了两个仓储：
@@ -72,6 +97,8 @@ var logRepository = fsql.GetGuidRepository<Log>(null, oldname => $"{oldname}_{Da
 
 * 不能使用 CodeFirst 迁移分表，开发环境时仍然可以迁移 Log 表；
 * 不可在分表分库的实体类型中使用《延时加载》；
+
+##
 
 ## 兼容问题
 
