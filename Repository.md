@@ -68,7 +68,10 @@ var logRepository = fsql.GetGuidRepository<Log>(null, oldname => $"{oldname}_{Da
 
 上面我们得到一个日志仓储按年月分表，使用它 CURD 最终会操作 Log_201903 表。
 
-注意：不能使用 CodeFirst 迁移分表，开发环境时仍然可以迁移 Log 表。
+注意事项：
+
+* 不能使用 CodeFirst 迁移分表，开发环境时仍然可以迁移 Log 表；
+* 《延时加载》功能不可用；
 
 ## 兼容问题
 
@@ -100,5 +103,7 @@ Task<TEntity> InsertAsync(TEntity entity);
 - [《学习FreeSql之二：删除数据》](https://github.com/2881099/FreeSql/wiki/%e5%88%a0%e9%99%a4)
 - [《学习FreeSql之三：修改数据》](https://github.com/2881099/FreeSql/wiki/%e4%bf%ae%e6%94%b9)
 - [《学习FreeSql之四：查询数据》](https://github.com/2881099/FreeSql/wiki/%e6%9f%a5%e8%af%a2)
+- [《优化之：延时加载》](https://github.com/2881099/FreeSql/wiki/%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd)
+- [《优化之：贪婪加载》](https://github.com/2881099/FreeSql/wiki/%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
 - [《分区、分表、分库》](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e5%8c%ba%e5%88%86%e8%a1%a8)
 - [《租户》](https://github.com/2881099/FreeSql/wiki/%e7%a7%9f%e6%88%b7)
