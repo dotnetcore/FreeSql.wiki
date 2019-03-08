@@ -36,6 +36,7 @@ FreeSql是一个功能强大的NETStandard库，用于对象关系映射程序(O
         * [缓存](https://github.com/2881099/FreeSql/wiki/%e7%bc%93%e5%ad%98)
         * [延时加载](https://github.com/2881099/FreeSql/wiki/%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd)
         * [贪婪加载](https://github.com/2881099/FreeSql/wiki/%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
+    * [仓储层Repository](https://github.com/2881099/FreeSql/wiki/Repository)
 * [CodeFirst](https://github.com/2881099/FreeSql/wiki/CodeFirst)
     * [实体特性](https://github.com/2881099/FreeSql/wiki/CodeFirst#%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
     * [外部配置实体](https://github.com/2881099/FreeSql/wiki/CodeFirst#%e5%a4%96%e9%83%a8%e9%85%8d%e7%bd%ae%e5%ae%9e%e4%bd%93)
@@ -49,6 +50,8 @@ FreeSql是一个功能强大的NETStandard库，用于对象关系映射程序(O
     * [其他](https://github.com/2881099/FreeSql/wiki/%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0#%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0%e5%85%a8%e8%a7%88)
 * [事务](https://github.com/2881099/FreeSql/wiki/%e4%ba%8b%e5%8a%a1)
 * [读写分离](https://github.com/2881099/FreeSql/wiki/%e8%af%bb%e5%86%99%e5%88%86%e7%a6%bb)
+* [分区分表](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e5%8c%ba%e5%88%86%e8%a1%a8)
+* [租户](https://github.com/2881099/FreeSql/wiki/tenant)
 * [性能](https://github.com/2881099/FreeSql/wiki/%e6%80%a7%e8%83%bd)
 * API参考
 
