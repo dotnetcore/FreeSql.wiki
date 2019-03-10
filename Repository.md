@@ -49,7 +49,8 @@ public IServiceProvider ConfigureServices(IServiceCollection services) {
 
     var builder = new ContainerBuilder();
 
-    builder.RegisterFreeGuidRepository<Song>(null, null);
+    //这里示范全局过滤的仓储类注入，如果实体中不存在 Title 属性，则条件不生效
+    builder.RegisterFreeRepositoryAddFilter<Song>(() => a => a.Title == DateTime.Now.ToString() + System.Threading.Thread.CurrentThread.ManagedThreadId);
 
     builder.Populate(services);
     var container = builder.Build();
@@ -62,7 +63,7 @@ public SongsController(GuidRepository<Song> repos1, GuidRepository<xxxx> repos2)
 }
 ```
 
-> Autofac 注入方式实现了全局【过滤与验证】、【分表分库】的设定，方便租户功能的设计；
+> Autofac 注入方式实现了全局【过滤与验证】的设定，方便租户功能的设计；
 
 ## 过滤与验证
 
