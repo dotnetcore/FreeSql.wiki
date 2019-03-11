@@ -138,7 +138,9 @@ fsql.CodeFirst
 
 ## 从数据库导入主键、自增
 
-从数据库导入主键、自增信息，适用 DbFirst 模式，无须在实体类型上设置 [Column(IsPrimary)] 或者 ConfigEntity。
+可以解决，数据库有主键 + 自增，实体层没有配置对应的特性；
+
+从数据库导入主键、自增信息，适用 DbFirst 模式，无须在实体类型上设置 [Column(IsPrimary)] 或者 ConfigEntity；
 
 ```csharp
 fsql.CodeFirst.IsConfigEntityFromDbFirst = true;
