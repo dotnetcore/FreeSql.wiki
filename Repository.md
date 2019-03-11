@@ -49,7 +49,7 @@ public IServiceProvider ConfigureServices(IServiceCollection services) {
 
     var builder = new ContainerBuilder();
 
-    //这里示范全局过滤的仓储类注入，如果实体中不存在 Title 属性，则条件不生效
+    //示范全局过滤的仓储类注入，如果实体中不存在 Title 属性，则条件不生效
     builder.RegisterFreeRepositoryAddFilter<Song>(() => a => a.Title == DateTime.Now.ToString() + System.Threading.Thread.CurrentThread.ManagedThreadId);
 
     builder.Populate(services);
