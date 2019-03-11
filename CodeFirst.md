@@ -134,7 +134,17 @@ fsql.CodeFirst
         a.Property(b => b.name).DbType("varchar(100)").IsNullable(true);
     });
 ```
-只能在程序初始化执行，否则配置可能不生效。原因：FreeSql在使用实体的初次会缓存，以便提升后续的运行性能，若上段配置代码在缓存之后执行则不能生效。打个比方飞机起飞了，能马上降落吗？
+最好能在程序初始化执行，并且这段配置最好只执行一次，避免性能损耗。
+
+## 从数据库导入主键、自增
+
+从数据库导入主键、自增信息，适用 DbFirst 模式，无须在实体类型上设置 [Column(IsPrimary)] 或者 ConfigEntity。
+
+```csharp
+fsql.CodeFirst.IsConfigEntityFromDbFirst = true;
+```
+
+此功能目前可用于 mysql/sqlserver/postgresql。
 
 ## 参考资料
 
