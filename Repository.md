@@ -43,64 +43,26 @@ public class SongRepository : BaseRepository<Song, int> {
 
 ```csharp
 public IServiceProvider ConfigureServices(IServiceCollection services) {
-
     services.AddSingleton<IFreeSql>(fsql);
     services.AddMvc();
 
     var builder = new ContainerBuilder();
 
-    //示范全局过滤的仓储类注入，如果实体中不存在 Title 属性，则条件不生效
-    builder.RegisterFreeRepository(filter => 
-        filter.Apply<Song>("test", a => a.Title == DateTime.Now.ToString() + Thread.CurrentThread.ManagedThreadId)
-    );
+    builder.RegisterFreeRepository();
 
     builder.Populate(services);
     var container = builder.Build();
     return new AutofacServiceProvider(container);
 }
 
-public class xxxx {
-    public int Id { get; set; }
-}
-public class Song {
-    [Column(IsIdentity = true)]
-    public int Id { get; set; }
-    public string Title { get; set; }
-}
 //在控制器使用
-public SongsController(GuidRepository<Song> repos1, GuidRepository<xxxx> repos2) {
+public SongsController(GuidRepository<Song> repos1) {
 }
 ```
 
 > Autofac 注入方式实现了全局【过滤与验证】的设定，方便租户功能的设计；
 
-第一次请求：
-
-repos1.Select.ToSql()
-> "SELECT a."Id", a."Title" \r\nFROM "Song" a \r\nWHERE (a."Title" = strftime('%Y-%m-%d %H:%M.%f',datetime(current_timestamp,'localtime')) || 21)"
-
-repos2.Select.ToSql()
->"SELECT a."Id" \r\nFROM "xxxx" a"
-
-第二次请求：
-
-repos1.Select.ToSql()
->"SELECT a."Id", a."Title" \r\nFROM "Song" a \r\nWHERE (a."Title" = strftime('%Y-%m-%d %H:%M.%f',datetime(current_timestamp,'localtime')) || 4)"
-
-repos2.Select.ToSql()
->"SELECT a."Id" \r\nFROM "xxxx" a"
-
-//禁用过滤器
-repos1.DataFilter.Disable("test")
-
-repos1.Select.ToSql()
-> "SELECT a."Id", a."Title" \r\nFROM "Song" a"
-
-1、注入的变量值在使用时有了动态变化，每次获取时都是新的（Thread.CurrentThread.ManagedThreadId）；
-
-2、设定的全局过滤，若某实体不存在表达式函数中的字段时，不会生效（如上xxxx不存在Title）；
-
-3、使用 DataFilter.Disable("test") 可临时关闭过滤器的效果，使用 DataFilter.Enable("test") 可重新开启；
+更多资料：[《过滤器、全局过滤器》](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8)
 
 ## 过滤与验证
 
@@ -136,8 +98,6 @@ var logRepository = fsql.GetGuidRepository<Log>(null, oldname => $"{oldname}_{Da
 * 不能使用 CodeFirst 迁移分表，开发环境时仍然可以迁移 Log 表；
 * 不可在分表分库的实体类型中使用《延时加载》；
 
-##
-
 ## 兼容问题
 
 FreeSql 支持五种数据库，分别为 MySql/SqlServer/PostgreSQL/Oracle/Sqlite，虽然他们都为关系型数据库，但各自有着独特的技术亮点，有许多亮点值得我们使用；
@@ -172,3 +132,4 @@ Task<TEntity> InsertAsync(TEntity entity);
 - [《优化之：贪婪加载》](https://github.com/2881099/FreeSql/wiki/%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
 - [《分区、分表、分库》](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e5%8c%ba%e5%88%86%e8%a1%a8)
 - [《租户》](https://github.com/2881099/FreeSql/wiki/%e7%a7%9f%e6%88%b7)
+- [《过滤器、全局过滤器》](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8)
