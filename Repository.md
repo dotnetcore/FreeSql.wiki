@@ -122,6 +122,24 @@ Task<TEntity> InsertAsync(TEntity entity);
 * 避免使用数据库的默认值功能；
 * 仓储层实现请使用 GuidRepository；
 
+## UnitOfWork
+
+UnitOfWork 可将多个仓储放在一个单元管理执行，最终通用 Commit 执行所有操作，内部采用了数据库事务；
+
+```csharp
+using (var uow = fsql.CreateUnitOfWork()) {
+    var songRepos = uow.GetRepository<Song>();
+    var userRepos = uow.GetRepository<User>();
+
+    //上面两个仓储，由同一UnitOfWork uow 创建
+    //在此执行仓储操作
+    
+    //这里不受异步方便影响
+
+    uow.Commit();
+}
+```
+
 ## 参考资料
 
 - [《学习FreeSql之一：添加数据》](https://github.com/2881099/FreeSql/wiki/%e6%b7%bb%e5%8a%a0)
@@ -133,3 +151,4 @@ Task<TEntity> InsertAsync(TEntity entity);
 - [《分区、分表、分库》](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e5%8c%ba%e5%88%86%e8%a1%a8)
 - [《租户》](https://github.com/2881099/FreeSql/wiki/%e7%a7%9f%e6%88%b7)
 - [《过滤器、全局过滤器》](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8)
+- [《UnitOfWork》](https://github.com/2881099/FreeSql/wiki/%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83)
