@@ -39,6 +39,7 @@ FreeSql是一个功能强大的NETStandard库，用于对象关系映射程序(O
     * [仓储层Repository](https://github.com/2881099/FreeSql/wiki/Repository)
         * [过滤器](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8)
         * [UnitOfWork](https://github.com/2881099/FreeSql/wiki/%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83)
+    * [《DbContext》](https://github.com/2881099/FreeSql/wiki/DbContext)
 * [CodeFirst](https://github.com/2881099/FreeSql/wiki/CodeFirst)
     * [实体特性](https://github.com/2881099/FreeSql/wiki/CodeFirst#%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
     * [外部配置实体](https://github.com/2881099/FreeSql/wiki/CodeFirst#%e5%a4%96%e9%83%a8%e9%85%8d%e7%bd%ae%e5%ae%9e%e4%bd%93)
