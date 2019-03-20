@@ -90,10 +90,11 @@ OnConfiguring > AddFreeDbContext
 
 ## 说明
 
-- DbContext 内第一个添加、删除、或修改的操作，会开启事务；
+- DbContext 内第一个添加、删除、或修改的操作，会开启事务，如果只做查询不会打开事务；
 - DbContext 内所有操作，使用同一个事务；
 - 可多次执行 SaveChanges 方法，执行完后事务销毁，直到下一次事务开启；
-- DbContext 每个实例是独立的，事务支持异步方法；
+- 每个 DbContext 实例的事务是独立的；
+- 事务支持异步方法；
 
 ## 参考资料
 
