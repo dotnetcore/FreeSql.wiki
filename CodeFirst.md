@@ -146,7 +146,7 @@ fsql.CodeFirst
 fsql.CodeFirst.IsConfigEntityFromDbFirst = true;
 ```
 
-此功能目前可用于 mysql/sqlserver/postgresql。
+此功能目前可用于 mysql/sqlserver/postgresql/oracle。
 
 ## 参考资料
 
