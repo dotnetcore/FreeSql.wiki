@@ -148,6 +148,35 @@ fsql.CodeFirst.IsConfigEntityFromDbFirst = true;
 
 此功能目前可用于 mysql/sqlserver/postgresql/oracle。
 
+## 自定义特性
+
+以下的示例代码，FreeSql 使用 EFCore 的实体特性。
+
+```csharp
+fsql.CodeFirst.ConfigEntity<ModelAopConfigEntity>(a => a.Property(b => b.pkid).IsPrimary(true));
+
+fsql.Aop.ConfigEntity = (s, e) => {
+  var attr = e.EntityType.GetCustomAttributes(typeof(System.ComponentModel.DataAnnotations.Schema.TableAttribute), false).FirstOrDefault() as System.ComponentModel.DataAnnotations.Schema.TableAttribute;
+  if (attr != null)
+    e.ModifyResult.Name = attr.Name;
+};
+fsql.Aop.ConfigEntityProperty = (s, e) => {
+  if (e.Property.GetCustomAttributes(typeof(System.ComponentModel.DataAnnotations.KeyAttribute), false).Any())
+    e.ModifyResult.IsPrimary = true;
+};
+
+[System.ComponentModel.DataAnnotations.Schema.Table("xxx")]
+class ModelAopConfigEntity {
+  [System.ComponentModel.DataAnnotations.Key]
+  [Column(IsPrimary = false)]
+  public int pkid { get; set; }
+}
+```
+
+## 优先级
+
+实体特性 > FluentAPI > Aop
+
 ## 参考资料
 
 - [《DbFirst模式开发介绍》](https://github.com/2881099/FreeSql/wiki/DbFirst)
