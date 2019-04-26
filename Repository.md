@@ -39,20 +39,18 @@ public class SongRepository : BaseRepository<Song, int> {
 }
 ```
 
-3、Autofac 注入；
+3、依赖注入；
 
 ```csharp
-public IServiceProvider ConfigureServices(IServiceCollection services) {
-    services.AddSingleton<IFreeSql>(fsql);
-    services.AddMvc();
-
-    var builder = new ContainerBuilder();
-
-    builder.RegisterFreeRepository();
-
-    builder.Populate(services);
-    var container = builder.Build();
-    return new AutofacServiceProvider(container);
+public void ConfigureServices(IServiceCollection services) {
+    
+    services.AddSingleton<IFreeSql>(Fsql);
+    services.AddFreeRepository(filter => filter
+        .Apply<ISoftDelete>("SoftDelete", a => a.IsDeleted == false)
+        .Apply<ITenant>("Tenant", a => a.TenantId == 1)
+        ,
+        this.GetType().Assembly
+    );
 }
 
 //在控制器使用
@@ -60,7 +58,7 @@ public SongsController(GuidRepository<Song> repos1) {
 }
 ```
 
-> Autofac 注入方式实现了全局【过滤与验证】的设定，方便租户功能的设计；
+> 依赖注入的方式可实现全局【过滤与验证】的设定，方便租户功能的设计；
 
 更多资料：[《过滤器、全局过滤器》](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8)
 
