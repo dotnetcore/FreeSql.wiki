@@ -16,7 +16,7 @@ fsql.CodeFirst
 
 最好在程序初始化执行，并且这段配置最好只执行一次，避免性能损耗。
 
-FluentApi 的命名与特性保持一致，有关说明请移步参考：[《实体特性》](https://github.com/2881099/FreeSql/wiki/%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
+FluentApi 的命名与特性保持一致，有关说明请移步参考：[《实体特性说明》](https://github.com/2881099/FreeSql/wiki/%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
 
 ## 优先级
 
