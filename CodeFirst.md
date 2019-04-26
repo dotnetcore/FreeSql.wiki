@@ -11,6 +11,16 @@ IFreeSql fsql = new FreeSql.FreeSqlBuilder()
     .Build();
 ```
 
+- [《实体特性说明》](https://github.com/2881099/FreeSql/wiki/%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
+
+- [《FluentApi，享受纯净实体类》](https://github.com/2881099/FreeSql/wiki/FluentApi)
+
+- [《从数据库导入特性，懒人专利》](https://github.com/2881099/FreeSql/wiki/%e4%bb%8e%e6%95%b0%e6%8d%ae%e5%ba%93%e5%af%bc%e5%85%a5%e7%89%b9%e6%80%a7)
+
+- [《Aop自定义特性，与其他 ORM 共用特性》](https://github.com/2881099/FreeSql/wiki/%e8%87%aa%e5%ae%9a%e4%b9%89%e7%89%b9%e6%80%a7)
+
+- [《类型映射，一览便知》](https://github.com/2881099/FreeSql/wiki/%e7%b1%bb%e5%9e%8b%e6%98%a0%e5%b0%84)
+
 ## 迁移结构
 
 | 实体＆表对比 | 添加 | 改名 | 删除 |
@@ -119,125 +129,6 @@ public string Title { get; set; }
 ALTER TABLE `cccddd`.`Topic2` CHANGE COLUMN `Title2` `Title` VARCHAR(255);
 ```
 
-## 外部配置实体
-
-```csharp
-fsql.CodeFirst
-    .ConfigEntity<TestFluenttb1>(a => {
-        a.Name("xxdkdkdk1").SelectFilter("a.Id22 > 0");
-        a.Property(b => b.Id).Name("Id22").IsIdentity(true);
-        a.Property(b => b.name).DbType("varchar(100)").IsNullable(true);
-    })
-    .ConfigEntity<TestFluenttb2>(a => {
-        a.Name("xxdkdkdk2").SelectFilter("a.Idx > 0");
-        a.Property(b => b.Id).Name("Id22").IsIdentity(true);
-        a.Property(b => b.name).DbType("varchar(100)").IsNullable(true);
-    });
-```
-最好能在程序初始化执行，并且这段配置最好只执行一次，避免性能损耗。
-
-## 从数据库导入主键、自增
-
-可以解决，数据库有主键 + 自增，实体层没有配置对应的特性；
-
-从数据库导入主键、自增信息，适用 DbFirst 模式，无须在实体类型上设置 [Column(IsPrimary)] 或者 ConfigEntity；
-
-```csharp
-fsql.CodeFirst.IsConfigEntityFromDbFirst = true;
-```
-
-此功能目前可用于 mysql/sqlserver/postgresql/oracle。
-
-## 自定义特性
-
-以下的示例代码，FreeSql 使用 EFCore 的实体特性。
-
-```csharp
-fsql.CodeFirst.ConfigEntity<ModelAopConfigEntity>(a => a.Property(b => b.pkid).IsPrimary(true));
-
-fsql.Aop.ConfigEntity = (s, e) => {
-  var attr = e.EntityType.GetCustomAttributes(typeof(System.ComponentModel.DataAnnotations.Schema.TableAttribute), false).FirstOrDefault() as System.ComponentModel.DataAnnotations.Schema.TableAttribute;
-  if (attr != null)
-    e.ModifyResult.Name = attr.Name;
-};
-fsql.Aop.ConfigEntityProperty = (s, e) => {
-  if (e.Property.GetCustomAttributes(typeof(System.ComponentModel.DataAnnotations.KeyAttribute), false).Any())
-    e.ModifyResult.IsPrimary = true;
-};
-
-[System.ComponentModel.DataAnnotations.Schema.Table("xxx")]
-class ModelAopConfigEntity {
-  [System.ComponentModel.DataAnnotations.Key]
-  [Column(IsPrimary = false)]
-  public int pkid { get; set; }
-}
-```
-
-## 优先级
-
-实体特性 > FluentAPI > Aop
-
 ## 参考资料
 
 - [《DbFirst模式开发介绍》](https://github.com/2881099/FreeSql/wiki/DbFirst)
-
-## 类型映射
-
-| csharp | MySql | SqlServer | PostgreSQL | Oracle | Sqlite |
-| - | - | - | - | - | - |
-| bool \| bool? | bit(1) | bit | bool | number(1) | boolean |
-| sbyte \| sbyte? | tinyint(3) | smallint | int2 | number(4) | smallint |
-| short \| short? | smallint(6) | smallint | int2 | number(6) | smallint |
-| int \| int? | int(11) | int | int4 | number(11) | integer |
-| long \| long? | bigint(20) | bigint | int8 | number(21) | integer |
-| byte \| byte? | tinyint(3) unsigned | tinyint | int2 | number(3) | int2 |
-| ushort \| ushort? | smallint(5) unsigned | int | int4 | number(5) | unsigned |
-| uint \| uint? | int(10) unsigned | bigint | int8 | number(10) | decimal(10,0) |
-| ulong \| ulong? | bigint(20) unsigned | decimal(20,0) | numeric(20,0) | number(20) | decimal(21,0) |
-| double \| double? | double | float | float8 | float(126) | double |
-| float \| float? | float | real | float4 | float(63) | float |
-| decimal \| decimal? | decimal(10,2) | decimal(10,2) | numeric(10,2) | number(10,2) | decimal(10,2) |
-| Guid \| Guid? | char(36) | uniqueidentifier | uuid | char(36 CHAR) | character(36) |
-| TimeSpan \| TimeSpan? | time | time | time | interval day(2) to second(6) | bigint |
-| DateTime \| DateTime? | datetime | datetime | timestamp | timestamp(6) | datetime |
-| DateTimeOffset \| DateTimeOffset? | - | - | datetimeoffset | timestamp(6) with local time zone | - |
-| Enum \| Enum? | enum | int | int4 | number(16) | mediumint |
-| FlagsEnum \| FlagsEnum? | set | bigint | int8 | number(32) | bigint |
-| byte[] | varbinary(255) | varbinary(255) | bytea | blob | blob |
-| string | varchar(255) | nvarchar(255) | varchar(255) | nvarchar2(255) | nvarchar(255) |
-| MygisPoint | point | - | - | - | - |
-| MygisLineString | linestring | - | - | - | - |
-| MygisPolygon | polygon | - | - | - | - |
-| MygisMultiPoint | multipoint | - | - | - | - |
-| MygisMultiLineString | multilinestring | - | - | - | - |
-| MygisMultiPolygon | multipolygon | - | - | - | - |
-| BitArray | - | - | varbit(64) | - | - |
-| NpgsqlPoint \| NpgsqlPoint? | - | - | point | - | - |
-| NpgsqlLine \| NpgsqlLine? | - | - | line | - | - |
-| NpgsqlLSeg \| NpgsqlLSeg? | - | - | lseg | - | - |
-| NpgsqlBox \| NpgsqlBox? | - | - | box | - | - |
-| NpgsqlPath \| NpgsqlPath? | - | - | path | - | - |
-| NpgsqlPolygon \| NpgsqlPolygon? | - | - | polygon | - | - |
-| NpgsqlCircle \| NpgsqlCircle? | - | - | circle | - | - |
-| (IPAddress Address, int Subnet) \| (IPAddress Address, int Subnet)? | - | - | cidr | - | - |
-| IPAddress | - | - | inet | - | - |
-| PhysicalAddress | - | - | macaddr | - | - |
-| NpgsqlRange\<int\> \| NpgsqlRange\<int\>? | - | - | int4range | - | - |
-| NpgsqlRange\<long\> \| NpgsqlRange\<long\>? | - | - | int8range | - | - |
-| NpgsqlRange\<decimal\> \| NpgsqlRange\<decimal\>? | - | - | numrange | - | - |
-| NpgsqlRange\<DateTime\> \| NpgsqlRange\<DateTime\>? | - | - | tsrange | - | - |
-| PostgisPoint | - | - | geometry | - | - |
-| PostgisLineString | - | - | geometry | - | - |
-| PostgisPolygon | - | - | geometry | - | - |
-| PostgisMultiPoint | - | - | geometry | - | - |
-| PostgisMultiLineString | - | - | geometry | - | - |
-| PostgisMultiPolygon | - | - | geometry | - | - |
-| PostgisGeometry | - | - | geometry | - | - |
-| PostgisGeometryCollection | - | - | geometry | - | - |
-| Dictionary\<string, string\> | - | - | hstore | - | - |
-| JToken | - | - | jsonb | - | - |
-| JObject | - | - | jsonb | - | - |
-| JArray | - | - | jsonb | - | - |
-| 数组 | - | - | 以上所有类型都支持 | - | - |
-
-> 以上类型和长度是默认值，可手工设置，如 string 属性可指定 [Column(DbType = "varchar(max)")]
