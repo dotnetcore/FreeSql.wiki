@@ -21,6 +21,8 @@ IFreeSql fsql = new FreeSql.FreeSqlBuilder()
 
 - [《类型映射，一览便知》](https://github.com/2881099/FreeSql/wiki/%e7%b1%bb%e5%9e%8b%e6%98%a0%e5%b0%84)
 
+- [《导航关系配置》](https://github.com/2881099/FreeSql/wiki/%e5%ae%9e%e4%bd%93%e5%85%b3%e7%b3%bb)
+
 ## 迁移结构
 
 | 实体＆表对比 | 添加 | 改名 | 删除 |
