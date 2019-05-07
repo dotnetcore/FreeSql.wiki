@@ -71,7 +71,7 @@ var userRepository = fsql.GetGuidRepository<User>();
 var topicRepository = fsql.GetGuidRepository<Topic>();
 ```
 
-在开发过程中，总是担心 topicRepository 的数据安全问题，即有可能查询或操作到其他用户的主题。因此我们在v0.0.7版本进行了改进，增加了 filter lambad 表达式参数。
+在开发过程中，总是担心 topicRepository 的数据安全问题，即有可能查询或操作到其他用户的主题。因此我们在v0.0.7版本进行了改进，增加了 filter lambda 表达式参数。
 
 ```csharp
 var userRepository = fsql.GetGuidRepository<User>(a => a.Id == 1);

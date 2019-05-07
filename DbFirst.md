@@ -19,7 +19,7 @@ var t1 = fsql.DbFirst.GetDatabases();
 
 ```csharp
 var t2 = fsql.DbFirst.GetTablesByDatabase(fsql.DbFirst.GetDatabases()[0]);
-//返回包括表、列详情、主键、唯一键、索引、外键
+//返回包括表、列详情、主键、唯一键、索引、外键、备注等等
 ```
 
 ## 生成器
