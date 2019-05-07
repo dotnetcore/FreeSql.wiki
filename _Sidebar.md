@@ -22,6 +22,7 @@
         * [缓存](https://github.com/2881099/FreeSql/wiki/%e7%bc%93%e5%ad%98)
         * [延时加载](https://github.com/2881099/FreeSql/wiki/%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd)
         * [贪婪加载](https://github.com/2881099/FreeSql/wiki/%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
+        * [LinqToSql](https://github.com/2881099/FreeSql/wiki/LinqToSql)
     * [仓储层Repository](https://github.com/2881099/FreeSql/wiki/Repository)
         * [过滤器](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8)
         * [UnitOfWork](https://github.com/2881099/FreeSql/wiki/%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83)
