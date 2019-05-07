@@ -49,7 +49,7 @@ var t1 = (
         a.id,
         a.name,
         testsub = new {
-        time = a.age > 10 ? "大于" : "小于或等于"
+            time = a.age > 10 ? "大于" : "小于或等于"
         }
     }
 ).ToList();
