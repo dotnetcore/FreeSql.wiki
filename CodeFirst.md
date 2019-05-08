@@ -104,7 +104,7 @@ class Topic2 {
 ALTER TABLE `cccddd`.`Topic` RENAME TO `cccddd`.`Topic2`;
 ```
 
-修改字段类型，把 Id 类型改为 uint，Title 类型改为 varchar(128)。
+修改字段类型，把 Title 类型改为 varchar(128)。
 ```csharp
 [Column(DbType = "varchar(128)")]
 public string Title { get; set; }
