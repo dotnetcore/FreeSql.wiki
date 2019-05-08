@@ -105,15 +105,12 @@ ALTER TABLE `cccddd`.`Topic` RENAME TO `cccddd`.`Topic2`;
 ```
 
 修改字段类型，把 Id 类型改为 uint，Title 类型改为 varchar(128)。
-```sql
-ALTER TABLE `cccddd`.`Topic2` MODIFY `Id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT;
-```
 ```csharp
 [Column(DbType = "varchar(128)")]
 public string Title { get; set; }
 ```
 ```sql
-ALTER TABLE `cccddd`.`Topic2` MODIFY `Title2` VARCHAR(128);
+ALTER TABLE `cccddd`.`Topic2` MODIFY `Title` VARCHAR(128);
 ```
 
 指定属性的字段名，这样指定后，修改实体的属性名不影响数据库对应的列。
