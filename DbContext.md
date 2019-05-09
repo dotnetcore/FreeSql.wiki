@@ -1,7 +1,5 @@
 FreeSql.DbContext 实现类似 EFCore 使用方法，跟踪对象状态，最终通过 SaveChanges 方法提交事务。
 
-目前是第二个初版，已实现状态跟踪保存（导航属性的跟踪暂时不支持）。
-
 ## 安装
 
 > dotnet add package FreeSql.DbContext
