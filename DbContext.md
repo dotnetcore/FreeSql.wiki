@@ -8,6 +8,17 @@ FreeSql.DbContext 实现类似 EFCore 使用方法，跟踪对象状态，最终
 
 ## 如何使用
 
+0、通用方法，为啥是0？？？
+
+using (var ctx = fsql.CreateDbContext()) {
+    //var db1 = ctx.Set<Song>();
+    //var db2 = ctx.Set<Tag>();
+
+    var item = new Song { };
+    ctx.Add(item);
+    ctx.SaveChanges();
+}
+
 1、在 OnConfiguring 方法上配置与 IFreeSql 关联
 
 ```csharp
