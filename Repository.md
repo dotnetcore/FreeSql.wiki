@@ -149,5 +149,6 @@ using (var uow = fsql.CreateUnitOfWork()) {
 - [《分区、分表、分库》](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e5%8c%ba%e5%88%86%e8%a1%a8)
 - [《租户》](https://github.com/2881099/FreeSql/wiki/%e7%a7%9f%e6%88%b7)
 - [《过滤器、全局过滤器》](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8)
+- [《AOP》](https://github.com/2881099/FreeSql/wiki/AOP)
 - [《UnitOfWork》](https://github.com/2881099/FreeSql/wiki/%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83)
 - [《DbContext》](https://github.com/2881099/FreeSql/wiki/DbContext)
