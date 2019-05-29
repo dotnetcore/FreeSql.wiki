@@ -1,17 +1,5 @@
 FreeSql是一个功能强大的NETStandard库，用于对象关系映射程序(O/RM)，以便于开发人员能够使用 .NETStandard 对象来处理数据库，不必经常编写大部分数据访问代码。
 
-## 特性
-
-- [x] 支持 CodeFirst 迁移；
-- [x] 支持 DbFirst 从数据库导入实体类，支持三种模板生成器；
-- [x] 采用 ExpressionTree 高性能读取数据；
-- [x] 支持深入的类型映射，比如pgsql的数组类型，堪称匠心制作；
-- [x] 支持丰富的表达式函数；
-- [x] 支持导航属性查询，和延时加载；
-- [x] 支持同步/异步数据库操作方法，丰富多彩的链式查询方法；
-- [x] 支持读写分离、分表分库，租户设计；
-- [x] 支持多种数据库，MySql/SqlServer/PostgreSQL/Oracle/Sqlite；
-
 ## 模型
 
 FreeSql 使用模型执行数据访问，模型由实体类表示数据库表或视图，用于查询和保存数据。
@@ -35,12 +23,13 @@ public class Blog
 
 ## 声明
 
+> dotnet add packages FreeSql.Provider.Sqlite
+
 ```csharp
-var connstr = "Data Source=127.0.0.1;Port=3306;User ID=root;Password=root;" + 
-    "Initial Catalog=cccddd;Charset=utf8;SslMode=none;Max pool size=10";
+var connstr = @"Data Source=|DataDirectory|\db1.db;Attachs=db2.db;Pooling=true;Max Pool Size=10";
 
 IFreeSql fsql = new FreeSql.FreeSqlBuilder()
-    .UseConnectionString(FreeSql.DataType.MySql, connstr)
+    .UseConnectionString(FreeSql.DataType.Sqlite, connstr)
     .UseAutoSyncStructure(true) //自动同步实体结构到数据库
     .Build();
 ```
