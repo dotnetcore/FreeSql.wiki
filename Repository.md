@@ -9,7 +9,6 @@ FreeSql.Repository 作为扩展，现实了通用仓储层功能。与其他规�
 ```csharp
 var fsql = new FreeSql.FreeSqlBuilder()
     .UseConnectionString(FreeSql.DataType.Sqlite, @"Data Source=|DataDirectory|\document.db;Pooling=true;Max Pool Size=10")
-    .UseLogger(loggerFactory.CreateLogger<IFreeSql>())
     .UseAutoSyncStructure(true) //自动迁移实体的结构到数据库
     .Build();
 
