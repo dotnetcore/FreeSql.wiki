@@ -15,7 +15,7 @@ IFreeSql fsql = new FreeSql.FreeSqlBuilder()
 
 - [《FluentApi，享受纯净实体类》](https://github.com/2881099/FreeSql/wiki/FluentApi)
 
-- [《导入数据库特性，懒人专利》](https://github.com/2881099/FreeSql/wiki/%e5%af%bc%e5%85%a5%e6%95%b0%e6%8d%ae%e5%ba%93%e7%89%b9%e6%80%a7%ef%bc%8c%e6%87%92%e4%ba%ba%e4%b8%93%e5%88%a9)
+- [《导入数据库特性，懒人专利》](https://github.com/2881099/FreeSql/wiki/%e5%af%bc%e5%85%a5%e6%95%b0%e6%8d%ae%e5%ba%93%e7%89%b9%e6%80%a7)
 
 - [《Aop自定义特性，与其他 ORM 共用特性》](https://github.com/2881099/FreeSql/wiki/%e8%87%aa%e5%ae%9a%e4%b9%89%e7%89%b9%e6%80%a7)
 
