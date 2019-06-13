@@ -49,6 +49,18 @@ fsql.CodeFirst.IsAutoSyncDataStructure = true;
 
 > 虽然【自动同步实体结构】功能开发非常好用，但是有个坏处，就是数据库后面会很乱，没用的字段可能一大堆，应尽量控制实体或属性命名的修改。
 
+### 禁用迁移
+
+当【实体类】对应的是数据库【视图】或者其他时，可通过 [Table(DisableSyncStructure = true)] 禁用指定的实体迁移操作。
+
+```csharp
+[Table(DisableSyncStructure = true)]
+class ModelDisableSyncStructure {
+    [Column(IsPrimary = false)]
+    public int pkid { get; set; }
+}
+```
+
 ### 手工同步实体结构
 
 提供接口方法实现对比实体，与数据库中的变化部分，返回SQL语句。
