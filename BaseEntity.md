@@ -83,6 +83,7 @@ public class User2 : BaseEntity<User2, Guid, int>
 ## BaseEntity 代码
 
 > dotnet add package FreeSql.Repository
+
 > dotnet add package FreeSql.Provider.Sqlite
 
 ```csharp
