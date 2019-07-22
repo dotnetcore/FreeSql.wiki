@@ -1,6 +1,6 @@
 BaseEntity 是一种极简单的 CodeFirst 开发方式，特别对单表操作时，利用重载节省了每个实体类的重复属性（创建时间、ID等字段），软件删除等功能，进行 crud 操作时不必时常考虑仓储的使用；
 
-## 实体类型
+## 使用
 
 ```csharp
 public class UserGroup : BaseEntity<UserGroup, int>
