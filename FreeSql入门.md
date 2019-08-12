@@ -43,7 +43,7 @@ IFreeSql fsql = new FreeSql.FreeSqlBuilder()
 ## 查询
 
 ```csharp
-var blogs = fsql.Select<Blog>
+var blogs = fsql.Select<Blog>()
     .Where(b => b.Rating > 3)
     .OrderBy(b => b.Url)
     .Skip(100)
