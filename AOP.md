@@ -32,6 +32,12 @@ fsql.Aop.AuditValue += (s, e) => {
         && e.Value?.ToString() == 0)
         e.Value = new Snowflake().GetId();
 };
+
+class Order {
+    [Snowflake]
+    public long Id { get; set; }
+    //...
+}
 ```
 > 当属性的类型是 long，并且标记了 [Snowflake]，并且当前值是 0，那么在插入/更新时它的值将设置为雪花id值。
 
