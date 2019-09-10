@@ -28,6 +28,8 @@ var curd1 = fsql.GetRepository<Song, int>();
 var curd2 = fsql.GetGuidRepository<Song>();
 ```
 
+> 注意：BaseRepository 对象多线程不安全
+
 2、继承现实；
 
 ```csharp

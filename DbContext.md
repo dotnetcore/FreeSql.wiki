@@ -18,6 +18,8 @@ using (var ctx = fsql.CreateDbContext()) {
 }
 ```
 
+> 注意：DbContext 对象多线程不安全
+
 1、在 OnConfiguring 方法上配置与 IFreeSql 关联
 
 ```csharp
