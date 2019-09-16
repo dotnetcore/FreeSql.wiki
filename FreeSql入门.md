@@ -4,7 +4,7 @@ FreeSql是一个功能强大的NETStandard库，用于对象关系映射程序(O
 
 FreeSql 使用模型执行数据访问，模型由实体类表示数据库表或视图，用于查询和保存数据。
 
-可从现有数据库生成实体模型，FreeSql 提供 IDbFirst 接口实现生成实体模型。
+可从现有数据库生成实体模型，FreeSql 提供 IDbFirst 接口实现[生成实体模型](https://github.com/2881099/FreeSql.Tools)。
 
 或者手动创建模型，基于模型创建或修改数据库，提供 ICodeFirst 同步结构的 API（甚至可以做到开发阶段自动同步）。
 
