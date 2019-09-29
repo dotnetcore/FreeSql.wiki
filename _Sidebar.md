@@ -25,6 +25,7 @@
     * [仓储层Repository](https://github.com/2881099/FreeSql/wiki/Repository)
         * [过滤器](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8)
         * [UnitOfWork](https://github.com/2881099/FreeSql/wiki/%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83)
+        * [联级保存](https://github.com/2881099/FreeSql/wiki/%e8%81%94%e7%ba%a7%e4%bf%9d%e5%ad%98)
     * [DbContext](https://github.com/2881099/FreeSql/wiki/DbContext)
 * [CodeFirst](https://github.com/2881099/FreeSql/wiki/CodeFirst)
     * [实体特性！！](https://github.com/2881099/FreeSql/wiki/%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)

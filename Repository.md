@@ -139,6 +139,10 @@ using (var uow = fsql.CreateUnitOfWork()) {
 }
 ```
 
+## 联级保存
+
+请移步文档[《联级保存》](https://github.com/2881099/FreeSql/wiki/%e8%81%94%e7%ba%a7%e4%bf%9d%e5%ad%98)
+
 ## 参考资料
 
 - [《学习FreeSql之一：添加数据》](https://github.com/2881099/FreeSql/wiki/%e6%b7%bb%e5%8a%a0)
