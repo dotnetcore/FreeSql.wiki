@@ -169,7 +169,7 @@ uow.OnEntityChange = report => {
 };
 ```
 
-可实现 FreeSql.DbContext 对实体对象的添加、修改、删除的事件通知。参数 report 是一个 List 集合，集合元素的类型定义如下：
+参数 report 是一个 List 集合，集合元素的类型定义如下：
 
 ```csharp
 public class EntityChangeInfo
