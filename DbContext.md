@@ -207,7 +207,7 @@ public enum EntityChangeType { Insert, Update, Delete, SqlRaw }
 | SqlRaw | 执行了SQL语句 |
 
 SqlRaw 目前有两处地方比较特殊：
-- 多对多联级更新的时候，对中间表的全部删除操作；
+- 多对多联级更新导航属性的时候，对中间表的全部删除操作；
 - 通用仓储类 BaseRepository 有一个 Delete 方法，参数为表达式，而并非实体；
 ```csharp
 int Delete(Expression<Func<TEntity, bool>> predicate);
