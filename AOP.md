@@ -80,6 +80,7 @@ fsql.Aop.ConfigEntity = (s, e) => {
         as System.ComponentModel.DataAnnotations.Schema.TableAttribute;
     if (attr != null)
         e.ModifyResult.Name = attr.Name; //表名
+    //e.ModifyIndexResult.Add(new IndexAttribute("idx_xx", "Title")); //索引
 };
 
 fsql.Aop.ConfigEntityProperty = (s, e) => {
