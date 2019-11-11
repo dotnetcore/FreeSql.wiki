@@ -12,6 +12,7 @@
         * [批量保存](https://github.com/2881099/FreeSql/wiki/%e4%bf%ae%e6%94%b9#%e6%89%b9%e9%87%8f%e4%bf%9d%e5%ad%98)
         * [更新指定的列](https://github.com/2881099/FreeSql/wiki/%e4%bf%ae%e6%94%b9#%e6%9b%b4%e6%96%b0%e6%8c%87%e5%ae%9a%e5%88%97)
         * [忽略](https://github.com/2881099/FreeSql/wiki/%e4%bf%ae%e6%94%b9#%e4%bf%9d%e5%ad%98%e5%ae%9e%e4%bd%93%ef%bc%8c%e5%bf%bd%e7%95%a5%e4%b8%80%e4%ba%9b%e5%88%97)
+    * [添加或修改](https://github.com/2881099/FreeSql/wiki/%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9)
     * [查询](https://github.com/2881099/FreeSql/wiki/%e6%9f%a5%e8%af%a2)
         * [分页](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e9%a1%b5%e6%9f%a5%e8%af%a2)
         * [单表](https://github.com/2881099/FreeSql/wiki/%e5%8d%95%e8%a1%a8%e6%9f%a5%e8%af%a2)
