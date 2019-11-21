@@ -60,6 +60,7 @@ FreeSql是一个功能强大的NETStandard库，用于对象关系映射程序(O
 * [分区分表](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e5%8c%ba%e5%88%86%e8%a1%a8)
 * [租户](https://github.com/2881099/FreeSql/wiki/%e7%a7%9f%e6%88%b7)
 * [性能](https://github.com/2881099/FreeSql/wiki/%e6%80%a7%e8%83%bd)
+* [*你不知道的功能！！*](https://github.com/2881099/FreeSql/wiki/%E9%AA%9A%E6%93%8D%E4%BD%9C)
 * API参考
 
 ## 使用指南
