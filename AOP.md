@@ -90,7 +90,7 @@ fsql.Aop.ConfigEntityProperty = (s, e) => {
 
 就这样，FreeSql 的实体特性就可以和 EFCore 那样设定了。其他自增、乐观锁等，依葫芦画瓢便是。
 
-## 自定义表达式
+## 表达式拦截
 
 FreeSql 内部表达式支持非常丰富，对各大数据库的兼容度也做得很好。
 
