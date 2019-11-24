@@ -26,7 +26,7 @@
 | -- | -- | -- | -- |
 | Select\<T1, T2, ... T10\> | ISelect | 无 | 准备多表查询 |
 | [CreateDbContext](https://github.com/2881099/FreeSql/wiki/DbContext) | DbContext | 无 | 创建普通数据上下文档对象，该对象功能类似于 EFCore |
-| SetDbContextOptions | - | Action\<DbContextOptions\> | 设置此 IFreeSql 下 DbContext 选项设置 |
+| SetDbContextOptions | - | Action | 设置此 IFreeSql 下 DbContext 选项设置 |
 | [GetRepository](https://github.com/2881099/FreeSql/wiki/Repository)\<TEntity, TKey\> | BaseRepository | 无 | 返回默认仓库功能实现 |
 | [CreateUnitOfWork](https://github.com/2881099/FreeSql/wiki/%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83) | IUnitOfWork | 无 | 创建基于仓储功能的工作单元，务必使用 using 包含使用 |
 
@@ -81,8 +81,6 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | IsNoneCommandParameter | bool | 是否不使用命令参数化执行，针对 Insert/Update |
 | IsGenerateCommandParameterWithLambda | bool | 是否生成命令参数化执行，针对 where lambda 表达式解析 |
 | IsLazyLoading | bool | 是否开启延时加载导航属性对象，导航属性需要声明 virtual |
-|  |  |  |
-|  |  |  |
 | IsConfigEntityFromDbFirst | bool | 将数据库的主键、自增、索引设置导入，适合 DbFirst 模式，无须在实体类型上设置 [Column(IsPrimary)]。此功能目前可用于 mysql/sqlserver/postgresql/oracle，此功能会影响 IFreeSql 首次访问的速度。若使用 CodeFirst 创建索引后，又直接在数据库上建了索引，若无本功能下一次 CodeFirst 迁移时数据库上创建的索引将被删除 |
 
 | 方法 | 返回值 | 参数 | 说明 |
