@@ -22,7 +22,17 @@ var t2 = fsql.DbFirst.GetTablesByDatabase(fsql.DbFirst.GetDatabases()[0]);
 //返回包括表、列详情、主键、唯一键、索引、外键、备注等等
 ```
 
-## 生成器
+## 安装 dotnet-tool 生成实体类
+
+> dotnet tool install -g FreeSql.Generator
+
+新建目录，在地址栏输入 cmd 快速打开命令窗口，输入命令：
+
+> FreeSql.Generator --help
+
+使用命令行工具生成实体类的极大好处，是后续的重新生成操作（一键完成）。
+
+## 安装 Winform 生成器
 
 源码地址：[https://github.com/2881099/FreeSql.Tools](https://github.com/2881099/FreeSql.Tools)
 > 作者：[mypeng1985](https://github.com/mypeng1985)
