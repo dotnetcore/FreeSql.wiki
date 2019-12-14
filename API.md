@@ -155,6 +155,7 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | WithTransaction | \<this\> | DbTransaction | 设置事务对象 |
 | WithConnection | \<this\> | DbConnection | 设置连接对象 |
 | WithLock | \<this\> | Enum | SqlServer NoLock 等特有的设置 |
+| ForUpdate | \<this\> | bool | 排他更新锁，对不同的数据库已作适配，详细说明见注释 |
 
 ---
 
