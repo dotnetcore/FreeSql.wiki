@@ -18,6 +18,8 @@ fsql.CodeFirst
 
 FluentApi 的命名与特性保持一致，有关说明请移步参考：[《实体特性说明》](https://github.com/2881099/FreeSql/wiki/%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
 
+> v1.1 增加扩展包 FreeSql.Extensions.EfCoreFluentApi，方便 EfCore 使用者过渡，使用方法接近 EfCore
+
 ## 优先级
 
 数据库特性 > 实体特性 > FluantApi（配置特性） > Aop（配置特性）
