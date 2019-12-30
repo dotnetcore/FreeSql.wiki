@@ -30,7 +30,7 @@
     * [DbContext](https://github.com/2881099/FreeSql/wiki/DbContext)
 * [CodeFirst](https://github.com/2881099/FreeSql/wiki/CodeFirst)
     * [实体特性！！](https://github.com/2881099/FreeSql/wiki/%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
-    * [外部配置实体](https://github.com/2881099/FreeSql/wiki/FluentApi)
+    * [FluentApi](https://github.com/2881099/FreeSql/wiki/FluentApi)
     * [自定义特性](https://github.com/2881099/FreeSql/wiki/%e8%87%aa%e5%ae%9a%e4%b9%89%e7%89%b9%e6%80%a7)
     * [类型映射](https://github.com/2881099/FreeSql/wiki/%e7%b1%bb%e5%9e%8b%e6%98%a0%e5%b0%84)
     * [导航配置！！](https://github.com/2881099/FreeSql/wiki/%e5%ae%9e%e4%bd%93%e5%85%b3%e7%b3%bb)
