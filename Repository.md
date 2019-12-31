@@ -10,7 +10,7 @@ FreeSql.Repository 作为扩展，现实了通用仓储层功能。与其他规�
 var fsql = new FreeSql.FreeSqlBuilder()
     .UseConnectionString(FreeSql.DataType.Sqlite, @"Data Source=|DataDirectory|\document.db;Pooling=true;Max Pool Size=10")
     .UseAutoSyncStructure(true) //自动迁移实体的结构到数据库
-    .Build();
+    .Build(); //请务必定义成 Singleton 单例模式
 
 public class Song {
     [Column(IsIdentity = true)]

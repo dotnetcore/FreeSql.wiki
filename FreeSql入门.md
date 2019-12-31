@@ -31,7 +31,7 @@ var connstr = @"Data Source=|DataDirectory|\db1.db;Attachs=db2.db;Pooling=true;M
 IFreeSql fsql = new FreeSql.FreeSqlBuilder()
     .UseConnectionString(FreeSql.DataType.Sqlite, connstr)
     .UseAutoSyncStructure(true) //自动同步实体结构到数据库
-    .Build();
+    .Build(); //请务必定义成 Singleton 单例模式
 ```
 
 注意： IFreeSql 在项目中应以单例声明，而不是在每次使用的时候创建。

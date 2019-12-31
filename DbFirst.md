@@ -5,7 +5,7 @@ DbFirst 模式开发主要提供了不同数据库的表结构查询适配，配
 ```csharp
 IFreeSql fsql = new FreeSql.FreeSqlBuilder()
     .UseConnectionString(FreeSql.DataType.MySql, "Data Source=127.0.0.1;Port=3306;User ID=root;Password=root;Initial Catalog=cccddd;Charset=utf8;SslMode=none;Max pool size=10")
-    .Build();
+    .Build(); //请务必定义成 Singleton 单例模式
 ```
 
 ### 获取所有数据库
