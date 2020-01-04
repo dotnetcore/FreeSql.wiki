@@ -1,4 +1,4 @@
-FreeSql.Repository 作为扩展，现实了通用仓储层功能。与其他规范标准一样，仓储层也有相应的规范定义。FreeSql.Repository 参考 abp vnext 接口，定义和实现基础的仓储层（CURD），应该算比较通用的方法吧。
+FreeSql.Repository 作为扩展，实现了通用仓储层功能。与其他规范标准一样，仓储层也有相应的规范定义。FreeSql.Repository 参考 abp vnext 接口，定义和实现基础的仓储层（CURD），应该算比较通用的方法吧。
 
 ## 安装
 
@@ -30,7 +30,7 @@ var curd2 = fsql.GetGuidRepository<Song>();
 
 > 注意：BaseRepository 对象多线程不安全
 
-2、继承现实；
+2、继承实现；
 
 ```csharp
 public class SongRepository : BaseRepository<Song, int> {
