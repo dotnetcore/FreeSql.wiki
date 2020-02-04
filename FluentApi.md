@@ -3,12 +3,12 @@
 ```csharp
 fsql.CodeFirst
     .ConfigEntity<TestFluenttb1>(a => {
-        a.Name("xxdkdkdk1").SelectFilter("a.Id22 > 0");
+        a.Name("xxdkdkdk1");
         a.Property(b => b.Id).Name("Id22").IsIdentity(true);
         a.Property(b => b.name).DbType("varchar(100)").IsNullable(true);
     })
     .ConfigEntity<TestFluenttb2>(a => {
-        a.Name("xxdkdkdk2").SelectFilter("a.Idx > 0");
+        a.Name("xxdkdkdk2");
         a.Property(b => b.Id).Name("Id22").IsIdentity(true);
         a.Property(b => b.name).DbType("varchar(100)").IsNullable(true);
     });
