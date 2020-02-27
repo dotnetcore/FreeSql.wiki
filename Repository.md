@@ -126,8 +126,8 @@ UnitOfWork 可将多个仓储放在一个单元管理执行，最终通用 Commi
 
 ```csharp
 using (var uow = fsql.CreateUnitOfWork()) {
-    var songRepos = uow.GetRepository<Song>();
-    var userRepos = uow.GetRepository<User>();
+    var songRepo = uow.GetRepository<Song>();
+    var userRepo = uow.GetRepository<User>();
 
     //上面两个仓储，由同一UnitOfWork uow 创建
     //在此执行仓储操作
