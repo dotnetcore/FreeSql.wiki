@@ -28,7 +28,7 @@ public class Blog
 ```csharp
 var connstr = @"Data Source=|DataDirectory|\db1.db;Attachs=db2.db;Pooling=true;Max Pool Size=10";
 
-IFreeSql fsql = new FreeSql.FreeSqlBuilder()
+static IFreeSql fsql = new FreeSql.FreeSqlBuilder()
     .UseConnectionString(FreeSql.DataType.Sqlite, connstr)
     .UseAutoSyncStructure(true) //自动同步实体结构到数据库
     .Build(); //请务必定义成 Singleton 单例模式
