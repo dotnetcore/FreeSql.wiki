@@ -3,7 +3,7 @@ FreeSql 支持 DbFirst 的开发模式，即先有数据库再有项目，这种
 DbFirst 提供了不同数据库的表结构查询适配，配合模板生成器实现从数据库导入模型到c#代码中。
 
 ```csharp
-IFreeSql fsql = new FreeSql.FreeSqlBuilder()
+static IFreeSql fsql = new FreeSql.FreeSqlBuilder()
     .UseConnectionString(FreeSql.DataType.MySql, "Data Source=127.0.0.1;Port=3306;User ID=root;Password=root;Initial Catalog=cccddd;Charset=utf8;SslMode=none;Max pool size=10")
     .Build(); //请务必定义成 Singleton 单例模式
 ```
@@ -30,7 +30,7 @@ var t2 = fsql.DbFirst.GetTablesByDatabase(fsql.DbFirst.GetDatabases()[0]);
 
 > FreeSql.Generator --help
 
-使用命令行工具生成实体类的极大好处，是后续的重新生成操作（一键完成）。
+命令行工具生成实体类极大好处，后续再次生成覆盖操作等于一键完成。
 
 ## 安装 Winform 生成器（停止更新）
 
