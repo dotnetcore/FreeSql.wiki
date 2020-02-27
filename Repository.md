@@ -27,7 +27,7 @@ public class Song {
 var curd = fsql.GetRepository<Song>();
 ```
 
-> 注意：多线程不安全
+> 注意：Repository对象多线程不安全
 
 2、继承实现；
 
