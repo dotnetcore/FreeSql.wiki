@@ -12,7 +12,7 @@ FreeSql是一个功能强大的NETStandard库，用于对象关系映射程序(O
 - [x] 支持读写分离、分表分库，租户设计；
 - [x] 支持多种数据库，MySql/SqlServer/PostgreSQL/Oracle/Sqlite/达梦/MsAccess；
 
-* [FreeSql入门](https://github.com/2881099/FreeSql/wiki/FreeSql%e5%85%a5%e9%97%a8)
+* [入门](https://github.com/2881099/FreeSql/wiki/%e5%85%a5%e9%97%a8)
 * [安装](https://github.com/2881099/FreeSql/wiki/%e5%ae%89%e8%a3%85)
 * [添加](https://github.com/2881099/FreeSql/wiki/%e6%b7%bb%e5%8a%a0)
     * [单条添加](https://github.com/2881099/FreeSql/wiki/%e6%b7%bb%e5%8a%a0#1%E5%8D%95%E6%9D%A1%E6%8F%92%E5%85%A5)

@@ -1,6 +1,6 @@
-## 入门
+## 基础文档
 
-* [FreeSql入门](https://github.com/2881099/FreeSql/wiki/FreeSql%e5%85%a5%e9%97%a8)
+* [入门](https://github.com/2881099/FreeSql/wiki/%e5%85%a5%e9%97%a8)
 * [安装](https://github.com/2881099/FreeSql/wiki/%e5%ae%89%e8%a3%85)
 * [添加](https://github.com/2881099/FreeSql/wiki/%e6%b7%bb%e5%8a%a0)
     * [单条添加](https://github.com/2881099/FreeSql/wiki/%e6%b7%bb%e5%8a%a0#1%E5%8D%95%E6%9D%A1%E6%8F%92%E5%85%A5)
