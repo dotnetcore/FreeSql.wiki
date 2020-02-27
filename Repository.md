@@ -7,7 +7,7 @@ FreeSql.Repository 作为扩展，实现了通用仓储层功能。与其他规�
 ## 定义
 
 ```csharp
-var fsql = new FreeSql.FreeSqlBuilder()
+static IFreeSql fsql = new FreeSql.FreeSqlBuilder()
     .UseConnectionString(FreeSql.DataType.Sqlite, @"Data Source=|DataDirectory|\document.db;Pooling=true;Max Pool Size=10")
     .UseAutoSyncStructure(true) //自动迁移实体的结构到数据库
     .Build(); //请务必定义成 Singleton 单例模式
@@ -24,11 +24,10 @@ public class Song {
 1、IFreeSql 的扩展方法；
 
 ```csharp
-var curd1 = fsql.GetRepository<Song, int>();
-var curd2 = fsql.GetGuidRepository<Song>();
+var curd = fsql.GetRepository<Song>();
 ```
 
-> 注意：BaseRepository 对象多线程不安全
+> 注意：多线程不安全
 
 2、继承实现；
 
