@@ -1,4 +1,4 @@
-
+FreeSql 提供使用 Fluent Api， 在外部配置实体的数据库特性，Fluent Api 的方法命名与特性名保持一致，如下：
 
 ```csharp
 fsql.CodeFirst
@@ -12,11 +12,27 @@ fsql.CodeFirst
         a.Property(b => b.Id).Name("Id22").IsIdentity(true);
         a.Property(b => b.name).DbType("varchar(100)").IsNullable(true);
     });
+
+//以下为实体类
+class TestFluenttb1
+{
+    public int Id { get; set; }
+    public string name { get; set; } = "defaultValue";
+}
+
+[Table(Name = "cccccdddwww")]
+class TestFluenttb2
+{
+    public int Id { get; set; }
+    public string name { get; set; } = "defaultValue";
+}
 ```
 
-最好在程序初始化执行，并且这段配置最好只执行一次，避免性能损耗。
+> fsql 是一个 IFreeSql 对象
 
-FluentApi 的命名与特性保持一致，有关说明请移步参考：[《实体特性说明》](https://github.com/2881099/FreeSql/wiki/%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
+> 这段配置尽量只执行一次，避免性能损耗
+
+参考：[《实体特性说明》](https://github.com/2881099/FreeSql/wiki/%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
 
 > v1.1 增加扩展包 [FreeSql.Extensions.EfCoreFluentApi](https://github.com/2881099/FreeSql/tree/master/Extensions/FreeSql.Extensions.EfCoreFluentApi)，方便 EfCore 使用者过渡，使用方法接近 EfCore
 
