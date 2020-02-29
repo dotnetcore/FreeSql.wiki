@@ -138,6 +138,48 @@ using (var uow = fsql.CreateUnitOfWork()) {
 }
 ```
 
+参考：在 asp.net core 中注入工作单元方法
+
+```csharp
+//第一步：
+public class UnitOfWorkRepository<TEntity, TKey> : BaseRepository<TEntity, TKey>
+{
+  public UnitOfWorkRepository(IFreeSql fsql, IUnitOfWork uow) : base(fsql, null, null) 
+  {
+    this.UnitOfWork = uow;
+  }
+}
+public class UnitOfWorkRepository<TEntity> : BaseRepository<TEntity, int>
+{
+  public UnitOfWorkRepository(IFreeSql fsql, IUnitOfWork uow) : base(fsql, null, null)
+  {
+    this.UnitOfWork = uow;
+  }
+}
+
+//第二步：
+public void ConfigureServices(IServiceCollection services)
+{
+  services.AddSingleton<IFreeSql>(fsql);
+  services.AddScoped<FreeSql.IUnitOfWork>(sp => fsql.CreateUnitOfWork());
+
+  services.AddScoped(typeof(IReadOnlyRepository<>), typeof(UnitOfWorkRepository<>));
+  services.AddScoped(typeof(IBasicRepository<>), typeof(UnitOfWorkRepository<>));
+  services.AddScoped(typeof(BaseRepository<>), typeof(UnitOfWorkRepository<>));
+
+  services.AddScoped(typeof(IReadOnlyRepository<,>), typeof(UnitOfWorkRepository<,>));
+  services.AddScoped(typeof(IBasicRepository<,>), typeof(UnitOfWorkRepository<,>));
+  services.AddScoped(typeof(BaseRepository<,>), typeof(UnitOfWorkRepository<,>));
+
+  //批量注入程序集内的所有自建仓储类，可以根据自己需要来修改
+  Assembly[] assemblies = new [] { typeof(XxxRepository).Assembly };
+  if (assemblies?.Any() == true)
+      foreach (var asse in assemblies)
+        foreach (var repo in asse.GetTypes().Where(a => a.IsAbstract == false && typeof(UnitOfWorkRepository).IsAssignableFrom(a)))
+          services.AddScoped(repo);
+}
+```
+
 ## 联级保存
 
 请移步文档[《联级保存》](https://github.com/2881099/FreeSql/wiki/%e8%81%94%e7%ba%a7%e4%bf%9d%e5%ad%98)
