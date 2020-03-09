@@ -1,5 +1,12 @@
 FreeSql.DbContext 实现类似 EFCore 使用习惯，跟踪对象状态，最终通过 SaveChanges 方法提交事务。
 
+## 特性
+
+- Select/Attach 快照对象，Update 只更新变化的字段；
+- Add/AddRange 插入数据，适配各数据库优化执行 ExecuteAffrows/ExecuteIdentity/ExecuteInserted；
+- AddOrUpdate 插入或更新；
+- SaveMany 方法快速保存导航对象（一对多、多对多）；
+
 ## 安装
 
 > dotnet add package FreeSql.DbContext

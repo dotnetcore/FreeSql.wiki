@@ -1,5 +1,12 @@
 FreeSql.Repository 作为扩展，实现了通用仓储层功能。与其他规范标准一样，仓储层也有相应的规范定义。FreeSql.Repository 参考 abp vnext 接口，定义和实现基础的仓储层（CURD），应该算比较通用的方法吧。
 
+## 特性
+
+- Select/Attach 快照对象，Update 只更新变化的字段；
+- Insert 插入数据，适配各数据库优化执行 ExecuteAffrows/ExecuteIdentity/ExecuteInserted；
+- InsertOrUpdate 插入或更新；
+- SaveMany 方法快速保存导航对象（一对多、多对多）；
+
 ## 安装
 
 > dotnet add package FreeSql.Repository
@@ -61,6 +68,29 @@ public SongsController(GuidRepository<Song> repos1) {
 > 依赖注入的方式可实现全局【过滤与验证】的设定，方便租户功能的设计；
 
 更多资料：[《过滤器、全局过滤器》](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8)
+
+## 状态管理
+
+只更新变化的属性：
+```csharp
+var repo = fsql.GetRepository<Topic>();
+var item = repo.Where(a => a.Id == 1).First();  //此时快照 item
+item.Title = "newtitle";
+repo.Update(item); //对比快照时的变化
+//UPDATE `tb_topic` SET `Title` = ?p_0
+//WHERE (`Id` = 1)
+```
+
+是不是觉得先查询再更新，啰嗦？
+```csharp
+var repo = fsql.GetRepository<Topic>();
+var item = new Topic { Id = 1 };
+repo.Attach(item); //此时快照 item
+item.Title = "newtitle";
+repo.Update(item); //对比快照时的变化
+//UPDATE `tb_topic` SET `Title` = ?p_0
+//WHERE (`Id` = 1)
+```
 
 ## 过滤与验证
 
