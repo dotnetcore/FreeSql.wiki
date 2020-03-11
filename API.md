@@ -169,11 +169,13 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | RightJoin | \<this\> | string, parms | 右联查询，使用原生sql语法，RightJoin("type b on b.id = a.id and b.clicks > ?clicks", new { clicks = 1 }) |
 | From | \<this\> | Lambda | 多表查询，3个表以上使用非常方便，目前设计最大支持10个表 |
 | 【其他】 |
+| As | \<this\> | string alias = "a" | 指定别名 |
 | Master | \<this\> | | 指定从主库查询（默认查询从库） |
 | WithTransaction | \<this\> | DbTransaction | 设置事务对象 |
 | WithConnection | \<this\> | DbConnection | 设置连接对象 |
 | WithLock | \<this\> | Enum | SqlServer NoLock 等特有的设置 |
 | ForUpdate | \<this\> | bool | 排他更新锁，对不同的数据库已作适配，详细说明见注释 |
+| AsQueryable | IQueryable |  | 将 ISelect 转换为 IQueryable，此方法主要用于扩展，比如：abp IRepository GetAll() 接口方法需要返回 IQueryable 对象。注意：IQueryable 方法污染较为严重，请尽量避免此转换 |
 
 ---
 
