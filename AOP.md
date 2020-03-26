@@ -7,7 +7,7 @@ FreeSql AOP 已有的功能介绍，未来为会根据用户需求不断增强�
 FreeSql 支持简单的类似功能：
 
 ```csharp
-fsql.Aop.CurdAfter = (s, e) => {
+fsql.Aop.CurdAfter += (s, e) => {
 	if (e.ElapsedMilliseconds > 200) {
 		//记录日志
 		//发送短信给负责人
@@ -72,7 +72,7 @@ A： 为了考虑一致性用法，全部封装在 ColumnAttribute 下，这样�
 FreeSql 提供 AOP 自定义特性功能，实现与多个 orm 共同拥有一套实体特性，可避免重复定义特性。
 
 ```csharp
-fsql.Aop.ConfigEntity = (s, e) => {
+fsql.Aop.ConfigEntity += (s, e) => {
     var attr = e.EntityType.GetCustomAttributes(
         typeof(System.ComponentModel.DataAnnotations.Schema.TableAttribute), false).FirstOrDefault() 
         as System.ComponentModel.DataAnnotations.Schema.TableAttribute;
@@ -81,7 +81,7 @@ fsql.Aop.ConfigEntity = (s, e) => {
     //e.ModifyIndexResult.Add(new IndexAttribute("idx_xx", "Title")); //索引
 };
 
-fsql.Aop.ConfigEntityProperty = (s, e) => {
+fsql.Aop.ConfigEntityProperty += (s, e) => {
   if (e.Property.GetCustomAttributes(
     typeof(System.ComponentModel.DataAnnotations.KeyAttribute), false).Any())
         e.ModifyResult.IsPrimary = true; //主键
@@ -99,7 +99,7 @@ FreeSql 内部表达式支持非常丰富，对各大数据库的兼容度也做
 即便如此丰富，也仍然无法满足用户需求，FreeSql 对外开放了自定义表达式解析接口：
 
 ```csharp
-fsql.Aop.ParseExpression = (s, e) => {
+fsql.Aop.ParseExpression += (s, e) => {
     if (e.Expression.NodeType == Call && e.Expression.Name == "get_Item")
         e.Result = "1111";
 };
