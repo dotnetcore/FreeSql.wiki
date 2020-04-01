@@ -47,6 +47,7 @@
 | SetDbContextOptions | - | Action | 设置此 IFreeSql 下 DbContext 选项设置 |
 | [GetRepository](https://github.com/2881099/FreeSql/wiki/Repository)\<TEntity, TKey\> | BaseRepository | 无 | 返回默认仓库功能实现 |
 | [CreateUnitOfWork](https://github.com/2881099/FreeSql/wiki/%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83) | IUnitOfWork | 无 | 创建基于仓储功能的工作单元，务必使用 using 包含使用 |
+| ToTreeList() | List\<TEntity\> | 无 | 将父子关系的数据以 TreeList 的形式返回 |
 
 ---
 
@@ -61,7 +62,7 @@
 | DataFilter | IDataFilter\<TEntity\> | 仓储过滤器，本对象内生效 |
 | Select | ISelect\<TEntity\> | 准备查询数据 |
 
-| 扩展方法 | 返回值 | 参数 | 说明 |
+| 方法 | 返回值 | 参数 | 说明 |
 | -- | -- | -- | -- |
 | AsType | void | Type | 改变仓储正在操作的实体类型 |
 | Get | TEntity | TKey | 根据主键，查询数据 |
