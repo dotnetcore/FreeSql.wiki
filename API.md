@@ -66,9 +66,9 @@
 | -- | -- | -- | -- |
 | AsType | void | Type | 改变仓储正在操作的实体类型 |
 | Get | TEntity | TKey | 根据主键，查询数据 |
-| Get | TEntity | TKey | 根据主键，查询数据 |
+| Find | TEntity | TKey | 根据主键，查询数据 |
 | Delete | int | TKey | 根据主键删除数据 |
-| Delete | int | TKey | 根据 lambda 条件删除数据 |
+| Delete | int | Lambda | 根据 lambda 条件删除数据 |
 | Delete | int | TEntity | 删除数据 |
 | Delete | int | IEnumerable\<TEntity\> | 批量删除数据 |
 | Insert | - | TEntity | 插入数据，若实体有自增列，插入后的自增值会填充到实体中 |
