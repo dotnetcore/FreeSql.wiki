@@ -8,19 +8,15 @@
 
 ## 特别说明
 
-这次功能更新，ISelect 增加了 5个方法，对【链式 + lambda】的用户可能会造成少许影响，我在注释上标明了，如下图：
-
-![image](https://user-images.githubusercontent.com/16286519/57295387-f110f280-70fc-11e9-833f-d6a3b0056ac4.png)
-
-特别是 .Select()，原先没有支持，该功能与 ToList(a => new Dto{}) 合并实现的。
-
 需要避免一下坑：
 
-* 如果一定要使用 .Select() 方法，请务必在 .ToList() 之前调用它；
+* 如果一定要在 Lambda 中使用 .Select() 方法，请务必在 .ToList() 之前调用它；
 
 * 请减少图中方法在【链式 + labmda】模式下的使用；
 
-> 所有 ISelect 都可以使用 linq to sql，包括 Repository、DbContext；
+v1.4.0+ 版本请使用以下命令安装（老版本不需要安装）：
+
+> dotnet add package FreeSql.Extensions.LinqSql
 
 ## Where
 ```csharp
