@@ -16,7 +16,7 @@
 
 v1.4.0+ 版本请使用以下命令安装（老版本不需要安装）：
 
-> dotnet add package FreeSql.Extensions.LinqSql
+> dotnet add package FreeSql.Extensions.Linq
 
 ## Where
 ```csharp
