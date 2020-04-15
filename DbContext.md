@@ -16,12 +16,12 @@ FreeSql.DbContext 实现类似 EFCore 使用习惯，跟踪对象状态，最终
 0、通用方法，为啥是0？？？
 ```
 using (var ctx = fsql.CreateDbContext()) {
-    //var db1 = ctx.Set<Song>();
-    //var db2 = ctx.Set<Tag>();
+  //var db1 = ctx.Set<Song>();
+  //var db2 = ctx.Set<Tag>();
 
-    var item = new Song { };
-    ctx.Add(item);
-    ctx.SaveChanges();
+  var item = new Song { };
+  ctx.Add(item);
+  ctx.SaveChanges();
 }
 ```
 
@@ -32,44 +32,108 @@ using (var ctx = fsql.CreateDbContext()) {
 ```csharp
 public class SongContext : DbContext {
 
-    public DbSet<Song> Songs { get; set; }
-    public DbSet<Song> Tags { get; set; }
+  public DbSet<Song> Songs { get; set; }
+  public DbSet<Tag> Tags { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder builder) {
-        builder.UseFreeSql(dbcontext_01.Startup.Fsql);
-    }
+  protected override void OnConfiguring(DbContextOptionsBuilder builder) {
+    builder.UseFreeSql(GlobalVar.fsql);
+    //这里直接指定一个静态的 IFreeSql 对象即可，切勿重新 Build()
+  }
+  
+  //每个 DbContext 只触发一次
+  protected override void OnModelCreating(ICodeFirst codefirst)
+  {
+    codefirst.Entity<Song>(eb =>
+    {
+      eb.ToTable("tb_song");
+      eb.Ignore(a => a.Field1);
+      eb.Property(a => a.Title).HasColumnType("varchar(50)").IsRequired();
+      eb.Property(a => a.Url).HasMaxLength(100);
+
+      eb.Property(a => a.RowVersion).IsRowVersion();
+      eb.Property(a => a.CreateTime).HasDefaultValueSql("current_timestamp");
+
+      eb.HasKey(a => a.Id);
+      eb.HasIndex(a => new { a.Id, a.Title }).IsUnique().HasName("idx_xxx11");
+
+      //一对多、多对一
+      eb.HasOne(a => a.Type).HasForeignKey(a => a.TypeId).WithMany(a => a.Songs);
+
+      //多对多
+      eb.HasMany(a => a.Tags).WithMany(a => a.Songs, typeof(Song_tag));
+    });
+
+    codefirst.Entity<SongType>(eb =>
+    {
+      eb.HasMany(a => a.Songs).WithOne(a => a.Type).HasForeignKey(a => a.TypeId);
+
+      eb.HasData(new[]
+      {
+        new SongType
+        {
+          Id = 1,
+          Name = "流行",
+          Songs = new List<Song>(new[]
+          {
+            new Song{ Title = "真的爱你" },
+            new Song{ Title = "爱你一万年" },
+          })
+        },
+        new SongType
+        {
+          Id = 2,
+          Name = "乡村",
+          Songs = new List<Song>(new[]
+          {
+            new Song{ Title = "乡里乡亲" },
+          })
+        },
+      });
+    });
+
+    codefirst.SyncStructure<SongType>();
+    codefirst.SyncStructure<Song>();
+  }
 }
 
+public class SongType
+{
+  public int Id { get; set; }
+  public string Name { get; set; }
 
-public class Song {
-    [Column(IsIdentity = true)]
-    public int Id { get; set; }
-    public DateTime? Create_time { get; set; }
-    public bool? Is_deleted { get; set; }
-    public string Title { get; set; }
-    public string Url { get; set; }
-
-    public virtual ICollection<Tag> Tags { get; set; }
+  public List<Song> Songs { get; set; }
 }
-public class Song_tag {
-    public int Song_id { get; set; }
-    public virtual Song Song { get; set; }
+public class Song
+{
+  [Column(IsIdentity = true)]
+  public int Id { get; set; }
+  public string Title { get; set; }
+  public string Url { get; set; }
+  public DateTime CreateTime { get; set; }
 
-    public int Tag_id { get; set; }
-    public virtual Tag Tag { get; set; }
+  public int TypeId { get; set; }
+  public SongType Type { get; set; }
+  public List<Tag> Tags { get; set; }
+
+  public int Field1 { get; set; }
+  public long RowVersion { get; set; }
 }
+public class Song_tag
+{
+  public int Song_id { get; set; }
+  public Song Song { get; set; }
 
-public class Tag {
-    [Column(IsIdentity = true)]
-    public int Id { get; set; }
-    public int? Parent_id { get; set; }
-    public virtual Tag Parent { get; set; }
+  public int Tag_id { get; set; }
+  public Tag Tag { get; set; }
+}
+public class Tag
+{
+  [Column(IsIdentity = true)]
+  public int Id { get; set; }
 
-    public decimal? Ddd { get; set; }
-    public string Name { get; set; }
+  public string Name { get; set; }
 
-    public virtual ICollection<Song> Songs { get; set; }
-    public virtual ICollection<Tag> Tags { get; set; }
+  public List<Song> Songs { get; set; }
 }
 ```
 
@@ -80,30 +144,30 @@ long id = 0;
 
 using (var ctx = new SongContext()) {
 
-    var song = new Song { };
-    await ctx.Songs.AddAsync(song);
-    id = song.Id;
+  var song = new Song { };
+  await ctx.Songs.AddAsync(song);
+  id = song.Id;
 
-    var adds = Enumerable.Range(0, 100)
-        .Select(a => new Song { Create_time = DateTime.Now, Is_deleted = false, Title = "xxxx" + a, Url = "url222" })
-        .ToList();
-    await ctx.Songs.AddRangeAsync(adds);
+  var adds = Enumerable.Range(0, 100)
+    .Select(a => new Song { Create_time = DateTime.Now, Is_deleted = false, Title = "xxxx" + a, Url = "url222" })
+    .ToList();
+  await ctx.Songs.AddRangeAsync(adds);
 
-    for (var a = 0; a < adds.Count; a++)
-        adds[a].Title = "dkdkdkdk" + a;
+  for (var a = 0; a < adds.Count; a++)
+    adds[a].Title = "dkdkdkdk" + a;
 
-    ctx.Songs.UpdateRange(adds);
+  ctx.Songs.UpdateRange(adds);
 
-    ctx.Songs.RemoveRange(adds.Skip(10).Take(20).ToList());
+  ctx.Songs.RemoveRange(adds.Skip(10).Take(20).ToList());
 
-    //ctx.Songs.Update(adds.First());
+  //ctx.Songs.Update(adds.First());
 
-    adds.Last().Url = "skldfjlksdjglkjjcccc";
-    ctx.Songs.Update(adds.Last());
+  adds.Last().Url = "skldfjlksdjglkjjcccc";
+  ctx.Songs.Update(adds.Last());
 
-    //throw new Exception("回滚");
+  //throw new Exception("回滚");
 
-    await ctx.SaveChangesAsync();
+  await ctx.SaveChangesAsync();
 }
 ```
 
@@ -112,8 +176,8 @@ using (var ctx = new SongContext()) {
 ```csharp
 public void ConfigureServices(IServiceCollection services)
 {
-    services.AddSingleton<IFreeSql>(Fsql);
-    services.AddFreeDbContext<SongContext>(options => options.UseFreeSql(Fsql));
+  services.AddSingleton<IFreeSql>(Fsql);
+  services.AddFreeDbContext<SongContext>(options => options.UseFreeSql(Fsql));
 }
 ```
 
@@ -175,9 +239,9 @@ Guid Id 的情况下，执行三次命令：前两次插入合并执行，update
 
 ```csharp
 fsql.SetDbContextOptions(opt => {
-    opt.OnEntityChange = report => {
-        Console.WriteLine(report);
-    };
+  opt.OnEntityChange = report => {
+    Console.WriteLine(report);
+  };
 });
 ```
 
@@ -186,12 +250,12 @@ fsql.SetDbContextOptions(opt => {
 ```csharp
 var ctx = fsql.CreateDbContext();
 ctx.Options.OnEntityChange = report => {
-    Console.WriteLine(report);
+  Console.WriteLine(report);
 };
 
 var uow = fsql.CreateUnitOfWork();
 uow.OnEntityChange = report => {
-    Console.WriteLine(report);
+  Console.WriteLine(report);
 };
 ```
 
@@ -200,8 +264,8 @@ uow.OnEntityChange = report => {
 ```csharp
 public class EntityChangeInfo
 {
-    public object Object { get; set; }
-    public EntityChangeType Type { get; set; }
+  public object Object { get; set; }
+  public EntityChangeType Type { get; set; }
 }
 public enum EntityChangeType { Insert, Update, Delete, SqlRaw }
 ```

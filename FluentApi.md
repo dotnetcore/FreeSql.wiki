@@ -2,12 +2,14 @@ FreeSql 提供使用 Fluent Api， 在外部配置实体的数据库特性，Flu
 
 ```csharp
 fsql.CodeFirst
-    .ConfigEntity<TestFluenttb1>(a => {
+    .ConfigEntity<TestFluenttb1>(a => 
+    {
         a.Name("xxdkdkdk1");
         a.Property(b => b.Id).Name("Id22").IsIdentity(true);
         a.Property(b => b.name).DbType("varchar(100)").IsNullable(true);
     })
-    .ConfigEntity<TestFluenttb2>(a => {
+    .ConfigEntity<TestFluenttb2>(a =>
+    {
         a.Name("xxdkdkdk2");
         a.Property(b => b.Id).Name("Id22").IsIdentity(true);
         a.Property(b => b.name).DbType("varchar(100)").IsNullable(true);
@@ -34,7 +36,36 @@ class TestFluenttb2
 
 参考：[《实体特性说明》](https://github.com/2881099/FreeSql/wiki/%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
 
-> v1.1 增加扩展包 [FreeSql.Extensions.EfCoreFluentApi](https://github.com/2881099/FreeSql/tree/master/Extensions/FreeSql.Extensions.EfCoreFluentApi)，方便 EfCore 使用者过渡，使用方法接近 EfCore
+> FreeSql.DbContext v1.4.0+ 实现了 EfCore FluentApi 99% 相似的语法
+
+```csharp
+fsql.CodeFirst.Entity<SongType>(eb =>
+{
+    eb.HasMany(a => a.Songs).WithOne(a => a.Type).HasForeignKey(a => a.TypeId);
+    eb.HasData(new[]
+    {
+        new SongType
+        {
+            Id = 1,
+            Name = "流行",
+            Songs = new List<Song>(new[]
+            {
+                new Song{ Title = "真的爱你" },
+                new Song{ Title = "爱你一万年" },
+            })
+        },
+        new SongType
+        {
+            Id = 2,
+            Name = "乡村",
+            Songs = new List<Song>(new[]
+            {
+                new Song{ Title = "乡里乡亲" },
+            })
+        },
+    });
+});
+```
 
 ## 优先级
 
