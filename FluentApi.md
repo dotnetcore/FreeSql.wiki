@@ -39,6 +39,26 @@ class TestFluenttb2
 > FreeSql.DbContext v1.4.0+ 实现了 EfCore FluentApi 99% 相似的语法
 
 ```csharp
+fsql.CodeFirst.Entity<Song>(eb =>
+{
+    eb.ToTable("tb_song");
+    eb.Ignore(a => a.Field1);
+    eb.Property(a => a.Title).HasColumnType("varchar(50)").IsRequired();
+    eb.Property(a => a.Url).HasMaxLength(100);
+
+    eb.Property(a => a.RowVersion).IsRowVersion();
+    eb.Property(a => a.CreateTime).HasDefaultValueSql("current_timestamp");
+
+    eb.HasKey(a => a.Id);
+    eb.HasIndex(a => new { a.Id, a.Title }).IsUnique().HasName("idx_xxx11");
+
+    //一对多、多对一
+    eb.HasOne(a => a.Type).HasForeignKey(a => a.TypeId).WithMany(a => a.Songs);
+
+    //多对多
+    eb.HasMany(a => a.Tags).WithMany(a => a.Songs, typeof(Song_tag));
+});
+
 fsql.CodeFirst.Entity<SongType>(eb =>
 {
     eb.HasMany(a => a.Songs).WithOne(a => a.Type).HasForeignKey(a => a.TypeId);
@@ -65,6 +85,28 @@ fsql.CodeFirst.Entity<SongType>(eb =>
         },
     });
 });
+
+public class SongType
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+
+    public List<Song> Songs { get; set; }
+}
+public class Song
+{
+    [Column(IsIdentity = true)]
+    public int Id { get; set; }
+    public string Title { get; set; }
+    public string Url { get; set; }
+    public DateTime CreateTime { get; set; }
+
+    public int TypeId { get; set; }
+    public SongType Type { get; set; }
+
+    public int Field1 { get; set; }
+    public long RowVersion { get; set; }
+}
 ```
 
 ## 优先级
