@@ -30,7 +30,7 @@ var t2 = fsql.DbFirst.GetTablesByDatabase(fsql.DbFirst.GetDatabases()[0]);
 
 > FreeSql.Generator --help
 
-命令行工具生成实体类极大好处，后续再次生成覆盖操作等于一键完成。
+命令行工具生成实体类极大好处，后续再次生成覆盖操作等于一键完成，并且支持 Mac/Linux 平台。
 
 ## 安装 Winform 生成器（停止更新）
 
