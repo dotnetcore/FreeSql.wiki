@@ -31,8 +31,7 @@
 1、定义一个主键 int 并且自增的实体类型，BaseEntity TKey 指定为 int/long 时，会认为主键是自增；
 
 ```csharp
-public class UserGroup : BaseEntity<UserGroup, int>
-{
+public class UserGroup : BaseEntity<UserGroup, int> {
     public string GroupName { get; set; }
 }
 ```
@@ -40,8 +39,7 @@ public class UserGroup : BaseEntity<UserGroup, int>
 如果不想主键是自增键，可以重写属性：
 
 ```csharp
-public class UserGroup : BaseEntity<UserGroup, int>
-{
+public class UserGroup : BaseEntity<UserGroup, int> {
     [Column(IsIdentity = false)] 
     public override int Id { get; set; }
     public string GroupName { get; set; }
@@ -52,8 +50,7 @@ public class UserGroup : BaseEntity<UserGroup, int>
 2、定义一个主键 Guid 的实体类型，保存数据时会自动产生有序不重复的 Guid 值（不用自己指定 Guid.NewGuid()）；
 
 ```csharp
-public class User : BaseEntity<UserGroup, Guid>
-{
+public class User : BaseEntity<UserGroup, Guid> {
     public string UserName { get; set; }
 }
 ```
@@ -61,8 +58,7 @@ public class User : BaseEntity<UserGroup, Guid>
 3、定义多主键的实体类型，可以在 static 构造函数中重写字段名；
 
 ```csharp
-public class User2 : BaseEntity<User2, Guid, int>
-{
+public class User2 : BaseEntity<User2, Guid, int> {
     static User2()
     {
         User2.Orm.CodeFirst.ConfigEntity<User2>(t =>

@@ -96,15 +96,13 @@ public class SongContext : DbContext {
   }
 }
 
-public class SongType
-{
+public class SongType {
   public int Id { get; set; }
   public string Name { get; set; }
 
   public List<Song> Songs { get; set; }
 }
-public class Song
-{
+public class Song {
   [Column(IsIdentity = true)]
   public int Id { get; set; }
   public string Title { get; set; }
@@ -118,16 +116,14 @@ public class Song
   public int Field1 { get; set; }
   public long RowVersion { get; set; }
 }
-public class Song_tag
-{
+public class Song_tag {
   public int Song_id { get; set; }
   public Song Song { get; set; }
 
   public int Tag_id { get; set; }
   public Tag Tag { get; set; }
 }
-public class Tag
-{
+public class Tag {
   [Column(IsIdentity = true)]
   public int Id { get; set; }
 
@@ -174,8 +170,7 @@ using (var ctx = new SongContext()) {
 2、注入方式使用
 
 ```csharp
-public void ConfigureServices(IServiceCollection services)
-{
+public void ConfigureServices(IServiceCollection services) {
   services.AddSingleton<IFreeSql>(Fsql);
   services.AddFreeDbContext<SongContext>(options => options.UseFreeSql(Fsql));
 }
@@ -252,8 +247,7 @@ uow.OnEntityChange = report => {
 参数 report 是一个 List 集合，集合元素的类型定义如下：
 
 ```csharp
-public class EntityChangeInfo
-{
+public class EntityChangeInfo {
   public object Object { get; set; }
   public EntityChangeType Type { get; set; }
 }

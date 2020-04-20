@@ -16,15 +16,13 @@ fsql.CodeFirst
     });
 
 //以下为实体类
-class TestFluenttb1
-{
+class TestFluenttb1 {
     public int Id { get; set; }
     public string name { get; set; } = "defaultValue";
 }
 
 [Table(Name = "cccccdddwww")]
-class TestFluenttb2
-{
+class TestFluenttb2 {
     public int Id { get; set; }
     public string name { get; set; } = "defaultValue";
 }
@@ -39,8 +37,7 @@ class TestFluenttb2
 > FreeSql.DbContext v1.4.0+ 实现了 EfCore FluentApi 99% 相似的语法
 
 ```csharp
-fsql.CodeFirst.Entity<Song>(eb =>
-{
+fsql.CodeFirst.Entity<Song>(eb => {
     eb.ToTable("tb_song");
     eb.Ignore(a => a.Field1);
     eb.Property(a => a.Title).HasColumnType("varchar(50)").IsRequired();
@@ -59,8 +56,7 @@ fsql.CodeFirst.Entity<Song>(eb =>
     eb.HasMany(a => a.Tags).WithMany(a => a.Songs, typeof(Song_tag));
 });
 
-fsql.CodeFirst.Entity<SongType>(eb =>
-{
+fsql.CodeFirst.Entity<SongType>(eb => {
     eb.HasMany(a => a.Songs).WithOne(a => a.Type).HasForeignKey(a => a.TypeId);
     eb.HasData(new[]
     {
@@ -86,15 +82,13 @@ fsql.CodeFirst.Entity<SongType>(eb =>
     });
 });
 
-public class SongType
-{
+public class SongType {
     public int Id { get; set; }
     public string Name { get; set; }
 
     public List<Song> Songs { get; set; }
 }
-public class Song
-{
+public class Song {
     [Column(IsIdentity = true)]
     public int Id { get; set; }
     public string Title { get; set; }
