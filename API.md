@@ -96,7 +96,7 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | -- | -- | -- |
 | IsAutoSyncStructure | bool | 【开发环境必备】自动同步实体结构到数据库，程序运行中检查实体表是否存在，然后创建或修改 |
 | IsSyncStructureToLower | bool | 是否转小写映射，适合 pgsql |
-| IsSyncStructureToUpper | bool | 是否转小写映射，适合 oracle |
+| IsSyncStructureToUpper | bool | 是否转大写映射，适合 oracle、dameng |
 | IsNoneCommandParameter | bool | 是否不使用命令参数化执行，针对 Insert/Update |
 | IsGenerateCommandParameterWithLambda | bool | 是否生成命令参数化执行，针对 where lambda 表达式解析 |
 | IsLazyLoading | bool | 是否开启延时加载导航属性对象，导航属性需要声明 virtual |
