@@ -41,7 +41,7 @@
 | [GetRepository](https://github.com/2881099/FreeSql/wiki/Repository)\<TEntity, TKey\> | BaseRepository | 无 | 返回默认仓库功能实现 |
 | [CreateUnitOfWork](https://github.com/2881099/FreeSql/wiki/%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83) | IUnitOfWork | 无 | 创建基于仓储功能的工作单元，务必使用 using 包含使用 |
 | ToTreeList() | List\<TEntity\> | 无 | 将父子关系的数据以 TreeList 的形式返回 |
-| AsCteTree() | ISelect | 无 | 递归查询父子关系的所有子记录 |
+| AsTreeCte() | ISelect | (up, pathSelector, level) | 递归查询父子关系表 |
 
 ---
 
