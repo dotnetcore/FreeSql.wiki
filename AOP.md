@@ -71,7 +71,7 @@ A： 为了考虑一致性用法，全部封装在 ColumnAttribute 下，这样�
 
 FreeSql 提供 AOP 自定义特性功能，实现与多个 orm 共同拥有一套实体特性，可避免重复定义特性。
 
-> v1.4.0+ 已自动识别 EFCore 实体特性 Key/Required/NotMapped/Table/Column
+> v1.4.0+ 已自动识别 EFCore 实体特性 Key/Required/NotMapped/MaxLength/StringLength/DatabaseGenerated/Table/Column
 
 ```csharp
 fsql.Aop.ConfigEntity += (s, e) => {
