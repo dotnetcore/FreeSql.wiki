@@ -16,6 +16,9 @@ var t1 = fsql.DbFirst.GetDatabases();
 ```csharp
 var t2 = fsql.DbFirst.GetTablesByDatabase(fsql.DbFirst.GetDatabases()[0]);
 //返回包括表、列详情、主键、唯一键、索引、外键、备注等等
+
+var t3 = fsql.DbFirst.GetTableByName("table1");
+//返回表的列详情、主键、唯一键、索引、备注等等
 ```
 
 ## 安装 dotnet-tool 生成实体类（推荐使用）

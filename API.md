@@ -113,6 +113,7 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | -- | -- | -- | -- |
 | GetDatabases | List\<string\> | 无 | 获取所有数据库 |
 | GetTablesByDatabase | List\<DbTableInfo\> | string[] | 获取指定数据库的表信息，包括表、列详情、主键、唯一键、索引、外键、备注 |
+| GetTableByName | DbTableInfo | string | 获取指定单表信息，包括列详情、主键、唯一键、索引、备注 |
 | ExistsTable | bool | string | 判断表名是否存在 |
 
 ---
