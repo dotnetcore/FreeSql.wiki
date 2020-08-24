@@ -18,7 +18,7 @@
 
 | 属性 | 返回值 | 说明 |
 | -- | -- | -- |
-| Ado | IAdo | 数据库访问对象，封装了类似 SqlHelper 的操作 |
+| Ado | IAdo | 数据库访问对象，封装了类似 SqlHelper 操作：ExecuteNonQuery/ExecuteScalar/ExecuteConnectTest 等 |
 | [Aop](https://github.com/2881099/FreeSql/wiki/AOP) | IAop | 所有 AOP 拦截方法都在这里 |
 | [CodeFirst](https://github.com/2881099/FreeSql/wiki/API#CodeFirst) | ICodeFirst | 封装 CodeFirst 模式开发相关方法 |
 | [DbFirst](https://github.com/2881099/FreeSql/wiki/API#CodeFirst) | IDbFirst | 封装 DbFirst 模式开发相关方法 |
