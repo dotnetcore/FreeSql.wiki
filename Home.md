@@ -1,5 +1,7 @@
 FreeSql是一个功能强大的 .NET ORM 功能库，支持 .NetFramework 4.0+、.NetCore 2.1+、Xamarin 等支持 NetStandard 所有运行平台。
 
+QQ群：4336577(已满)、8578575(在线)、52508226(在线)
+
 ## 特性
 
 - [x] 支持 CodeFirst 迁移；
@@ -10,7 +12,7 @@ FreeSql是一个功能强大的 .NET ORM 功能库，支持 .NetFramework 4.0+�
 - [x] 支持导航属性查询，和延时加载；
 - [x] 支持同步/异步数据库操作方法，丰富多彩的链式查询方法；
 - [x] 支持读写分离、分表分库，租户设计；
-- [x] 支持多种数据库，MySql/SqlServer/PostgreSQL/Oracle/Sqlite/达梦/MsAccess；
+- [x] 支持多种数据库，MySql/SqlServer/PostgreSQL/Oracle/Sqlite/达梦/神通/人大进仓/MsAccess；
 
 * [入门](https://github.com/2881099/FreeSql/wiki/%e5%85%a5%e9%97%a8)
 * [安装](https://github.com/2881099/FreeSql/wiki/%e5%ae%89%e8%a3%85)
