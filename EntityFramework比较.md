@@ -24,6 +24,7 @@
 | CodeFirst FluentApi 语法兼容 EFCore | ✔ | - | ✔ |
 | CodeFirst 实体特性兼容 EFCore | ✔ | - | ✔ |
 | CodeFirst 自定义实体特性 | - | ✔ | ✔ |
+| DbFirst 根据数据库，生成实体类 | ✔ | ✔ | ✔ |
 | 导航属性(OneToOne) | ✔ | - | ✔ |
 | 导航属性(ManyToOne) | ✔ | - | ✔ |
 | 导航属性(OneToMany) | ✔ | - | ✔ |
