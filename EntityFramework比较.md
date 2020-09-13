@@ -30,6 +30,7 @@
 | 导航属性(OneToMany) | ✔ | - | ✔ |
 | 导航属性(ManyToMany) | - | - | ✔ |
 | 导航属性(Parent) [父子关系的实体类](https://github.com/2881099/FreeSql/wiki/%e6%9f%a5%e8%af%a2%e7%88%b6%e5%ad%90%e5%85%b3%e7%b3%bb) | - | - | ✔ |
+| 导航属性延时加载、贪婪加载、级联保存 | ✔ | - | ✔ |
 | 自定义表达式树解析 | - | - | ✔ |
 | 全局过滤器 | ✔ | - | ✔ |
 | 事务 | ✔ | ✔ | ✔ |
@@ -81,6 +82,7 @@
 | 删除时，不需要先查询数据 | - | ✔ | ✔ |
 | 删除时，返回影响的行数 | - | ✔ | ✔ |
 | 删除时，返回插入后的记录 | - | - | ✔ |
+| 级联保存 | ✔ | - | ✔ |
 | 添加或更新 | - | ✔ | ✔ |
 | 添加或更新，自动适配 merge into [参考文档](https://github.com/dotnetcore/FreeSql/wiki/%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9) | - | - | ✔ |
 | 批量编辑保存 [参考文档](https://github.com/dotnetcore/FreeSql/wiki/%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9#3beginedit-%E6%89%B9%E9%87%8F%E7%BC%96%E8%BE%91) | ✔ | - | ✔ |
