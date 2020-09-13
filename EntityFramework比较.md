@@ -27,10 +27,12 @@ ORM 都有自已看家本领，本文主要按 FreeSql 提供的功能进行列�
 | --- | --- | --- | --- |
 | CodeFirst 根据实体类型，创建表结构 | ✔ | ✔ | ✔ |
 | CodeFirst 根据实体类型，对比表结构 | ✔ | - | ✔ |
+| CodeFirst 根据实体类型注释，迁移表结构备注 | - | - | ✔ |
 | CodeFirst FluentApi | ✔ | - | ✔ |
 | CodeFirst FluentApi 语法兼容 EFCore | ✔ | - | ✔ |
 | CodeFirst 实体特性兼容 EFCore | ✔ | - | ✔ |
-| CodeFirst 自定义实体特性 | - | ✔ | ✔ |
+| CodeFirst 自定义实体特性(Aop) | - | ✔ | ✔ |
+| CodeFirst 类型转换映射(MapType) | ✔ | - | ✔ |
 | DbFirst 根据数据库，生成实体类 | ✔ | ✔ | ✔ |
 | 导航属性(OneToOne) | ✔ | - | ✔ |
 | 导航属性(ManyToOne) | ✔ | - | ✔ |
