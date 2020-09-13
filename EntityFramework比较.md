@@ -21,11 +21,11 @@ FreeSql .NET ORM 支持 MySql/SqlServer/PostgreSQL/Oracle/Sqlite/Firebird/达梦
 - 本文比较的功能 FreeSql 每种数据库基本都有提供，不像 EFCore 偏心偏科 SqlServer
 - 本文只比较官方提供的功能（不包含第三方扩展）
 
+![](https://img2020.cnblogs.com/blog/31407/202009/31407-20200914063104631-2088330287.png)
+
 ![](https://img2020.cnblogs.com/blog/31407/202009/31407-20200914063148941-1489586974.png)
 
 ![](https://img2020.cnblogs.com/blog/31407/202009/31407-20200914063955435-856878176.png)
-
-![](https://img2020.cnblogs.com/blog/31407/202009/31407-20200914063104631-2088330287.png)
 
 ## .NET ORM 整体功能比较
 
