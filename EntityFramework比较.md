@@ -59,6 +59,7 @@ ORM 功能实现的深度、层次不一样（比如 EFCore 支持 SqlServer 201
 | CRUD 时，不使用参数化 SQL 执行(NoneParameter) | - | - | ✔ |
 | CRUD 时，获取对应的 SQL(ToSql) | - | ✔ | ✔ |
 | CRUD 时，统一审计实体属性值(Aop.AuditValue) | - | - | ✔ |
+| | | | |
 | 插入(单条) | ✔ | ✔ | ✔ | |
 | 插入时，忽略/指定列 | - | ✔ | ✔ |
 | 插入时，返回影响的行数 | - | ✔ | ✔ |
@@ -70,6 +71,7 @@ ORM 功能实现的深度、层次不一样（比如 EFCore 支持 SqlServer 201
 | 批量插入 [性能测试结果参考文档](https://www.cnblogs.com/kellynic/p/10557882.html) | - | ✔ | ✔ | 
 | 批量插入时，自动分批 [参考文档](https://github.com/dotnetcore/FreeSql/wiki/%E6%B7%BB%E5%8A%A0#2%E6%89%B9%E9%87%8F%E6%8F%92%E5%85%A5) | - | - | ✔ |
 | 批量插入时，使用BulkCopy | - | - | ✔ |
+| | | | |
 | 更新(单条) | ✔ | ✔ | ✔ |
 | 更新时，动态条件(WhereDynamic) | - | ✔ | ✔ |
 | 更新时，根据实体对象更新 | - | ✔ | ✔ |
@@ -84,6 +86,7 @@ ORM 功能实现的深度、层次不一样（比如 EFCore 支持 SqlServer 201
 | 更新时，返回影响的行数 | - | ✔ | ✔ |
 | 更新时，返回插入后的记录 | - | - | ✔ |
 | 批量更新 | - | - | ✔ |
+| | | | |
 | 删除(单条) | ✔ | ✔ | ✔ |
 | 删除时，动态条件(WhereDynamic) | - | ✔ | ✔ |
 | 删除时，指定条件 | - | ✔ | ✔ |
@@ -95,6 +98,7 @@ ORM 功能实现的深度、层次不一样（比如 EFCore 支持 SqlServer 201
 | 添加或更新 | - | ✔ | ✔ |
 | 添加或更新，自动适配 merge into [参考文档](https://github.com/dotnetcore/FreeSql/wiki/%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9) | - | - | ✔ |
 | 批量编辑保存 [参考文档](https://github.com/dotnetcore/FreeSql/wiki/%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9#3beginedit-%E6%89%B9%E9%87%8F%E7%BC%96%E8%BE%91) | ✔ | - | ✔ |
+| | | | |
 | 查询(单条) | ✔ | ✔ | ✔ |
 | 查询时，分页 | ✔ | ✔ | ✔ |
 | 查询时，分页支持 SqlServer2008 | - | ✔ | ✔ |
