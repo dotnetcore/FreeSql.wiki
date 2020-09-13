@@ -1,16 +1,16 @@
 ## 基础信息比较
 
-| 功能项 | EFCore | SqlSugar | FreeSql | 说明 |
-| --- | --- | --- | --- | --- |
-| 出生时间 | 2015年(约) | 2014年(约) | 2018年12月 | |
-| 开源协议 | Apache-2.0 | Apache-2.0 | MIT | |
-| 单元测试数量 | 很多 | 无 | 5500+ | |
-| github star | 9.5k+ | 3.1k+ | 2.1k+ | |
-| github issues | 活跃 | 不活跃 | 活跃 | |
-| 支持平台 | .NET Core | .NET Framework 4.5+、.NET Core | .Net Framework 4.0+、.NETCore | |
-| 支持数据库 | 很多 | SqlServer/MySql/Sqlite/Oracle | MySql/SqlServer/PostgreSQL/Oracle/Sqlite/Firebird/达梦/人大金仓/神舟通用/Access | |
-| 生命周期 | Scoped | Scoped | Singleton | |
-| 使用方式 | DbContext | SugarClient | IFreeSql、DbContext、Repository、BaseEntity、DbConnection(类似 dapper 的扩展方法) | |
+| 功能项 | EFCore | SqlSugar | FreeSql |
+| --- | --- | --- | --- |
+| 出生时间 | 2015年(约) | 2014年(约) | 2018年12月 |
+| 开源协议 | Apache-2.0 | Apache-2.0 | MIT |
+| 单元测试数量 | 很多 | 无 | 5500+ |
+| github star | 9.5k+ | 3.1k+ | 2.1k+ |
+| github issues | 活跃 | 不活跃 | 活跃 |
+| 支持平台 | .NETCore | .NET4.5+、.NETCore | .NET4.0+、.NETCore |
+| 支持数据库 | 很多 | SqlServer/MySql/Sqlite/Oracle | 很多，并且行为一致 |
+| 生命周期 | Scoped | Scoped | Singleton |
+| 使用方式 | DbContext | SugarClient | IFreeSql、Repository |
 
 ## 整体功能比较
 
