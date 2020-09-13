@@ -49,9 +49,9 @@
 
 ## 使用指南
 
-* FreeSql有什么特色功能
+* [FreeSql有什么特色功能](https://github.com/2881099/FreeSql/wiki/%E9%AA%9A%E6%93%8D%E4%BD%9C)
 * Dapper比较
-* EntityFramework比较
+* [EntityFramework比较](https://github.com/2881099/FreeSql/wiki/EntityFramework%e6%af%94%e8%be%83)
 
 ## 学习与交流
 
