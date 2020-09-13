@@ -16,9 +16,8 @@ FreeSql 支持 MySql/SqlServer/PostgreSQL/Oracle/Sqlite/Firebird/达梦/人大�
 
 ORM 都有自已看家本领，本文主要按 FreeSql 提供的功能进行列举比较，如有冒犯请见谅，也欢迎向 FreeSql 提出功能建议。
 
-ORM 功能实现的深度、层次不一样，很难彻底比较：
+ORM 功能实现的深度、层次不一样（比如 EFCore 支持 SqlServer 2012，FreeSql 支持 SqlServer 2005），很难彻底比较：
 
-- 比如 EFCore 支持 SqlServer 2012+，FreeSql 支持 SqlServer 2005+
 - 本文比较的功能 FreeSql 每种数据库基本都有提供，不像 EFCore 偏心偏科 SqlServer
 - 本文只比较官方提供的功能（不包含第三方扩展）
 
