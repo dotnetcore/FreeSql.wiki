@@ -12,6 +12,8 @@
 | 生命周期 | Scoped | Scoped | Singleton |
 | 使用方式 | DbContext | SugarClient | IFreeSql、Repository |
 
+> FreeSql 支持 MySql/SqlServer/PostgreSQL/Oracle/Sqlite/Firebird/达梦/人大金仓/神舟通用/Access
+
 ## 整体功能比较
 
 | 功能项 | EFCore | SqlSugar | FreeSql | 说明 |
