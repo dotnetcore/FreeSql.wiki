@@ -4,7 +4,7 @@
 
 FreeSql 不愿做自己发光的金子，希望在 2020年 写下这篇完整一点的 .NET ORM 比较，为准备使用 FreeSql 的朋友解惑，能排上百度搜索引擎当然再好不过了。
 
-肯请动一动手指多多转发转发文章，并加上原文链接，谢谢！MarkDown：https://www.cnblogs.com/kellynic/p/13664720.md
+肯请动一动手指多多转发转发文章，并加上原文链接，谢谢！MarkDown：https://files.cnblogs.com/files/kellynic/ORM_VS.zip
 
 ## 基础信息比较
 
