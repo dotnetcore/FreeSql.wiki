@@ -99,7 +99,7 @@ FreeSql .NET ORM 支持 MySql/SqlServer/PostgreSQL/Oracle/Sqlite/Firebird/达梦
 | .NET ORM 更新时，使用乐观行锁 | ✔ | ✔ | - |
 | .NET ORM 更新时，使用悲观锁 | ✔ | - | - |
 | .NET ORM 更新时，返回影响的行数 | ✔ | - | ✔ |
-| .NET ORM 更新时，返回插入后的记录 | ✔ | - | - |
+| .NET ORM 更新时，返回更新后的记录 | ✔ | - | - |
 | .NET ORM 批量更新 | ✔ | - | - |
 | | | | |
 | .NET ORM 删除(单条) | ✔ | ✔ | ✔ |
