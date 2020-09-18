@@ -168,6 +168,7 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | 【其他】 |
 | As | \<this\> | string alias = "a" | 指定别名 |
 | Master | \<this\> | | 指定从主库查询（默认查询从库） |
+| CommandTimeout | \<this\> | int | 命令超时设置(秒) |
 | WithTransaction | \<this\> | DbTransaction | 设置事务对象 |
 | WithConnection | \<this\> | DbConnection | 设置连接对象 |
 | WithLock | \<this\> | Enum | SqlServer NoLock 等特有的设置 |
@@ -187,7 +188,9 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | InsertIdentity | \<this\> | 无 | 指明插入自增列 |
 | InsertColumns | \<this\> | Lambda | 只插入的列 |
 | IgnoreColumns | \<this\> | Lambda | 忽略的列 |
+| CommandTimeout | \<this\> | int | 命令超时设置(秒) |
 | WithTransaction | \<this\> | DbTransaction | 设置事务对象 |
+| WithConnection | \<this\> | DbConnection | 设置连接对象 |
 | ToSql | string | | 返回即将执行的SQL语句 |
 | [OnDuplicateKeyUpdate](https://github.com/2881099/FreeSql/wiki/%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9) | OnDuplicateKeyUpdate\<T1\> | 无 | MySql 特有的功能，On Duplicate Key Update |
 | [OnConflictDoUpdate](https://github.com/2881099/FreeSql/wiki/%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9) | OnConflictDoUpdate\<T1\> | 无 | PostgreSQL 特有的功能，On Conflict Do Update |
@@ -213,7 +216,9 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | Where | \<this\> | string, parms | 原生sql语法条件，Where("id = ?id", new { id = 1 }) |
 | Where | \<this\> | T1 \| IEnumerable\<T1\> | 传入实体或集合，将其主键作为条件 |
 | WhereExists | \<this\> | ISelect | 子查询是否存在 |
+| CommandTimeout | \<this\> | int | 命令超时设置(秒) |
 | WithTransaction | \<this\> | DbTransaction | 设置事务对象 |
+| WithConnection | \<this\> | DbConnection | 设置连接对象 |
 | ToSql | string | | 返回即将执行的SQL语句 |
 | ExecuteAffrows | long | | 执行SQL语句，返回影响的行数 |
 | ExecuteUpdated | List\<T1\> | | 执行SQL语句，返回更新后的记录 |
@@ -228,7 +233,9 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | Where | \<this\> | string, parms | 原生sql语法条件，Where("id = ?id", new { id = 1 }) |
 | Where | \<this\> | T1 \| IEnumerable\<T1\> | 传入实体或集合，将其主键作为条件 |
 | WhereExists | \<this\> | ISelect | 子查询是否存在 |
+| CommandTimeout | \<this\> | int | 命令超时设置(秒) |
 | WithTransaction | \<this\> | DbTransaction | 设置事务对象 |
+| WithConnection | \<this\> | DbConnection | 设置连接对象 |
 | ToSql | string | | 返回即将执行的SQL语句 |
 | ExecuteAffrows | long | | 执行SQL语句，返回影响的行数 |
 | ExecuteDeleted | List\<T1\> | | 执行SQL语句，返回被删除的记录 |
