@@ -157,6 +157,7 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | OrderBy | \<this\> | Lambda | 按列排序，OrderBy(a => a.Time)，可多次使用 |
 | OrderByDescending | \<this\> | Lambda | 按列倒向排序，OrderByDescending(a => a.Time) |
 | OrderBy | \<this\> | string, parms | 按原生sql语法排序，OrderBy("count(name) + ?cc", new { cc = 1 }) |
+| OrderByPropertyName | string, bool | 按属性名字符串排序（支持导航属性） |
 | 【联表】 |
 | LeftJoin | \<this\> | Lambda | 左联查询，可使用导航属性，或指定关联的实体类型 |
 | InnerJoin | \<this\> | Lambda | 联接查询，可使用导航属性，或指定关联的实体类型 |
