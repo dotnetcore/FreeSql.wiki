@@ -2,6 +2,10 @@ FreeSql是功能强大的 .NET ORM，支持 .NetFramework 4.0+、.NetCore 2.1+�
 
 QQ群：4336577(已满)、8578575(在线)、52508226(在线)
 
+- 欢迎微信关注 **dotNET搬砖队**，分享.NET Core+FreeSql相关技术栈
+
+![分享.NET Core+FreeSql相关技术](https://pic.downk.cc/item/5f80867d1cd1bbb86bc67041.jpg)
+
 ## 特性
 
 - [x] 支持 CodeFirst 迁移；
