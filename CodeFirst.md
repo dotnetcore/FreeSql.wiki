@@ -6,7 +6,7 @@ FreeSql 支持 CodeFirst 迁移结构至数据库，这应该是(O/RM)必须标�
 
 ```csharp
 IFreeSql fsql = new FreeSql.FreeSqlBuilder()
-    .UseConnectionString(FreeSql.DataType.MySql, "Data Source=127.0.0.1;Port=3306;User ID=root;Password=root;Initial Catalog=cccddd;Charset=utf8;SslMode=none;Max pool size=10")
+    .UseConnectionString(FreeSql.DataType.MySql,"Data Source=127.0.0.1;Port=3306;User ID=root;Password=root;Initial Catalog=cccddd;Charset=utf8;SslMode=none;Max pool size=10")
     .UseAutoSyncStructure(true) //自动同步实体结构【开发环境必备】
     .UseMonitorCommand(cmd => Console.Write(cmd.CommandText))
     .Build(); //请务必定义成 Singleton 单例模式
@@ -42,11 +42,11 @@ IFreeSql fsql = new FreeSql.FreeSqlBuilder()
 
 FreeSql提供两种CodeFirst移迁方法，自动和手动。
 
-> 注意：谨慎、谨慎、谨慎在生产环境中使用该功能。
+> **注意**：谨慎、谨慎、谨慎在生产环境中使用该功能。
 
-> 注意：谨慎、谨慎、谨慎在生产环境中使用该功能。
+> **注意**：谨慎、谨慎、谨慎在生产环境中使用该功能。
 
-> 注意：谨慎、谨慎、谨慎在生产环境中使用该功能。
+> **注意**：谨慎、谨慎、谨慎在生产环境中使用该功能。
 
 ### 自动同步实体结构【开发环境必备】
 
@@ -59,6 +59,10 @@ fsql.CodeFirst.IsAutoSyncDataStructure = true;
 > 此功能默认为开启状态，发布正式环境后，请修改此设置。
 
 > 虽然【自动同步实体结构】功能开发非常好用，但是有个坏处，就是数据库后面会很乱，没用的字段可能一大堆，应尽量控制实体或属性命名的修改。
+
+
+- 注意：只有当CURD到此表时，才会自动生成表结构。如需系统运行时迁移表结构，请使用**SyncStructure**方法
+- FreeSql不会帮你生成数据库，需要你手动创建数据库。**如果你使用Mysql、Sql Server，需要自动创建数据库.请参考此代码，自行copy，[FreeSqlExtensions.cs](https://github.com/luoyunchong/dotnetcore-examples/blob/master/ORM/FreeSql/OvOv.FreeSql/FreeSqlExtensions.cs)**
 
 ### 禁用迁移
 
@@ -114,6 +118,70 @@ CREATE TABLE IF NOT EXISTS `cccddd`.`Topic` (
 ```csharp
 var t2 = fsql.CodeFirst.SyncStructure<Topic>();
 //同步实体类型到数据库
+```
+
+#### 批量生成表结构
+- void  SyncStructure(params Type[]) 重载方法支持数组,同步实体类型集合到数据库
+- IEntity类，是实体类所在程序集的一个类即可。
+下面是二种方法。
+1.扫描 IEntity类所在程序集，反射得到类上有特性标签为TableAttribute 的所有类，该方法需在实体类上指定了 [Table(Name = "xxx")]特性标签
+```csharp
+public class ReflexHelper
+{
+        public static Type[] GetTypesByTableAttribute()
+        {
+            List<Type> tableAssembies = new List<Type>();
+            foreach (Type type in Assembly.GetAssembly(typeof(IEntity)).GetExportedTypes())
+            {
+                foreach (Attribute attribute in type.GetCustomAttributes())
+                {
+                    if (attribute is TableAttribute tableAttribute)
+                    {
+                        if (tableAttribute.DisableSyncStructure == false)
+                        {
+                            tableAssembies.Add(type);
+                        }
+                    }
+                }
+            };
+            return tableAssembies.ToArray();
+        }
+}
+```
+调用
+```csharp
+fsql.CodeFirst.SyncStructure(ReflexHelper.GetTypesByTableAttribute());
+```
+
+2.ReflexHelper.cs类增加GetTypesByNameSpace方法，通过命名空间得到所有要创建的实体类.根据需要调整entitiesFullName下的命名空间值。比如我们创建一个Entities文件夹，用于存放实体类。该方法通过筛选 IEntity类所在程序集所有的实体类。他们的命名空间都是LinCms.Entities开头，内部通过StartsWith判断。
+```
+  public static Type[] GetTypesByNameSpace()
+        {
+            List<Type> tableAssembies = new List<Type>();
+            List<string> entitiesFullName = new List<string>()
+            {
+                "LinCms.Entities.Settings",
+                "LinCms.Entities.Base",
+            };
+
+            foreach (Type type in Assembly.GetAssembly(typeof(IEntity)).GetExportedTypes())
+            {
+                foreach (var fullname in entitiesFullName)
+                {
+                    if (type.FullName.StartsWith(fullname) && type.IsClass)
+                    {
+                        tableAssembies.Add(type);
+                    }
+                }
+
+            }
+            return tableAssembies.ToArray();
+        }
+```
+或通过调用同步所有表结构
+
+```csharp
+fsql.CodeFirst.SyncStructure(ReflexHelper.GetTypesByNameSpace());
 ```
 
 ## 实体特性
