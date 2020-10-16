@@ -176,8 +176,11 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | WithLock | \<this\> | Enum | SqlServer NoLock 等特有的设置 |
 | ForUpdate | \<this\> | bool | 排他更新锁，对不同的数据库已作适配，详细说明见注释 |
 | AsQueryable | IQueryable |  | 将 ISelect 转换为 IQueryable，此方法主要用于扩展，比如：abp IRepository GetAll() 接口方法需要返回 IQueryable 对象。注意：IQueryable 方法污染较为严重，请尽量避免此转换 |
-| ToTreeList() | List\<TEntity\> | 无 | 将父子关系的数据以 TreeList 的形式返回 |
-| AsTreeCte() | ISelect | (up, pathSelector, level) | 递归查询父子关系表 |
+| InsertInto | int | string, Lambda | 将查询转换为 INSERT INTO tableName SELECT ... FROM t 执行插入 |
+| ToUpdate | IUpdate\<TENtity\> | 无 | 将查询转为更新对象 |
+| ToDelete | IDelete\<TENtity\> | 无 | 将查询转为删除对象 |
+| ToTreeList | List\<TEntity\> | 无 | 将父子关系的数据以 TreeList 的形式返回 |
+| AsTreeCte | ISelect | (up, pathSelector, level) | 递归查询父子关系表 |
 
 
 ---
