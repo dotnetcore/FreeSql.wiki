@@ -20,10 +20,10 @@
 | 属性 | 返回值 | 说明 |
 | -- | -- | -- |
 | Ado | IAdo | 数据库访问对象，封装了类似 SqlHelper 操作：ExecuteNonQuery/ExecuteScalar/ExecuteConnectTest 等 |
-| [Aop](https://github.com/2881099/FreeSql/wiki/AOP) | IAop | 所有 AOP 拦截方法都在这里 |
-| [CodeFirst](https://github.com/2881099/FreeSql/wiki/API#CodeFirst) | ICodeFirst | 封装 CodeFirst 模式开发相关方法 |
-| [DbFirst](https://github.com/2881099/FreeSql/wiki/API#CodeFirst) | IDbFirst | 封装 DbFirst 模式开发相关方法 |
-| [GlobalFilter](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8) | GlobalFilter | 全局过滤设置，可默认附加为 Select/Update/Delete 条件 |
+| [Aop](AOP) | IAop | 所有 AOP 拦截方法都在这里 |
+| [CodeFirst](API#CodeFirst) | ICodeFirst | 封装 CodeFirst 模式开发相关方法 |
+| [DbFirst](API#CodeFirst) | IDbFirst | 封装 DbFirst 模式开发相关方法 |
+| [GlobalFilter](%e8%bf%87%e6%bb%a4%e5%99%a8) | GlobalFilter | 全局过滤设置，可默认附加为 Select/Update/Delete 条件 |
 
 | 方法 | 返回值 | 参数 | 说明 |
 | -- | -- | -- | -- |
@@ -32,15 +32,15 @@
 | Update\<TEntity\> | IUpdate\<TEntity\> | 无 | 准备更新数据 |
 | Delete\<TEntity\> | IDelete\<TEntity\> | 无 | 准备删除 |
 | InsertOrUpdate\<TEntity\> | IInsertOrUpdate\<TEntity\> | 无 | 插入或更新数据 |
-| Transaction | void | Action | 开启事务（不支持异步），[其他事务](https://github.com/2881099/FreeSql/wiki/%e4%ba%8b%e5%8a%a1) |
+| Transaction | void | Action | 开启事务（不支持异步），[其他事务](%e4%ba%8b%e5%8a%a1) |
 
 | 扩展方法 | 返回值 | 参数 | 说明 |
 | -- | -- | -- | -- |
 | Select\<T1, T2, ... T10\> | ISelect | 无 | 准备多表查询 |
-| [CreateDbContext](https://github.com/2881099/FreeSql/wiki/DbContext) | DbContext | 无 | 创建普通数据上下文档对象，该对象功能类似于 EFCore |
+| [CreateDbContext](DbContext) | DbContext | 无 | 创建普通数据上下文档对象，该对象功能类似于 EFCore |
 | SetDbContextOptions | - | Action | 设置此 IFreeSql 下 DbContext 选项设置 |
-| [GetRepository](https://github.com/2881099/FreeSql/wiki/Repository)\<TEntity, TKey\> | BaseRepository | 无 | 返回默认仓库功能实现 |
-| [CreateUnitOfWork](https://github.com/2881099/FreeSql/wiki/%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83) | IUnitOfWork | 无 | 创建基于仓储功能的工作单元，务必使用 using 包含使用 |
+| [GetRepository](Repository)\<TEntity, TKey\> | BaseRepository | 无 | 返回默认仓库功能实现 |
+| [CreateUnitOfWork](%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83) | IUnitOfWork | 无 | 创建基于仓储功能的工作单元，务必使用 using 包含使用 |
 
 ---
 
@@ -73,8 +73,8 @@
 | Attach | - | TEntity | 附加实体到状态管理，可用于不查询就更新或删除 |
 | Attach | - | IEnumerable\<TEntity\> | 批量附加实体到状态管理 |
 | AttachOnlyPrimary | - | TEntity | 只附加实体的主键数据到状态管理 |
-| [SaveMany](https://github.com/2881099/FreeSql/wiki/%E8%81%94%E7%BA%A7%E4%BF%9D%E5%AD%98#savemany) | - | TEntity, string | 保存实体的指定 ManyToMany/OneToMany 导航属性（完整对比） |
-| [BeginEdit](https://github.com/dotnetcore/FreeSql/wiki/%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9#3beginedit-%E6%89%B9%E9%87%8F%E7%BC%96%E8%BE%91) | - | List\<TEntity\> | 准备编辑一个 List 实体 |
+| [SaveMany](%E8%81%94%E7%BA%A7%E4%BF%9D%E5%AD%98#savemany) | - | TEntity, string | 保存实体的指定 ManyToMany/OneToMany 导航属性（完整对比） |
+| [BeginEdit](%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9#3beginedit-%E6%89%B9%E9%87%8F%E7%BC%96%E8%BE%91) | - | List\<TEntity\> | 准备编辑一个 List 实体 |
 | EndEdit | int | 无 | 完成编辑数据，进行保存动作 |
 
 > 状态管理，可实现 Update 只更新变化的字段（不更新所有字段），灵活使用 Attach 和 Update 用起来非常舒服。
@@ -197,8 +197,8 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | WithTransaction | \<this\> | DbTransaction | 设置事务对象 |
 | WithConnection | \<this\> | DbConnection | 设置连接对象 |
 | ToSql | string | | 返回即将执行的SQL语句 |
-| [OnDuplicateKeyUpdate](https://github.com/2881099/FreeSql/wiki/%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9) | OnDuplicateKeyUpdate\<T1\> | 无 | MySql 特有的功能，On Duplicate Key Update |
-| [OnConflictDoUpdate](https://github.com/2881099/FreeSql/wiki/%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9) | OnConflictDoUpdate\<T1\> | 无 | PostgreSQL 特有的功能，On Conflict Do Update |
+| [OnDuplicateKeyUpdate](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9) | OnDuplicateKeyUpdate\<T1\> | 无 | MySql 特有的功能，On Duplicate Key Update |
+| [OnConflictDoUpdate](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9) | OnConflictDoUpdate\<T1\> | 无 | PostgreSQL 特有的功能，On Conflict Do Update |
 | ExecuteAffrows | long | | 执行SQL语句，返回影响的行数 |
 | ExecuteIdentity | long | | 执行SQL语句，返回自增值 |
 | ExecuteInserted | List\<T1\> | | 执行SQL语句，返回插入后的记录 |

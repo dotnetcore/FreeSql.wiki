@@ -68,7 +68,7 @@ public SongsController(IBaseRepository<Song> repos1) {
 
 > 依赖注入的方式可实现全局【过滤与验证】的设定，方便租户功能的设计；
 
-更多资料：[《过滤器、全局过滤器》](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8)
+更多资料：[《过滤器、全局过滤器》](%e8%bf%87%e6%bb%a4%e5%99%a8)
 
 ## 状态管理
 
@@ -138,7 +138,7 @@ SqlServer 提供的 output inserted 特性，在表使用了自增或数据库�
 
 ## 联级保存
 
-请移步文档[《联级保存》](https://github.com/2881099/FreeSql/wiki/%e8%81%94%e7%ba%a7%e4%bf%9d%e5%ad%98)
+请移步文档[《联级保存》](%e8%81%94%e7%ba%a7%e4%bf%9d%e5%ad%98)
 
 ## API
 
@@ -169,23 +169,23 @@ SqlServer 提供的 output inserted 特性，在表使用了自增或数据库�
 | Attach | - | TEntity | 附加实体到状态管理，可用于不查询就更新或删除 |
 | Attach | - | IEnumerable\<TEntity\> | 批量附加实体到状态管理 |
 | AttachOnlyPrimary | - | TEntity | 只附加实体的主键数据到状态管理 |
-| [SaveMany](https://github.com/2881099/FreeSql/wiki/%E8%81%94%E7%BA%A7%E4%BF%9D%E5%AD%98#savemany) | - | TEntity, string | 保存实体的指定 ManyToMany/OneToMany 导航属性（完整对比） |
-| [BeginEdit](https://github.com/dotnetcore/FreeSql/wiki/%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9#3beginedit-%E6%89%B9%E9%87%8F%E7%BC%96%E8%BE%91) | - | List\<TEntity\> | 准备编辑一个 List 实体 |
+| [SaveMany](%E8%81%94%E7%BA%A7%E4%BF%9D%E5%AD%98#savemany) | - | TEntity, string | 保存实体的指定 ManyToMany/OneToMany 导航属性（完整对比） |
+| [BeginEdit](%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9#3beginedit-%E6%89%B9%E9%87%8F%E7%BC%96%E8%BE%91) | - | List\<TEntity\> | 准备编辑一个 List 实体 |
 | EndEdit | int | 无 | 完成编辑数据，进行保存动作 |
 
 > 状态管理，可实现 Update 只更新变化的字段（不更新所有字段），灵活使用 Attach 和 Update 用起来非常舒服。
 
 ## 参考资料
 
-- [《学习FreeSql之一：添加数据》](https://github.com/2881099/FreeSql/wiki/%e6%b7%bb%e5%8a%a0)
-- [《学习FreeSql之二：删除数据》](https://github.com/2881099/FreeSql/wiki/%e5%88%a0%e9%99%a4)
-- [《学习FreeSql之三：修改数据》](https://github.com/2881099/FreeSql/wiki/%e4%bf%ae%e6%94%b9)
-- [《学习FreeSql之四：查询数据》](https://github.com/2881099/FreeSql/wiki/%e6%9f%a5%e8%af%a2)
-- [《优化之：延时加载》](https://github.com/2881099/FreeSql/wiki/%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd)
-- [《优化之：贪婪加载》](https://github.com/2881099/FreeSql/wiki/%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
-- [《分表、分库》](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
-- [《租户》](https://github.com/2881099/FreeSql/wiki/%e7%a7%9f%e6%88%b7)
-- [《过滤器、全局过滤器》](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8)
-- [《AOP》](https://github.com/2881099/FreeSql/wiki/AOP)
-- [《UnitOfWork》](https://github.com/2881099/FreeSql/wiki/%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83)
-- [《DbContext》](https://github.com/2881099/FreeSql/wiki/DbContext)
+- [《学习FreeSql之一：添加数据》](%e6%b7%bb%e5%8a%a0)
+- [《学习FreeSql之二：删除数据》](%e5%88%a0%e9%99%a4)
+- [《学习FreeSql之三：修改数据》](%e4%bf%ae%e6%94%b9)
+- [《学习FreeSql之四：查询数据》](%e6%9f%a5%e8%af%a2)
+- [《优化之：延时加载》](%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd)
+- [《优化之：贪婪加载》](%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
+- [《分表、分库》](%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
+- [《租户》](%e7%a7%9f%e6%88%b7)
+- [《过滤器、全局过滤器》](%e8%bf%87%e6%bb%a4%e5%99%a8)
+- [《AOP》](AOP)
+- [《UnitOfWork》](%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83)
+- [《DbContext》](DbContext)

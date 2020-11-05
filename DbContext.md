@@ -216,7 +216,7 @@ Guid Id 的情况下，执行三次命令：前两次插入合并执行，update
 
 ## 联级保存
 
-请移步文档[《联级保存》](https://github.com/2881099/FreeSql/wiki/%e8%81%94%e7%ba%a7%e4%bf%9d%e5%ad%98)
+请移步文档[《联级保存》](%e8%81%94%e7%ba%a7%e4%bf%9d%e5%ad%98)
 
 ## 实体变化事件
 
@@ -276,8 +276,8 @@ DbContext.SaveChanges，或者 Repository 对实体的 Insert/Update/Delete，�
 
 ## 参考资料
 
-- [《分表、分库》](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
-- [《租户》](https://github.com/2881099/FreeSql/wiki/%e7%a7%9f%e6%88%b7)
-- [《过滤器、全局过滤器》](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8)
-- [《AOP》](https://github.com/2881099/FreeSql/wiki/AOP)
-- [《UnitOfWork》](https://github.com/2881099/FreeSql/wiki/%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83)
+- [《分表、分库》](%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
+- [《租户》](%e7%a7%9f%e6%88%b7)
+- [《过滤器、全局过滤器》](%e8%bf%87%e6%bb%a4%e5%99%a8)
+- [《AOP》](AOP)
+- [《UnitOfWork》](%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83)

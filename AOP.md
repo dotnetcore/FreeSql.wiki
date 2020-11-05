@@ -122,7 +122,7 @@ fsql.Aop.AuditDataReader += (_, e) =>
 
 FreeSql 内部表达式支持非常丰富，对各大数据库的兼容度也做得很好。
 
-> 有关表达式支持到的程度，可点击查看详细wiki：[https://github.com/2881099/FreeSql/wiki/%E8%A1%A8%E8%BE%BE%E5%BC%8F%E5%87%BD%E6%95%B0](https://github.com/2881099/FreeSql/wiki/%E8%A1%A8%E8%BE%BE%E5%BC%8F%E5%87%BD%E6%95%B0)
+> 有关表达式支持到的程度，可点击查看详细wiki：[%E8%A1%A8%E8%BE%BE%E5%BC%8F%E5%87%BD%E6%95%B0](%E8%A1%A8%E8%BE%BE%E5%BC%8F%E5%87%BD%E6%95%B0)
 
 即便如此丰富，也仍然无法满足用户需求，FreeSql 对外开放了自定义表达式解析接口：
 
@@ -137,15 +137,15 @@ fsql.Aop.ParseExpression += (s, e) => {
 
 ## 参考资料
 
-- [《数据库事务》](https://github.com/2881099/FreeSql/wiki/%e4%ba%8b%e5%8a%a1)
-- [《性能》](https://github.com/2881099/FreeSql/wiki/%e6%80%a7%e8%83%bd)
-* [《CodeFirst模式开发介绍》](https://github.com/2881099/FreeSql/wiki/CodeFirst)
-    * [《CodeFirst模式之一：实体特性》](https://github.com/2881099/FreeSql/wiki/%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
-    * [《CodeFirst模式之二：FluentApi》](https://github.com/2881099/FreeSql/wiki/FluentApi)
-    * [《CodeFirst模式之三：自定义特性》](https://github.com/2881099/FreeSql/wiki/%e8%87%aa%e5%ae%9a%e4%b9%89%e7%89%b9%e6%80%a7)
-    * [《CodeFirst模式之四：类型映射》](https://github.com/2881099/FreeSql/wiki/%e7%b1%bb%e5%9e%8b%e6%98%a0%e5%b0%84)
-    * [《CodeFirst模式之五：迁移结构》](https://github.com/2881099/FreeSql/wiki/CodeFirst#%e8%bf%81%e7%a7%bb%e7%bb%93%e6%9e%84)
-- [《DbFirst模式开发介绍》](https://github.com/2881099/FreeSql/wiki/DbFirst)
-- [《分表、分库》](https://github.com/2881099/FreeSql/wiki/%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
-- [《过滤器、全局过滤器》](https://github.com/2881099/FreeSql/wiki/%e8%bf%87%e6%bb%a4%e5%99%a8)
-- [《租户》](https://github.com/2881099/FreeSql/wiki/%e7%a7%9f%e6%88%b7)
+- [《数据库事务》](%e4%ba%8b%e5%8a%a1)
+- [《性能》](%e6%80%a7%e8%83%bd)
+* [《CodeFirst模式开发介绍》](CodeFirst)
+    * [《CodeFirst模式之一：实体特性》](%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
+    * [《CodeFirst模式之二：FluentApi》](FluentApi)
+    * [《CodeFirst模式之三：自定义特性》](%e8%87%aa%e5%ae%9a%e4%b9%89%e7%89%b9%e6%80%a7)
+    * [《CodeFirst模式之四：类型映射》](%e7%b1%bb%e5%9e%8b%e6%98%a0%e5%b0%84)
+    * [《CodeFirst模式之五：迁移结构》](CodeFirst#%e8%bf%81%e7%a7%bb%e7%bb%93%e6%9e%84)
+- [《DbFirst模式开发介绍》](DbFirst)
+- [《分表、分库》](%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
+- [《过滤器、全局过滤器》](%e8%bf%87%e6%bb%a4%e5%99%a8)
+- [《租户》](%e7%a7%9f%e6%88%b7)

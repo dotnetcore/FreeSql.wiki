@@ -45,7 +45,7 @@ public class UserGroup : BaseEntity<UserGroup, int> {
     public string GroupName { get; set; }
 }
 ```
-> 有关更多实体的特性配置，请参考资料：https://github.com/2881099/FreeSql/wiki/%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7
+> 有关更多实体的特性配置，请参考资料：%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7
 
 2、定义一个主键 Guid 的实体类型，保存数据时会自动产生有序不重复的 Guid 值（不用自己指定 Guid.NewGuid()）；
 
@@ -104,6 +104,6 @@ var items = UserGroup.Where(a => a.Id > 10).ToList();
 
 支持多表查询时，软删除条件会附加在每个表中；
 
-> 有关更多查询方法，请参考资料：https://github.com/2881099/FreeSql/wiki/%e6%9f%a5%e8%af%a2
+> 有关更多查询方法，请参考资料：%e6%9f%a5%e8%af%a2
 
 示范项目：https://github.com/2881099/FreeSql/tree/master/Examples/base_entity

@@ -53,7 +53,7 @@ FreeSql .NET ORM 支持 MySql/SqlServer/PostgreSQL/Oracle/Sqlite/Firebird/达梦
 | .NET ORM 导航属性(ManyToOne) | ✔ | ✔ | - |
 | .NET ORM 导航属性(OneToMany) | ✔ | ✔ | - |
 | .NET ORM 导航属性(ManyToMany) | ✔ | - | - |
-| .NET ORM 导航属性(Parent) [父子关系的实体类](https://github.com/2881099/FreeSql/wiki/%e6%9f%a5%e8%af%a2%e7%88%b6%e5%ad%90%e5%85%b3%e7%b3%bb) | ✔ | - | - |
+| .NET ORM 导航属性(Parent) [父子关系的实体类](%e6%9f%a5%e8%af%a2%e7%88%b6%e5%ad%90%e5%85%b3%e7%b3%bb) | ✔ | - | - |
 | .NET ORM 导航属性延时加载、贪婪加载、级联保存 | ✔ | ✔ | - |
 | .NET ORM 自定义表达式树解析 | ✔ | - | - |
 | .NET ORM 全局过滤器 | ✔ | ✔ | - |
@@ -84,7 +84,7 @@ FreeSql .NET ORM 支持 MySql/SqlServer/PostgreSQL/Oracle/Sqlite/Firebird/达梦
 | .NET ORM 插入时，On Duplicate Key Update | ✔ | - | - |
 | .NET ORM 插入时，On Conflict Do Update | ✔ | - | - |
 | .NET ORM 批量插入 [性能测试结果参考文档](https://www.cnblogs.com/kellynic/p/10557882.html) | ✔ |  - | ✔ |
-| .NET ORM 批量插入时，自动分批 [参考文档](https://github.com/dotnetcore/FreeSql/wiki/%E6%B7%BB%E5%8A%A0#2%E6%89%B9%E9%87%8F%E6%8F%92%E5%85%A5) | ✔ | - | - |
+| .NET ORM 批量插入时，自动分批 [参考文档](%E6%B7%BB%E5%8A%A0#2%E6%89%B9%E9%87%8F%E6%8F%92%E5%85%A5) | ✔ | - | - |
 | .NET ORM 批量插入时，使用BulkCopy | ✔ | - | - |
 | | | | |
 | .NET ORM 更新(单条) | ✔ | ✔ | ✔ |
@@ -111,14 +111,14 @@ FreeSql .NET ORM 支持 MySql/SqlServer/PostgreSQL/Oracle/Sqlite/Firebird/达梦
 | .NET ORM 删除时，返回插入后的记录 | ✔ | - | - |
 | .NET ORM 级联保存 | ✔ | ✔ | - |
 | .NET ORM 添加或更新 | ✔ | - | ✔ |
-| .NET ORM 添加或更新，自动适配 merge into [参考文档](https://github.com/dotnetcore/FreeSql/wiki/%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9) | ✔ | - | - |
-| .NET ORM 批量编辑保存 [参考文档](https://github.com/dotnetcore/FreeSql/wiki/%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9#3beginedit-%E6%89%B9%E9%87%8F%E7%BC%96%E8%BE%91) | ✔ | ✔ | - |
+| .NET ORM 添加或更新，自动适配 merge into [参考文档](%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9) | ✔ | - | - |
+| .NET ORM 批量编辑保存 [参考文档](%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9#3beginedit-%E6%89%B9%E9%87%8F%E7%BC%96%E8%BE%91) | ✔ | ✔ | - |
 | | | | |
 | .NET ORM 查询(单条) | ✔ | ✔ | ✔ |
 | .NET ORM 查询时，分页 | ✔ | ✔ | ✔ |
 | .NET ORM 查询时，分页支持 SqlServer2008 | ✔ | - | ✔ |
 | .NET ORM 查询时，动态条件(WhereDynamic) | ✔ | - | ✔ |
-| .NET ORM 查询时，动态过滤条件(WhereDynamicFilter) [参考文档](https://github.com/dotnetcore/FreeSql/wiki/%E6%9F%A5%E8%AF%A2#%E7%89%B9%E5%88%AB%E4%BB%8B%E7%BB%8D-wheredynamicfilter) | ✔ | - | ✔ |
+| .NET ORM 查询时，动态过滤条件(WhereDynamicFilter) [参考文档](%E6%9F%A5%E8%AF%A2#%E7%89%B9%E5%88%AB%E4%BB%8B%E7%BB%8D-wheredynamicfilter) | ✔ | - | ✔ |
 | .NET ORM 查询时，自动附加全局过滤器条件 | ✔ | - | - |
 | .NET ORM 查询时，多表条件传播(WhereCascade) | ✔ | - | - |
 | .NET ORM 查询时，在 lambda 中使用导航属性 | ✔ | ✔ | - |
@@ -126,7 +126,7 @@ FreeSql .NET ORM 支持 MySql/SqlServer/PostgreSQL/Oracle/Sqlite/Firebird/达梦
 | .NET ORM 查询时，传 Sql 作二次查询(WithSql) | ✔ | - | ✔ |
 | .NET ORM 查询时，子查询(Exists) | ✔ | - | ✔ |
 | .NET ORM 查询时，子查询(In) | ✔ | - | ✔ |
-| .NET ORM 查询时，子查询拼接结果(string.Join) [参考文档](https://github.com/dotnetcore/FreeSql/wiki/%E5%A4%9A%E8%A1%A8%E6%9F%A5%E8%AF%A2#7%E5%AD%90%E8%A1%A8join) | ✔ | - | - |
+| .NET ORM 查询时，子查询拼接结果(string.Join) [参考文档](%E5%A4%9A%E8%A1%A8%E6%9F%A5%E8%AF%A2#7%E5%AD%90%E8%A1%A8join) | ✔ | - | - |
 | .NET ORM 查询时，使用分组聚合(GroupBy/Having) | ✔ | ✔ | ✔ |
 | .NET ORM 查询时，使用 Linq To Sql 语法 | ✔ | ✔ | - |
-| .NET ORM 查询时，针对树形结构表 [父子关系的实体类](https://github.com/2881099/FreeSql/wiki/%e6%9f%a5%e8%af%a2%e7%88%b6%e5%ad%90%e5%85%b3%e7%b3%bb) | ✔ | - | - |
+| .NET ORM 查询时，针对树形结构表 [父子关系的实体类](%e6%9f%a5%e8%af%a2%e7%88%b6%e5%ad%90%e5%85%b3%e7%b3%bb) | ✔ | - | - |
