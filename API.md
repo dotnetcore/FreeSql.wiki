@@ -202,8 +202,10 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | ExecuteAffrows | long | | 执行SQL语句，返回影响的行数 |
 | ExecuteIdentity | long | | 执行SQL语句，返回自增值 |
 | ExecuteInserted | List\<T1\> | | 执行SQL语句，返回插入后的记录 |
-| ExecuteSqlBulkCopy | void | | SqlServer 特有的功能，执行 SqlBulkCopy 批量插入的封装 |
-| ExecutePgCopy | void | | PostgreSQL 特有的功能，执行 Copy 批量导入数据 |
+| ExecuteSqlBulkCopy | void | | SqlServer 特有的功能，执行 SqlBulkCopy 批量插入的封装，引入 FreeSql.Provider.SqlServer |
+| ExecutePgCopy | void | | PostgreSQL 特有的功能，执行 Copy 批量导入数据，引入 FreeSql.Provider.PostgreSQL |
+| ExecuteMySqlBulkCopy | void | | MySql 特有的功能，执行 BulkCopy 批量导入数据，引入 FreeSql.Provider.MysqlConnector |
+| ExecuteOracleBulkCopy | void | | Oracle 特有的功能，执行 BulkCopy 批量导入数据，引入 FreeSql.Provider.Oracle |
 
 ---
 
