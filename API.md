@@ -206,6 +206,7 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | ExecutePgCopy | void | | PostgreSQL 特有的功能，执行 Copy 批量导入数据，引入 FreeSql.Provider.PostgreSQL |
 | ExecuteMySqlBulkCopy | void | | MySql 特有的功能，执行 BulkCopy 批量导入数据，引入 FreeSql.Provider.MysqlConnector |
 | ExecuteOracleBulkCopy | void | | Oracle 特有的功能，执行 BulkCopy 批量导入数据，引入 FreeSql.Provider.Oracle |
+| ExecuteDmBulkCopy | void | | 达梦 特有的功能，执行 BulkCopy 批量导入数据，引入 FreeSql.Provider.Dameng |
 
 ---
 
