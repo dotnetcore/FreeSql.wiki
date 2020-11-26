@@ -146,26 +146,26 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | 【条件】 |
 | Where | \<this\> | Lambda | 支持多表查询表达式，多次使用相当于AND |
 | WhereIf | \<this\> | bool, Lambda | 支持多表查询表达式 |
-| Where | \<this\> | string, parms | 原生sql语法条件，Where("id = ?id", new { id = 1 }) |
-| WhereIf | \<this\> | bool, string, parms | 原生sql语法条件，WhereIf(true, "id = ?id", new { id = 1 }) |
+| Where | \<this\> | string, parms | 原生sql语法条件，Where("id = @id", new { id = 1 }) |
+| WhereIf | \<this\> | bool, string, parms | 原生sql语法条件，WhereIf(true, "id = @id", new { id = 1 }) |
 | WhereCascade | \<this\> | Lambda | 实现多表查询时，向每个表中附加条件 |
 | 【分组】 |
 | GroupBy | \<this\> | Lambda | 按选择的列分组，GroupBy(a => a.Name) | GroupBy(a => new{a.Name,a.Time}) |
-| GroupBy | \<this\> | string, parms | 按原生sql语法分组，GroupBy("concat(name, ?cc)", new { cc = 1 }) |
-| Having | \<this\> | string, parms | 按原生sql语法聚合条件过滤，Having("count(name) = ?cc", new { cc = 1 }) |
+| GroupBy | \<this\> | string, parms | 按原生sql语法分组，GroupBy("concat(name, @cc)", new { cc = 1 }) |
+| Having | \<this\> | string, parms | 按原生sql语法聚合条件过滤，Having("count(name) = @cc", new { cc = 1 }) |
 | Disdinct | \<this\> |  | .Distinct().ToList(x => x.GroupName) 是对指定字段 |
 | 【排序】 |
 | OrderBy | \<this\> | Lambda | 按列排序，OrderBy(a => a.Time)，可多次使用 |
 | OrderByDescending | \<this\> | Lambda | 按列倒向排序，OrderByDescending(a => a.Time) |
-| OrderBy | \<this\> | string, parms | 按原生sql语法排序，OrderBy("count(name) + ?cc", new { cc = 1 }) |
+| OrderBy | \<this\> | string, parms | 按原生sql语法排序，OrderBy("count(name) + @cc", new { cc = 1 }) |
 | OrderByPropertyName | string, bool | 按属性名字符串排序（支持导航属性） |
 | 【联表】 |
 | LeftJoin | \<this\> | Lambda | 左联查询，可使用导航属性，或指定关联的实体类型 |
 | InnerJoin | \<this\> | Lambda | 联接查询，可使用导航属性，或指定关联的实体类型 |
 | RightJoin | \<this\> | Lambda | 右联查询，可使用导航属性，或指定关联的实体类型 |
-| LeftJoin | \<this\> | string, parms | 左联查询，使用原生sql语法，LeftJoin("type b on b.id = a.id and b.clicks > ?clicks", new { clicks = 1 }) |
-| InnerJoin | \<this\> | string, parms | 联接查询，使用原生sql语法，InnerJoin("type b on b.id = a.id and b.clicks > ?clicks", new { clicks = 1 }) |
-| RightJoin | \<this\> | string, parms | 右联查询，使用原生sql语法，RightJoin("type b on b.id = a.id and b.clicks > ?clicks", new { clicks = 1 }) |
+| LeftJoin | \<this\> | string, parms | 左联查询，使用原生sql语法，LeftJoin("type b on b.id = a.id and b.clicks > @clicks", new { clicks = 1 }) |
+| InnerJoin | \<this\> | string, parms | 联接查询，使用原生sql语法，InnerJoin("type b on b.id = a.id and b.clicks > @clicks", new { clicks = 1 }) |
+| RightJoin | \<this\> | string, parms | 右联查询，使用原生sql语法，RightJoin("type b on b.id = a.id and b.clicks > @clicks", new { clicks = 1 }) |
 | From | \<this\> | Lambda | 多表查询，3个表以上使用非常方便，目前设计最大支持10个表 |
 | 【其他】 |
 | As | \<this\> | string alias = "a" | 指定别名 |
@@ -219,9 +219,9 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | Set | \<this\> | Lambda, value | 设置列的新值，Set(a => a.Name, "newvalue") |
 | Set | \<this\> | Lambda | 设置列的的新值为基础上增加，Set(a => a.Clicks + 1)，相当于 clicks=clicks+1 |
 | SetDto | \<this\> | object | 根据 dto 更新的方法 |
-| SetRaw | \<this\> | string, parms | 设置值，自定义SQL语法，SetRaw("title = ?title", new { title = "newtitle" }) |
+| SetRaw | \<this\> | string, parms | 设置值，自定义SQL语法，SetRaw("title = @title", new { title = "newtitle" }) |
 | Where | \<this\> | Lambda | 表达式条件，仅支持实体基础成员（不包含导航对象） |
-| Where | \<this\> | string, parms | 原生sql语法条件，Where("id = ?id", new { id = 1 }) |
+| Where | \<this\> | string, parms | 原生sql语法条件，Where("id = @id", new { id = 1 }) |
 | Where | \<this\> | T1 \| IEnumerable\<T1\> | 传入实体或集合，将其主键作为条件 |
 | WhereExists | \<this\> | ISelect | 子查询是否存在 |
 | CommandTimeout | \<this\> | int | 命令超时设置(秒) |
@@ -238,7 +238,7 @@ DbContext 自身 = 完整事务，BaseRepository 不一定有事务（可通过�
 | 方法 | 返回值 | 参数 | 描述 |
 | - | - | - | - |
 | Where | \<this\> | Lambda | 表达式条件，仅支持实体基础成员（不包含导航对象） |
-| Where | \<this\> | string, parms | 原生sql语法条件，Where("id = ?id", new { id = 1 }) |
+| Where | \<this\> | string, parms | 原生sql语法条件，Where("id = @id", new { id = 1 }) |
 | Where | \<this\> | T1 \| IEnumerable\<T1\> | 传入实体或集合，将其主键作为条件 |
 | WhereExists | \<this\> | ISelect | 子查询是否存在 |
 | CommandTimeout | \<this\> | int | 命令超时设置(秒) |

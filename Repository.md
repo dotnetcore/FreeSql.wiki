@@ -78,7 +78,7 @@ var repo = fsql.GetRepository<Topic>();
 var item = repo.Where(a => a.Id == 1).First();  //此时快照 item
 item.Title = "newtitle";
 repo.Update(item); //对比快照时的变化
-//UPDATE `tb_topic` SET `Title` = ?p_0
+//UPDATE `tb_topic` SET `Title` = @p_0
 //WHERE (`Id` = 1)
 ```
 
@@ -89,7 +89,7 @@ var item = new Topic { Id = 1 };
 repo.Attach(item); //此时快照 item
 item.Title = "newtitle";
 repo.Update(item); //对比快照时的变化
-//UPDATE `tb_topic` SET `Title` = ?p_0
+//UPDATE `tb_topic` SET `Title` = @p_0
 //WHERE (`Id` = 1)
 ```
 
