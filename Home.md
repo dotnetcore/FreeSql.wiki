@@ -56,5 +56,5 @@ FreeSql 除了支持基本的增删查改功能外，还支持基于现有数据
 - [《优化之：延时加载》](%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd)
 - [《优化之：贪婪加载》](%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
 - [《Expression 表达式函数》](%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0)
-- [《Ado》](Ado)
+- [《ADO》](ADO)
 - [《AOP》](AOP)
