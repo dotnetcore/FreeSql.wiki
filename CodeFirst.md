@@ -6,7 +6,7 @@ FreeSql 支持 CodeFirst 迁移结构至数据库，这应该是(O/RM)必须标�
 
 ```csharp
 IFreeSql fsql = new FreeSql.FreeSqlBuilder()
-    .UseConnectionString(FreeSql.DataType.MySql,"Data Source=127.0.0.1;Port=3306;User ID=root;Password=root;Initial Catalog=cccddd;Charset=utf8;SslMode=none;Max pool size=10")
+    .UseConnectionString(FreeSql.DataType.MySql, connectionString)
     .UseAutoSyncStructure(true) //自动同步实体结构【开发环境必备】
     .UseMonitorCommand(cmd => Console.Write(cmd.CommandText))
     .Build(); //请务必定义成 Singleton 单例模式
