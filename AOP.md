@@ -25,9 +25,9 @@ fsql.Aop.CurdAfter += (s, e) => {
 
 ```csharp
 fsql.Aop.AuditValue += (s, e) => {
-    if (e.Column.CsType == typeof(long) 
-        && e.Property.GetCustomAttribute<SnowflakeAttribute>(false) != null
-        && e.Value?.ToString() == 0)
+    if (e.Column.CsType == typeof(long) && 
+        e.Property.GetCustomAttribute<SnowflakeAttribute>(false) != null && 
+        e.Value?.ToString() == 0)
         e.Value = new Snowflake().GetId();
 };
 
@@ -81,36 +81,41 @@ FreeSql 提供 AOP 自定义特性功能，实现与多个 orm 共同拥有一�
 > v1.4.0+ 已自动识别 EFCore 实体特性 Key/Required/NotMapped/MaxLength/StringLength/DatabaseGenerated/Table/Column
 
 ```csharp
-fsql.Aop.ConfigEntity += (s, e) => {
-  var attr = e.EntityType.GetCustomAttributes(typeof(MyTableAttribute), false).FirstOrDefault() as MyTableAttribute;
-  if (attr != null)
-    e.ModifyResult.Name = attr.Name; //表名
+fsql.Aop.ConfigEntity += (s, e) => 
+{
+    var attr = e.EntityType.GetCustomAttributes(typeof(MyTableAttribute), false).FirstOrDefault() as MyTableAttribute;
+    if (attr != null)
+        e.ModifyResult.Name = attr.Name; //表名
 };
-fsql.Aop.ConfigEntityProperty += (s, e) => {
-  var attr = e.Property.GetCustomAttributes(typeof(MyColumnAttribute), false).FirstOrDefault() as MyColumnAttribute;
-  if (attr != null)
-    e.ModifyResult.Name = attr.Name; //字段名
+fsql.Aop.ConfigEntityProperty += (s, e) => 
+{
+    var attr = e.Property.GetCustomAttributes(typeof(MyColumnAttribute), false).FirstOrDefault() as MyColumnAttribute;
+    if (attr != null)
+        e.ModifyResult.Name = attr.Name; //字段名
 };
 
 [MyTable("xxx")]
-class YourEntity {
-  [MyColumn("id")]
-  public int pkid { get; set; }
+class YourEntity
+{
+    [MyColumn("id")]
+    public int pkid { get; set; }
 }
 
-class MyTableAttribute : Attribute {
-  public string Name { get; }
-  public MyTableAttribute(string name)
-  {
-    this.Name = name;
-  }
+class MyTableAttribute : Attribute
+{
+    public string Name { get; }
+    public MyTableAttribute(string name)
+    {
+      this.Name = name;
+    }
 }
-class MyColumnAttribute : Attribute {
-  public string Name { get; }
-  public MyColumnAttribute(string name)
-  {
-    this.Name = name;
-  }
+class MyColumnAttribute : Attribute 
+{
+    public string Name { get; }
+    public MyColumnAttribute(string name)
+    {
+      this.Name = name;
+    }
 }
 ```
 
@@ -120,7 +125,7 @@ class MyColumnAttribute : Attribute {
 fsql.Aop.AuditDataReader += (_, e) =>
 {
     if (e.DataReader.GetFieldType(e.Index) == typeof(string) && 
-      e.Value == DBNull.Value)
+        e.Value == DBNull.Value)
         e.Value = "";
 };
 ```
