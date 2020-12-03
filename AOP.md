@@ -142,7 +142,8 @@ FreeSql 内部表达式支持非常丰富，对各大数据库的兼容度也做
 即便如此丰富，也仍然无法满足用户需求，FreeSql 对外开放了自定义表达式解析接口：
 
 ```csharp
-fsql.Aop.ParseExpression += (s, e) => {
+fsql.Aop.ParseExpression += (s, e) =>
+{
     if (e.Expression.NodeType == Call && e.Expression.Name == "get_Item")
         e.Result = "1111";
 };
