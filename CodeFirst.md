@@ -94,12 +94,12 @@ FreeSql CodeFirst 支持将 c# 代码内的注释，迁移至数据库的备注�
 var t1 = mysql.CodeFirst.GetComparisonDDLStatements<Topic>();
 
 class Topic {
-  [Column(IsIdentity = true, IsPrimary = true)]
-  public int Id { get; set; }
-  public int Clicks { get; set; }
-  public string Title { get; set; }
-  public DateTime CreateTime { get; set; }
-  public ushort fusho { get; set; }
+    [Column(IsIdentity = true, IsPrimary = true)]
+    public int Id { get; set; }
+    public int Clicks { get; set; }
+    public string Title { get; set; }
+    public DateTime CreateTime { get; set; }
+    public ushort fusho { get; set; }
 }
 ```
 ```sql
@@ -124,28 +124,30 @@ var t2 = fsql.CodeFirst.SyncStructure<Topic>();
 - void  SyncStructure(params Type[]) 重载方法支持数组,同步实体类型集合到数据库
 - IEntity类，是实体类所在程序集的一个类即可。
 下面是二种方法。
+
 1.扫描 IEntity类所在程序集，反射得到类上有特性标签为TableAttribute 的所有类，该方法需在实体类上指定了 [Table(Name = "xxx")]特性标签
-```csharp
+
+```c#
 public class ReflexHelper
 {
-        public static Type[] GetTypesByTableAttribute()
+    public static Type[] GetTypesByTableAttribute()
+    {
+        List<Type> tableAssembies = new List<Type>();
+        foreach (Type type in Assembly.GetAssembly(typeof(IEntity)).GetExportedTypes())
         {
-            List<Type> tableAssembies = new List<Type>();
-            foreach (Type type in Assembly.GetAssembly(typeof(IEntity)).GetExportedTypes())
+            foreach (Attribute attribute in type.GetCustomAttributes())
             {
-                foreach (Attribute attribute in type.GetCustomAttributes())
+                if (attribute is TableAttribute tableAttribute)
                 {
-                    if (attribute is TableAttribute tableAttribute)
+                    if (tableAttribute.DisableSyncStructure == false)
                     {
-                        if (tableAttribute.DisableSyncStructure == false)
-                        {
-                            tableAssembies.Add(type);
-                        }
+                        tableAssembies.Add(type);
                     }
                 }
-            };
-            return tableAssembies.ToArray();
-        }
+            }
+        };
+        return tableAssembies.ToArray();
+    }
 }
 ```
 调用
@@ -154,29 +156,30 @@ fsql.CodeFirst.SyncStructure(ReflexHelper.GetTypesByTableAttribute());
 ```
 
 2.ReflexHelper.cs类增加GetTypesByNameSpace方法，通过命名空间得到所有要创建的实体类.根据需要调整entitiesFullName下的命名空间值。比如我们创建一个Entities文件夹，用于存放实体类。该方法通过筛选 IEntity类所在程序集所有的实体类。他们的命名空间都是LinCms.Entities开头，内部通过StartsWith判断。
-```
-  public static Type[] GetTypesByNameSpace()
+
+```c#
+public static Type[] GetTypesByNameSpace()
+{
+    List<Type> tableAssembies = new List<Type>();
+    List<string> entitiesFullName = new List<string>()
+    {
+        "LinCms.Entities.Settings",
+        "LinCms.Entities.Base",
+    };
+
+    foreach (Type type in Assembly.GetAssembly(typeof(IEntity)).GetExportedTypes())
+    {
+        foreach (var fullname in entitiesFullName)
         {
-            List<Type> tableAssembies = new List<Type>();
-            List<string> entitiesFullName = new List<string>()
+            if (type.FullName.StartsWith(fullname) && type.IsClass)
             {
-                "LinCms.Entities.Settings",
-                "LinCms.Entities.Base",
-            };
-
-            foreach (Type type in Assembly.GetAssembly(typeof(IEntity)).GetExportedTypes())
-            {
-                foreach (var fullname in entitiesFullName)
-                {
-                    if (type.FullName.StartsWith(fullname) && type.IsClass)
-                    {
-                        tableAssembies.Add(type);
-                    }
-                }
-
+                tableAssembies.Add(type);
             }
-            return tableAssembies.ToArray();
         }
+
+    }
+    return tableAssembies.ToArray();
+}
 ```
 或通过调用同步所有表结构
 
