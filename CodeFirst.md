@@ -94,12 +94,12 @@ FreeSql CodeFirst 支持将 c# 代码内的注释，迁移至数据库的备注�
 var t1 = mysql.CodeFirst.GetComparisonDDLStatements<Topic>();
 
 class Topic {
-	[Column(IsIdentity = true, IsPrimary = true)]
-	public int Id { get; set; }
-	public int Clicks { get; set; }
-	public string Title { get; set; }
-	public DateTime CreateTime { get; set; }
-	public ushort fusho { get; set; }
+  [Column(IsIdentity = true, IsPrimary = true)]
+  public int Id { get; set; }
+  public int Clicks { get; set; }
+  public string Title { get; set; }
+  public DateTime CreateTime { get; set; }
+  public ushort fusho { get; set; }
 }
 ```
 ```sql
