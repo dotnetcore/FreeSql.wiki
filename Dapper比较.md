@@ -49,11 +49,79 @@ Dapper 在功能方面几乎完败于 FreeSql，例如：
 - 读写分离：？？
 - 全局过滤：？？
 
-等等。。。另外 FreeSql 也支持执行 SQL/存储过程。
+等等。。。
 
 总结：FreeSql 赢在功能方便，给使用者提供最大便利，准备好入坑了吗？
 
-## 关于 FreeSql
+## 如何接入(老项目)
+
+FreeSql 支持执行 SQL/存储过程，同时也为 IDbConnection/IDbTransaction 提供扩展方法 Select/Delete/Insert/Update/InsertOrUpdate，使用起来就像 Dapper 那样，但是又没有失去 FreeSql 的关键特点。
+
+第一步：以数据库 SqlServer 访问为例，只需要安装已经划分好的小包：
+
+```bash
+dotnet add packages FreeSql.Provider.SqlServer
+```
+
+or
+
+```bash
+Install-Package FreeSql.Provider.SqlServer
+```
+
+第二步：建立实体类
+
+```c#
+class TestConnectionExt {
+    public Guid id { get; set; }
+    public string title { get; set; }
+    public DateTime createTime { get; set; } = DateTime.Now;
+}
+```
+
+第三步：开始 CRUD
+
+```c#
+using (var conn = new SqlConnection(connectString)) {
+    var list = conn.Select<TestConnectionExt>().Where(a => a.id == item.id).ToList();
+}
+
+using (var conn = new SqlConnection(connectString)) {
+    var item = new TestConnectionExt { title = "testinsert" };
+    var affrows = conn.Insert(item).ExecuteAffrows();
+}
+
+using (var conn = new SqlConnection(connectString)) {
+    var affrows = conn.Update<TestConnectionExt>()
+        .Where(a => a.Id == xxx)
+        .Set(a => a.title, "testupdated")
+        .ExecuteAffrows();
+}
+
+using (var conn = new SqlConnection(connectString)) {
+    var affrows = conn.Delete<TestConnectionExt>()
+        .Where(a => a.Id == xxx)
+        .ExecuteAffrows();
+}
+```
+
+添加或更新：
+
+```c#
+using (var conn = new SqlConnection(connectString)) {
+    var affrows = conn.InsertOrUpdate<TestConnectionExt>()
+        .SetSource(item)
+        .ExecuteAffrows();
+}
+```
+
+如上添加、删除、修改、查询，已经支持实体类操作，并且支持批量插入、批量更新、批量删除、多表查询、导航属性查询。
+
+可以享用 FreeSql 几乎所有功能。
+
+思考：使用这种 API 貌似可以很轻松的接入到 abp vnext 中？
+
+## 学习指南
 
 FreeSql 是一款功能强大的对象关系映射（O/RM）组件，支持 .NET Core 2.1+、.NET Framework 4.0+ 以及 Xamarin。
 
