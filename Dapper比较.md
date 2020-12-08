@@ -2,7 +2,7 @@
 
 这篇文章为准备使用 FreeSql 的朋友解惑，对比 Dapper 有何优势，为什么要使用 FreeSql？希望本文内容对大家有所帮助。
 
-## 关于性能（输)
+## 关于性能（输了）
 
 Dapper + SQL 是大家一般所用的方式，性能对比主要体现在两个阶段：
 
@@ -33,7 +33,7 @@ Dapper + SQL 是大家一般所用的方式，性能对比主要体现在两个�
 
 总结：数据库的上限并发瓶颈比较低（几万的水平），应用程序中的这一点消耗远不是问题。
 
-## 关于功能(赢)
+## 关于功能（赢了）
 
 Dapper 几乎只有执行 SQL 的功能，市面上有一些基于 Dapper 做的轻量级 ORM，可以对实体对象进行 CRUD 操作，支持的数据库有限。
 
@@ -53,9 +53,11 @@ Dapper 在功能方面几乎完败于 FreeSql，例如：
 
 总结：FreeSql 赢在功能方便，给使用者提供最大便利，准备好入坑了吗？
 
-## 如何接入(老项目)
+## 如何接入（老项目）
 
-FreeSql 支持执行 SQL/存储过程，同时也为 IDbConnection/IDbTransaction 提供扩展方法 Select/Delete/Insert/Update/InsertOrUpdate，使用起来就像 Dapper 那样，但是又没有失去 FreeSql 的关键特点。
+如果你的项目正在使用 Dapper，请看以下成本最低的接入方法。
+
+FreeSql 支持调用 SQL/存储过程，同时也为 IDbConnection/IDbTransaction 提供扩展方法 Select/Delete/Insert/Update/InsertOrUpdate。
 
 第一步：以数据库 SqlServer 访问为例，只需要安装已经划分好的小包：
 
