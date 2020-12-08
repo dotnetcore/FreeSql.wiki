@@ -50,7 +50,7 @@
 
 ## 使用指南
 
-* Dapper比较
+* [Dapper比较](Dapper%e6%af%94%e8%be%83)
 * [EntityFramework比较](EntityFramework%e6%af%94%e8%be%83)
 
 ## 学习与交流
