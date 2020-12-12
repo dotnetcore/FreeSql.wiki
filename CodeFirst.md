@@ -1,8 +1,8 @@
-FreeSql 支持 CodeFirst 迁移结构至数据库，这应该是(O/RM)必须标配的一个功能。
+`FreeSql` 支持 `CodeFirst` 迁移结构至数据库，这应该是(`O/RM`)必须标配的一个功能。
 
-与其他(O/RM)不同FreeSql支持更多的数据库特性，而不只是支持基础的数据类型，这既是优点也是缺点，优点是充分利用数据库特性辅助开发，缺点是切换数据库变得困难。不同程序员的理念可能不太一致，FreeSql尽量把功能支持到极致，至于是否使用是项目组技术衡量的另一个问题。
+与其他(`O/RM`)不同的是：`FreeSql`支持更多的数据库特性，而不只是支持基础的数据类型，这既是优点也是缺点，优点是充分利用数据库特性辅助开发，缺点是切换数据库变得困难。不同程序员的理念可能不太一致，`FreeSql`尽量把功能支持到极致，至于是否使用是项目组技术衡量的另一个问题。
 
-尽管多种数据库适配逻辑非常复杂，FreeSql始终秉承优化程序开发习惯的原则尽量去实现，中间碰到了一些非技术无法攻克的难题，比如数据库的自定义类型，和实体类本身就是一种冲突，为了减少使用成本，诸如此类的数据库功能没有得到支持。
+尽管多种数据库适配逻辑非常复杂，`FreeSql`始终秉承优化程序开发习惯的原则尽量去实现，中间碰到了一些非技术无法攻克的难题，比如数据库的自定义类型，和实体类本身就是一种冲突，为了减少使用成本，诸如此类的数据库功能没有得到支持。
 
 ```csharp
 IFreeSql fsql = new FreeSql.FreeSqlBuilder()
@@ -12,27 +12,20 @@ IFreeSql fsql = new FreeSql.FreeSqlBuilder()
     .Build(); //请务必定义成 Singleton 单例模式
 ```
 
-- [《实体特性说明》](%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
-
-- [《FluentApi，享受纯净实体类》](FluentApi)
-
-- [《导入数据库特性，懒人专利》](%e5%af%bc%e5%85%a5%e6%95%b0%e6%8d%ae%e5%ba%93%e7%89%b9%e6%80%a7)
-
-- [《Aop自定义特性，与其他 ORM 共用特性》](%e8%87%aa%e5%ae%9a%e4%b9%89%e7%89%b9%e6%80%a7)
-
-- [《类型映射，一览便知》](%e7%b1%bb%e5%9e%8b%e6%98%a0%e5%b0%84)
-
-- [《导航关系配置》](%e5%ae%9e%e4%bd%93%e5%85%b3%e7%b3%bb)
 
 ## 迁移结构
 
+| 创建数据库 | Sqlite|Sql Server | MySql|PostgreSQL|Oracle
+| - | - | - | - | - | - |
+|   | √ | X | X | X | X |
+
 | 实体＆表对比 | 添加 | 改名 | 删除 |
 | - | - | - | - |
-|  | √ | √ | X |
+|   | √ | √ | X |
 
 | 实体属性＆字段对比 | 添加 | 修改可空 | 修改自增 | 修改类型 | 改名 | 删除 | 备注 |
 | - | - | - | - | - | - | - | - |
-|  | √ | √ | √ | √ | √ | X | √ |
+|   | √ | √ | √ | √ | √ | X | √ |
 
 > 为了保证安全，不提供删除字段。
 
@@ -40,13 +33,13 @@ IFreeSql fsql = new FreeSql.FreeSqlBuilder()
 
 > 原因：某些迁移对比操作是：创建临时表、导入旧表数据、删除旧表。
 
-FreeSql提供两种CodeFirst移迁方法，自动和手动。
+### FreeSql提供两种CodeFirst移迁方法，自动和手动。
 
-> **注意**：谨慎、谨慎、谨慎在生产环境中使用该功能。
+**注意**：谨慎、谨慎、谨慎在生产环境中使用该功能。
 
-> **注意**：谨慎、谨慎、谨慎在生产环境中使用该功能。
+**注意**：谨慎、谨慎、谨慎在生产环境中使用该功能。
 
-> **注意**：谨慎、谨慎、谨慎在生产环境中使用该功能。
+**注意**：谨慎、谨慎、谨慎在生产环境中使用该功能。
 
 ### 自动同步实体结构【开发环境必备】
 
@@ -62,7 +55,7 @@ fsql.CodeFirst.IsAutoSyncDataStructure = true;
 
 
 - 注意：只有当CURD到此表时，才会自动生成表结构。如需系统运行时迁移表结构，请使用**SyncStructure**方法
-- FreeSql不会帮你生成数据库，需要你手动创建数据库。**如果你使用Mysql、Sql Server，需要自动创建数据库.请参考此代码，自行copy，[FreeSqlExtensions.cs](https://github.com/luoyunchong/dotnetcore-examples/blob/master/ORM/FreeSql/OvOv.FreeSql/FreeSqlExtensions.cs)**
+- `FreeSql`不会帮你生成数据库，需要你手动创建数据库。**如果你使用`Mysql`、`Sql Server`，需要自动创建数据库.请参考此代码，自行copy，[FreeSqlExtension.cs](https://github.com/luoyunchong/lin-cms-dotnetcore/blob/master/src/LinCms.Infrastructure/FreeSql/FreeSqlExtension.cs)**
 
 ### 禁用迁移
 
@@ -216,4 +209,11 @@ ALTER TABLE `cccddd`.`Topic2` CHANGE COLUMN `Title2` `Title` VARCHAR(255);
 
 ## 参考资料
 
+
+- [《实体特性说明》](%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
+- [《FluentApi，享受纯净实体类》](FluentApi)
+- [《导入数据库特性，懒人专利》](%e5%af%bc%e5%85%a5%e6%95%b0%e6%8d%ae%e5%ba%93%e7%89%b9%e6%80%a7)
+- [《Aop自定义特性，与其他 ORM 共用特性》](%e8%87%aa%e5%ae%9a%e4%b9%89%e7%89%b9%e6%80%a7)
+- [《类型映射，一览便知》](%e7%b1%bb%e5%9e%8b%e6%98%a0%e5%b0%84)
+- [《导航关系配置》](%e5%ae%9e%e4%bd%93%e5%85%b3%e7%b3%bb)
 - [《DbFirst模式开发介绍》](DbFirst)
