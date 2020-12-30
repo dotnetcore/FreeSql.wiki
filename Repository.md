@@ -9,9 +9,16 @@ FreeSql.Repository 作为扩展，实现了通用仓储层功能。与其他规�
 
 ## 安装
 
+.NET Core 或 .NET 5.0+
 ```bash
- dotnet add package FreeSql.Repository
+dotnet add package FreeSql.Repository
 ```
+
+.NET Framework
+```bash
+Install-Package FreeSql.DbContext
+```
+
 ## 定义
 
 ```csharp
