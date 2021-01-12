@@ -7,7 +7,7 @@
 ```csharp
 IFreeSql fsql = new FreeSql.FreeSqlBuilder()
     .UseConnectionString(FreeSql.DataType.MySql, connectionString)
-    .UseAutoSyncStructure(true) //自动同步实体结构【开发环境必备】
+    .UseAutoSyncStructure(true) //自动同步实体结构【开发环境必备】，FreeSql不会扫描程序集，只有CRUD时才会生成表。
     .UseMonitorCommand(cmd => Console.Write(cmd.CommandText))
     .Build(); //请务必定义成 Singleton 单例模式
 ```
