@@ -9,12 +9,12 @@ FreeSql.Repository 作为扩展，实现了通用仓储层功能。与其他规�
 
 ## 安装
 
-.NET Core 或 .NET 5.0+
+环境1：.NET Core 或 .NET 5.0+
 ```bash
 dotnet add package FreeSql.Repository
 ```
 
-.NET Framework
+环境2、.NET Framework
 ```bash
 Install-Package FreeSql.DbContext
 ```
@@ -36,7 +36,7 @@ public class Song {
 
 ## 使用方法
 
-1、IFreeSql 的扩展方法；
+方法1、IFreeSql 的扩展方法；
 
 ```csharp
 var curd = fsql.GetRepository<Song>();
@@ -44,7 +44,7 @@ var curd = fsql.GetRepository<Song>();
 
 > 注意：Repository对象多线程不安全
 
-2、继承实现；
+方法2、继承实现；
 
 ```csharp
 public class SongRepository : BaseRepository<Song, int> {
@@ -54,7 +54,7 @@ public class SongRepository : BaseRepository<Song, int> {
 }
 ```
 
-3、依赖注入；
+方法3、依赖注入；
 
 ```csharp
 public void ConfigureServices(IServiceCollection services) {
