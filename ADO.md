@@ -30,6 +30,13 @@ Ado 下面所有参数 object parms 都可以接受匿名对象，或者字典�
 - mysqlconnector 是 @
 - 其他基本都是 @
 
+IN 参数化查询：
+
+```c#
+var ids = new int[] { 1,2,3 };
+List<T> list = fsql.Ado.Query<T>("select * from t1 where id in @ids", new { ids = ids });
+```
+
 ## 检测连接
 
 ```c#
