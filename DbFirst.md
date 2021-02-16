@@ -1,3 +1,4 @@
+### 声明IFreeSql对象
 ```csharp
 static IFreeSql fsql = new FreeSql.FreeSqlBuilder()
     .UseConnectionString(FreeSql.DataType.MySql, connectionString)
@@ -32,7 +33,8 @@ var t3 = fsql.DbFirst.GetTableByName("table1");
 命令行工具生成实体类极大好处，后续再次生成覆盖操作等于一键完成，并且支持 Mac/Linux 平台。
 
 [详细解读：生成器是如何实现的？](https://www.cnblogs.com/igeekfan/p/freesql-generator.html)
-```
+
+```bash
 C:\WINDOWS\system32>FreeSql.Generator --help
         ____                   ____         __
        / __/  ____ ___  ___   / __/ ___ _  / /
@@ -85,6 +87,25 @@ C:\WINDOWS\system32>FreeSql.Generator --help
      -Output                   保存路径，默认为当前 shell 所在目录
                                推荐在实体类目录创建 gen.bat，双击它重新所有实体类
 ```
+
+### 示例
+
+> FreeSql.Generator -Razor 1  -NameOptions 0,0,0,1 -NameSpace LinCms.Core.Entities -DB "MySql,Data Source=127.0.0.1;Port=3306;User ID=root;Password=123456;Initial Catalog=lincms;Charset=utf8;SslMode=none;Max pool size=2"
+
+
+-  数据库表名是下划线，字段也是下划线方式。
+- -Razor 指定 第一个模板
+- -NameOptions 0,0,0,1 最后一个1，代表 下划线转驼峰，满足C#命名规则
+- -NameSpace 指定了命名空间 LinCms.Core.Entities
+- -DB 就是数据库的相关配置
+-  mysql 本地地址 127.0.0.1 3306端口 用户名 root 密码123456 数据库 lin-cms
+- -Match book 这样就能只生成book，支持正则表达式，如  -Math lin_user 就会生成以lin_user开头的表。如dbo\.TB_.+，会生成以TB开头的表。即只生成匹配的表
+
+
+### 更新命令行
+> dotnet tool update -g FreeSql.Generator
+
+
 
 ## 安装 Winform 生成器（停止更新）
 
