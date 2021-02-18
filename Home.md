@@ -5,6 +5,9 @@
 [![stats](https://img.shields.io/nuget/dt/FreeSql.svg?style=flat-square)](https://www.nuget.org/stats/packages/FreeSql?groupby=Version)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/dotnetcore/FreeSql/blob/master/LICENSE)
 
+
+[![Stargazers over time](https://starchart.cc/dotnetcore/FreeSql.svg)](https://starchart.cc/dotnetcore/FreeSql)
+
 ``FreeSql``是功能强大的 .NET ORM，支持 .NetFramework 4.0+、.NetCore 2.1+、Xamarin 等支持 NetStandard 所有运行平台。
 - QQ群：4336577(已满)、8578575(在线)、52508226(在线)
 
