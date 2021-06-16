@@ -19,6 +19,7 @@
     * [延时加载](%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd)
     * [贪婪加载✨](%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
     * [LinqToSql](LinqToSql)
+    * [WithSql](withsql)
     * [查询父子关系✨](%e6%9f%a5%e8%af%a2%e7%88%b6%e5%ad%90%e5%85%b3%e7%b3%bb)
 * [仓储层Repository](Repository)
     * [UnitOfWork](%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83)
