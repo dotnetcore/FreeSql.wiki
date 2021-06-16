@@ -1,31 +1,4 @@
-[FreeSql](https://github.com/dotnetcore/freesql)是一个支持.NET Core 2.1+、.NET Framework 4.0+ 以及 Xamarin的ORM(Object Relational Mapping)对象关系映射的组件
-
-支持丰富的表达式函数及类型映射，但还是有不少开发者需要执行自定义SQL。
-
-我一般会推荐他们使用
-`
-List<T> list = fsql.Ado.Query<T>("select * from t1");
-`
-等类似的操作,IAdo下有大量的ADO.NET基础的调用操作。但开发者还想使用类似Page，Skip，OrderBy等方法。鉴于fsql可以生成SQL，可以将不同的SQL组合，实现更加复杂的功能。
-
-- 引用包
-```
-dotnet add packages FreeSql
-dotnet add packages FreeSql.Provider.Sqlite
-```
-- .NET Core 单例 Startup.cs
-```
-public void ConfigureServices(IServiceCollection services)
-{
-    IFreeSql fsql = new FreeSql.FreeSqlBuilder()
-      .UseConnectionString(FreeSql.DataType.Sqlite, @"Data Source=db1.db")
-      .UseAutoSyncStructure(true) //自动同步实体结构到数据库，FreeSql不会扫描程序集，只有CRUD时才会生成表。
-      .Build();
-    services.AddSingleton<IFreeSql>(fsql);
-}
-```
-可使用以下方式实现
-## WithSql 自定义SQL
+# WithSql 自定义SQL
 
 定义实体类
 ```csharp
@@ -288,8 +261,3 @@ FROM ( SELECT  * from (SELECT *
     FROM ( SELECT * FROM tb_topic where id < 10 ) a) ftb ) a 
 limit 10,10
 ```
-
-
-## 更多
-- 参考官网[http://freesql.net/guide/getting-started.html](http://freesql.net/guide/getting-started.html)
-- GitHub[https://github.com/dotnetcore/FreeSql/](https://github.com/dotnetcore/FreeSql/)
