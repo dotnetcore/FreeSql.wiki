@@ -55,7 +55,8 @@ fsql.CodeFirst.IsAutoSyncDataStructure = true;
 
 
 - 注意：只有当CURD到此表时，才会自动生成表结构。如需系统运行时迁移表结构，请使用**SyncStructure**方法
-- `FreeSql`不会帮你生成数据库，需要你手动创建数据库。**如果你使用`Mysql`、`Sql Server`，需要自动创建数据库.请参考此代码，自行copy，[FreeSqlExtension.cs](https://github.com/luoyunchong/lin-cms-dotnetcore/blob/master/src/LinCms.Infrastructure/FreeSql/FreeSqlExtension.cs)**
+- 只有Sqlite会自动创建数据库，其他数据库不会。
+- `FreeSql`不会帮你生成数据库，需要你手动创建数据库。**如果你使用`Mysql`、`Sql Server`、`PostgreSQL`，需要自动创建数据库.请参考此代码，自行copy，[FreeSqlExtension.cs](https://github.com/luoyunchong/lin-cms-dotnetcore/blob/master/src/LinCms.Infrastructure/FreeSql/FreeSqlExtension.cs)**
 
 ### 禁用迁移
 
