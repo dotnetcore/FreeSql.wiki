@@ -96,6 +96,15 @@ public async Task UpdateBlogAsync(int id)
 }
 ```
 
+
+| IUnitOfWork 成员 | 说明 |
+| -- | -- |
+| IFreeSql Orm |  该对象 Select/Delete/Insert/Update/InsertOrUpdate 与工作单元事务保持一致，可省略传递 WithTransaction |
+| DbTransaction GetOrBeginTransaction() | 开启事务，或者返回已开启的事务 |
+| void Commit() | 提交事务 |
+| void Rollback()| 回滚事务 |
+|  DbContext.EntityChangeReport EntityChangeReport |工作单元内的实体变化跟踪 |
+
 #### 完整的代码
 - [Blog.cs](https://github.com/luoyunchong/dotnetcore-examples/blob/master/ORM/FreeSql/OvOv.Core/Domain/Blog.cs)
 - [Tag.cs](https://github.com/luoyunchong/dotnetcore-examples/blob/master/ORM/FreeSql/OvOv.Core/Domain/Tag.cs)
