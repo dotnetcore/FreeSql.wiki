@@ -1,3 +1,5 @@
+[中文](%e5%ae%89%e8%a3%85) | **English**
+
 ## Version
 
 FreeSql is a `.NET Standard 2.0` library, which only supports applications of `.NET Framework 4.0`, `.NET Core` or higher.
