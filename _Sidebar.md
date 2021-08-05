@@ -39,6 +39,7 @@
     * [其他](%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0#%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0%e5%85%a8%e8%a7%88)
     * [自定义函数](%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0#%E8%87%AA%E5%AE%9A%E4%B9%89%E8%A7%A3%E6%9E%90)
 * [事务](%e4%ba%8b%e5%8a%a1)
+* [UnitOfWorkManager](DI-UnitOfWorkManager事务)
 * [过滤器](%e8%bf%87%e6%bb%a4%e5%99%a8)
 * [ADO](ADO)
 * [AOP✨](AOP)
