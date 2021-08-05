@@ -2,7 +2,7 @@
 
 * [入门](%e5%85%a5%e9%97%a8)
 * [安装](%e5%ae%89%e8%a3%85) [How to Install](Install) 
-* [添加](%e6%b7%bb%e5%8a%a0)
+* [添加](%e6%b7%bb%e5%8a%a0) [Adding Data](Adding-Data)
     * [单条添加](%e6%b7%bb%e5%8a%a0#1%E5%8D%95%E6%9D%A1%E6%8F%92%E5%85%A5)
     * [批量添加](%e6%b7%bb%e5%8a%a0#2%E6%89%B9%E9%87%8F%E6%8F%92%E5%85%A5)
 * [删除](%e5%88%a0%e9%99%a4)
