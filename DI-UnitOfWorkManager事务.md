@@ -109,3 +109,31 @@ public async Task UpdateBlogAsync(int id)
 - [Blog.cs](https://github.com/luoyunchong/dotnetcore-examples/blob/master/ORM/FreeSql/OvOv.Core/Domain/Blog.cs)
 - [Tag.cs](https://github.com/luoyunchong/dotnetcore-examples/blob/master/ORM/FreeSql/OvOv.Core/Domain/Tag.cs)
 - [TransBlogService.cs](https://github.com/luoyunchong/dotnetcore-examples/blob/master/ORM/FreeSql/OvOv.FreeSql.AutoFac.DynamicProxy/Services/TransBlogService.cs)
+
+以上使用的是泛型仓储，那我们如果是重写一个仓储 如何保持和``UnitOfWorkManager``同一个事务呢。
+继承现有的``DefaultRepository<,>``仓储，实现自定义的仓储``BlogRepository.cs``,
+```csharp
+    public class BlogRepository : DefaultRepository<Blog, int>, IBlogRepository
+    {
+        public BlogRepository(UnitOfWorkManager uowm) : base(uowm?.Orm, uowm)
+        {
+        }
+
+        public List<Blog> GetBlogs()
+        {
+            return Select.Page(1, 10).ToList();
+        }
+    }
+```
+其中接口。``IBlogRepository.cs``
+```csharp
+    public interface IBlogRepository : IBaseRepository<Blog, int>
+    {
+        List<Blog> GetBlogs();
+    }
+```
+
+在 startup.cs注入此服务
+```csharp
+    services.AddScoped<IBlogRepository, BlogRepository>();
+```
