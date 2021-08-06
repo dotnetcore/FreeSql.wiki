@@ -44,7 +44,7 @@ FreeSql supports basic CURD. In addition, it also supports creating models based
 
 #### Retting Started
 
-- [《FreeSql 101, Part 1: Add Data》](AddData_en)
+- [《FreeSql 101, Part 1: Add Data》](Insert-Data)
 - [《FreeSql 101, Part 2: Delete Data》](DeleteData_en)
 - [《FreeSql 101, Part 3: Update Data》](UpdateData_en)
 - [《FreeSql 101, Part 4: Query Data》](QueryData_en)
