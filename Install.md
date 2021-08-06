@@ -52,22 +52,22 @@ FreeSql supports basic CURD. In addition, it also supports creating models based
 
 #### Deep Learning
 
-- [《Introduction to Codefirst Mode》](CodeFirst_en)
-    - [《CodeFirst Mode, Part 1: Entity Attribute》](Entity_Attribute)
-    - [《CodeFirst Mode, Part 2: FluentApi》](FluentApi_en)
-    - [《CodeFirst Mode  Part 3: Custom Attribute》](Custom_Attribute)
-    - [《CodeFirst Mode, Part 4: Type Mapping》](Type_Mapping)
-    - [《CodeFirst Mode, Part 5: Migration Structure》](Migration_Structure)
-- [《Introduction to DbFirst Mode》](DbFirst_en)
+- [《Introduction to Codefirst Mode》](CodeFirst-Mode)
+    - [《CodeFirst Mode, Part 1: Entity Attributes》](Entity-Attributes)
+    - [《CodeFirst Mode, Part 2: FluentApi》](FluentApi-Mode)
+    - [《CodeFirst Mode  Part 3: Custom Attributes》](Custom-Attributes)
+    - [《CodeFirst Mode, Part 4: Type Mapping》](Type-Mapping)
+    - [《CodeFirst Mode, Part 5: Migration Structure》](Migration-Structure)
+- [《Introduction to DbFirst Mode》](DbFirst-Mode)
 
 #### Advanced
 
-- [《Database Transaction》](Database_Transaction)
-- [《Using Read/Write Separation》](Using_Read_Write_Separation)
-- [《Sharding Tables and Database》](Sharding_Tables_and_Database)
+- [《Database Transaction》](Database-Transaction)
+- [《Using Read/Write Separation》](Using-Read-Write-Separation)
+- [《Sharding Tables and Database》](Sharding-Tables-and-Database)
 - [《Tenant》](Tenant)
-- [《Return Data》](Return_Data)
-- [《FreeSql Optimization: Lazy Loading》](Lazy_Loading)
-- [《FreeSql Optimization: Greed Loading》](Greed_Loading)
-- [《Expression Function》](Expression_Function)
-- [《AOP》](AOP_en)
+- [《Return Data》](Return-Data)
+- [《FreeSql Optimization: Lazy Loading》](Lazy-Loading)
+- [《FreeSql Optimization: Greed Loading》](Greed-Loading)
+- [《Expression Function》](Expression-Function)
+- [《AOP》](AOP)
