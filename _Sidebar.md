@@ -5,7 +5,7 @@
 * [添加](%e6%b7%bb%e5%8a%a0) [Insert Data](Insert-Data)
     * [单条](%e6%b7%bb%e5%8a%a0#1%E5%8D%95%E6%9D%A1%E6%8F%92%E5%85%A5) [Single](https://github.com/dotnetcore/FreeSql/wiki/Insert-Data#1-single-insert)
     * [批量](%e6%b7%bb%e5%8a%a0#2%E6%89%B9%E9%87%8F%E6%8F%92%E5%85%A5) [Batch](https://github.com/dotnetcore/FreeSql/wiki/Insert-Data#2-batch-insert)
-* [删除](%e5%88%a0%e9%99%a4)
+* [删除](%e5%88%a0%e9%99%a4) [Delete Data](Delete-Data)
 * [修改](%e4%bf%ae%e6%94%b9)
     * [更新实体](%e4%bf%ae%e6%94%b9#2%E6%9B%B4%E6%96%B0%E5%AE%9E%E4%BD%93)
     * [指定列更新](%e4%bf%ae%e6%94%b9#1%E6%9B%B4%E6%96%B0%E6%8C%87%E5%AE%9A%E5%88%97)
