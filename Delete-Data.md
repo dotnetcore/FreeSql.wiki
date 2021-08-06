@@ -26,7 +26,7 @@ fsql.Delete<Topic>(object dywhere)
 `dywhere` supports:
 
 * Primary key value
-* `new[] { 主键值1, 主键值2 }`
+* `new[] { PrimaryKey1, PrimaryKey2 }`
 * Topic Object
 * `new[] { TopicObject1, TopicObject2 }`
 * `new { id = 1 }`
