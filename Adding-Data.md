@@ -181,42 +181,42 @@ fsql.Insert<Topic>().MySqlIgnoreInto().AppendData(items).ExecuteAffrows();
 
 ## 9. `On Duplicate Key Update` (MySql only)
 
-[请移步查看详情](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9#mysql-%E7%89%B9%E6%9C%89%E5%8A%9F%E8%83%BD-on-duplicate-key-update)
+[More information...](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9#mysql-%E7%89%B9%E6%9C%89%E5%8A%9F%E8%83%BD-on-duplicate-key-update)
 
 ## 10. `On Conflict Do Update` (PostgreSQL only)
 
-[请移步查看详情](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9#postgresql-%E7%89%B9%E6%9C%89%E5%8A%9F%E8%83%BD-on-conflict-do-update)
+[More information...](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9#postgresql-%E7%89%B9%E6%9C%89%E5%8A%9F%E8%83%BD-on-conflict-do-update)
 
 ## Reference
 
-- [《数据库事务》](%e4%ba%8b%e5%8a%a1)
+- [《Database Transaction》](%e4%ba%8b%e5%8a%a1)
 - [《学习FreeSql之一：删除数据》](%e5%88%a0%e9%99%a4)
 - [《学习FreeSql之二：修改数据》](%e4%bf%ae%e6%94%b9)
 - [《学习FreeSql之三：查询数据》](%e6%9f%a5%e8%af%a2)
 - [《仓储层Repository》](Repository)
 - [《过滤器、全局过滤器》](%e8%bf%87%e6%bb%a4%e5%99%a8)
 - [《分表、分库》](%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
-- [《租户》](%e7%a7%9f%e6%88%b7)
+- [《Tenant》](Tenant)
 
 ## API
 
-| 方法 | 返回值 | 参数 | 描述 |
+| Methods | Return | Parameters | Description |
 | - | - | - | - |
-| AppendData | \<this\> | T1 \| IEnumerable\<T1\> | 追加准备插入的实体 |
-| InsertIdentity | \<this\> | 无 | 指明插入自增列 |
-| InsertColumns | \<this\> | Lambda | 只插入的列 |
-| IgnoreColumns | \<this\> | Lambda | 忽略的列 |
-| CommandTimeout | \<this\> | int | 命令超时设置(秒) |
-| WithTransaction | \<this\> | DbTransaction | 设置事务对象 |
-| WithConnection | \<this\> | DbConnection | 设置连接对象 |
-| ToSql | string | | 返回即将执行的SQL语句 |
-| [OnDuplicateKeyUpdate](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9) | OnDuplicateKeyUpdate\<T1\> | 无 | MySql 特有的功能，On Duplicate Key Update |
-| [OnConflictDoUpdate](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9) | OnConflictDoUpdate\<T1\> | 无 | PostgreSQL 特有的功能，On Conflict Do Update |
-| ExecuteAffrows | long | | 执行SQL语句，返回影响的行数 |
-| ExecuteIdentity | long | | 执行SQL语句，返回自增值 |
-| ExecuteInserted | List\<T1\> | | 执行SQL语句，返回插入后的记录 |
-| ExecuteSqlBulkCopy | void | | SqlServer 特有的功能，执行 SqlBulkCopy 批量插入的封装，引入 FreeSql.Provider.SqlServer |
-| ExecutePgCopy | void | | PostgreSQL 特有的功能，执行 Copy 批量导入数据，引入 FreeSql.Provider.PostgreSQL |
-| ExecuteMySqlBulkCopy | void | | MySql 特有的功能，执行 BulkCopy 批量导入数据，引入 FreeSql.Provider.MysqlConnector |
-| ExecuteOracleBulkCopy | void | | Oracle 特有的功能，执行 BulkCopy 批量导入数据，引入 FreeSql.Provider.Oracle |
-| ExecuteDmBulkCopy | void | | 达梦 特有的功能，执行 BulkCopy 批量导入数据，引入 FreeSql.Provider.Dameng |
+| AppendData | \<this\> | T1 \| IEnumerable\<T1\> | Append the entity to be inserted |
+| InsertIdentity | \<this\> | None | Specify the insert auto-increment column |
+| InsertColumns | \<this\> | Lambda | Specify the inserted columns |
+| IgnoreColumns | \<this\> | Lambda | Specify the ignored columns |
+| CommandTimeout | \<this\> | int | Command timeout setting (seconds) |
+| WithTransaction | \<this\> | DbTransaction | Set transaction object |
+| WithConnection | \<this\> | DbConnection | Set the connection object |
+| ToSql | string | | Return the SQL statement to be executed. |
+| [OnDuplicateKeyUpdate](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9) | OnDuplicateKeyUpdate\<T1\> | None | MySql only. `On Duplicate Key Update` |
+| [OnConflictDoUpdate](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9) | OnConflictDoUpdate\<T1\> | None | PostgreSQL only. `On Conflict Do Update` |
+| ExecuteAffrows | long | | Execute SQL and return the number of rows affected. |
+| ExecuteIdentity | long | | Execute SQL and return the incremented value. |
+| ExecuteInserted | List\<T1\> | | Execute SQL and return the inserted records. |
+| ExecuteSqlBulkCopy | void | | SqlServer only. To execute BulkCopy to import data in batches, you need to reference `FreeSql.Provider.SqlServer` |
+| ExecutePgCopy | void | | PostgreSQL only. To execute BulkCopy to import data in batches, you need to reference `FreeSql.Provider.PostgreSQL` |
+| ExecuteMySqlBulkCopy | void | | MySql only. To execute BulkCopy to import data in batches, you need to reference `FreeSql.Provider.MysqlConnector` |
+| ExecuteOracleBulkCopy | void | | Oracle only. To execute BulkCopy to import data in batches, you need to reference `FreeSql.Provider.Oracle` |
+| ExecuteDmBulkCopy | void | | Dameng database only. To execute BulkCopy to import data in batches, you need to reference `FreeSql.Provider.Dameng` |
