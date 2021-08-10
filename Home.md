@@ -9,12 +9,9 @@
 
 [![Stargazers over time](https://starchart.cc/dotnetcore/FreeSql.svg)](https://starchart.cc/dotnetcore/FreeSql)
 
-``FreeSql``是功能强大的 .NET ORM，支持 .NetFramework 4.0+、.NetCore 2.1+、Xamarin 等支持 NetStandard 所有运行平台。
-- QQ群：4336577(已满)、8578575(在线)、52508226(在线)
+FreeSql is a powerful **.NET ORM** that supports all *.NET Standard* runtime platforms like *.NET Framework 4.0+*, *.NET Core 2.1+* and *Xamarin*, etc.
 
-- 欢迎微信关注 **dotNET搬砖队**，分享.NET Core+FreeSql相关技术栈
-
-![分享.NET Core+FreeSql相关技术](https://pic.downk.cc/item/5f80867d1cd1bbb86bc67041.jpg)
+QQ Groups：4336577(full)、8578575(full)、**52508226(available)**
 
 ## Features
 
@@ -43,7 +40,7 @@ FreeSql supports basic CURD. In addition, it also supports creating models based
 - [《Introduction to Codefirst Mode》](CodeFirst-Mode)
     - [《CodeFirst Mode, Part 1: Entity Attributes》](Entity-Attributes)
     - [《CodeFirst Mode, Part 2: FluentApi》](FluentApi-Mode)
-    - [《CodeFirst Mode  Part 3: Custom Attributes》](Custom-Attributes)
+    - [《CodeFirst Mode, Part 3: Custom Attributes》](Custom-Attributes)
     - [《CodeFirst Mode, Part 4: Type Mapping》](Type-Mapping)
     - [《CodeFirst Mode, Part 5: Migration Structure》](Migration-Structure)
 - [《Introduction to DbFirst Mode》](DbFirst-Mode)
@@ -60,3 +57,9 @@ FreeSql supports basic CURD. In addition, it also supports creating models based
 - [《Expression Function》](Expression-Function)
 - [《ADO》](ADO)
 - [《AOP》](AOP)
+
+#### WeChat
+
+Welcome to follow on Wechat **dotNET搬砖队**, we will share information about .NET Core and FreeSql. 
+
+![分享.NET Core+FreeSql相关技术](https://pic.downk.cc/item/5f80867d1cd1bbb86bc67041.jpg)
