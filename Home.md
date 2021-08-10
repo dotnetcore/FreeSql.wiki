@@ -16,49 +16,47 @@
 
 ![分享.NET Core+FreeSql相关技术](https://pic.downk.cc/item/5f80867d1cd1bbb86bc67041.jpg)
 
-## 特性
+## Features
 
-- [x] 支持 CodeFirst 迁移；
-- [x] 支持 DbFirst 从数据库导入实体类，支持三种模板生成器；
-- [x] 采用 ExpressionTree 高性能读取数据；
-- [x] 支持深入的类型映射，比如pgsql的数组类型，堪称匠心制作；
-- [x] 支持丰富的表达式函数；
-- [x] 支持导航属性查询，和延时加载；
-- [x] 支持同步/异步数据库操作方法，丰富多彩的链式查询方法；
-- [x] 支持读写分离、分表分库，租户设计；
-- [x] 支持多种数据库，MySql/SqlServer/PostgreSQL/Oracle/Sqlite/Firebird/达梦/神通/人大金仓/翰高/华为GaussDB/MsAccess；
+- 🛠 Support CodeFirst data migration.
+- 💻 Support DbFirst import entity class from database, or use [Generation Tool](https://github.com/2881099/FreeSql/wiki/DbFirst).
+- ⛳ Support advanced type mapping, such as PostgreSQL array type, etc.
+- 🌲 Support expression functions, and customizable analysis.
+- 🏁 Support one-to-many and many-to-many navigation properties, include and lazy loading.
+- 📃 Support Read/Write separation, Splitting Table/Database, Global filters, Optimistic and pessimistic locker.
+- 🌳 Support MySql/SqlServer/PostgreSQL/Oracle/Sqlite/Firebird/达梦/人大金仓/神舟通用/翰高/华为GaussDB/Access, etc.
 
-## 学习指南
+## Guide
 
-FreeSql 除了支持基本的增删查改功能外，还支持基于现有数据库创建模型（[DbFirst](DbFirst)），和支持基于模型创建数据库（[CodeFirst](CodeFirst))。
+FreeSql supports basic CURD. In addition, it also supports creating models based on existing databases ([DbFirst](DbFirst-Mode)), and supports creating databases based on models ([CodeFirst](CodeFirst-Mode)).
 
-#### 基础
+#### Getting Started
 
-- [《学习FreeSql之一：添加数据》](%e6%b7%bb%e5%8a%a0)
-- [《学习FreeSql之二：删除数据》](%e5%88%a0%e9%99%a4)
-- [《学习FreeSql之三：修改数据》](%e4%bf%ae%e6%94%b9)
-- [《学习FreeSql之四：查询数据》](%e6%9f%a5%e8%af%a2)
-- [《仓储层Repository》](Repository)
+- [《FreeSql 101, Part 1: Insert Data》](Insert-Data)
+- [《FreeSql 101, Part 2: Delete Data》](Delete-Data)
+- [《FreeSql 101, Part 3: Update Data》](Update-Data)
+- [《FreeSql 101, Part 4: Query Data》](Query-Data)
+- [《Repository Layer》](Repository-Layer)
 
-#### 进阶
+#### Deep Learning
 
-- [《CodeFirst模式开发介绍》](CodeFirst)
-    - [《CodeFirst模式之一：实体特性》](%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
-    - [《CodeFirst模式之二：FluentApi》](FluentApi)
-    - [《CodeFirst模式之三：自定义特性》](%e8%87%aa%e5%ae%9a%e4%b9%89%e7%89%b9%e6%80%a7)
-    - [《CodeFirst模式之四：类型映射》](%e7%b1%bb%e5%9e%8b%e6%98%a0%e5%b0%84)
-    - [《CodeFirst模式之五：迁移结构》](CodeFirst#%e8%bf%81%e7%a7%bb%e7%bb%93%e6%9e%84)
-- [《DbFirst模式开发介绍》](DbFirst)
+- [《Introduction to Codefirst Mode》](CodeFirst-Mode)
+    - [《CodeFirst Mode, Part 1: Entity Attributes》](Entity-Attributes)
+    - [《CodeFirst Mode, Part 2: FluentApi》](FluentApi-Mode)
+    - [《CodeFirst Mode  Part 3: Custom Attributes》](Custom-Attributes)
+    - [《CodeFirst Mode, Part 4: Type Mapping》](Type-Mapping)
+    - [《CodeFirst Mode, Part 5: Migration Structure》](Migration-Structure)
+- [《Introduction to DbFirst Mode》](DbFirst-Mode)
 
-#### 高级
+#### Advanced
 
-- [《数据库事务》](%e4%ba%8b%e5%8a%a1)
-- [《使用读写分离》](%e8%af%bb%e5%86%99%e5%88%86%e7%a6%bb)
-- [《分表、分库》](%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
-- [《租户》](%e7%a7%9f%e6%88%b7)
-- [《返回数据》](%e8%bf%94%e5%9b%9e%e6%95%b0%e6%8d%ae)
-- [《优化之：延时加载》](%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd)
-- [《优化之：贪婪加载》](%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
-- [《Expression 表达式函数》](%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0)
+- [《Database Transaction》](Database-Transaction)
+- [《Using Read/Write Separation》](Using-Read-Write-Separation)
+- [《Sharding Tables and Database》](Sharding-Tables-and-Database)
+- [《Tenant》](Tenant)
+- [《Return Data》](Return-Data)
+- [《FreeSql Optimization: Lazy Loading》](Lazy-Loading)
+- [《FreeSql Optimization: Greed Loading》](Greed-Loading)
+- [《Expression Function》](Expression-Function)
 - [《ADO》](ADO)
 - [《AOP》](AOP)
