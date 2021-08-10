@@ -1,0 +1,64 @@
+[中文](%E5%88%86%E9%A1%B5%E6%9F%A5%E8%AF%A2) | **English**
+
+```csharp
+static IFreeSql fsql = new FreeSql.FreeSqlBuilder()
+    .UseConnectionString(FreeSql.DataType.MySql, connectionString)
+    .Build(); //Be sure to define as singleton mode
+
+class Topic {
+    [Column(IsIdentity = true)]
+    public int Id { get; set; }
+    public string Title { get; set; }
+    public int Clicks { get; set; }
+    public DateTime CreateTime { get; set; }
+
+    public int CategoryId { get; set; }
+}
+```
+
+## 20 data per page, query page 1
+
+```csharp
+var list = fsql.Select<Topic>()
+    .Where(a => a.Id > 10)
+    .Count(out var total) //Total number of records
+    .Page(1, 20)
+    .Tolist();
+```
+
+## Optimization
+
+For the previous versions of `SqlServer 2012`, use `row_number` for pagination;
+
+For `SqlServer 2012+` version, using the latest `fetch next rows` pagination;
+
+## API
+
+| Methods | Return | Parameters | Description |
+| ------------- | - | - | - |
+| ToSql | string | | Return the SQL statement to be executed |
+| ToList | List\<T1\> | | 执行SQL查询，返回 T1 实体所有字段的记录，若存在导航属性则一起查询返回，记录不存在时返回 Count 为 0 的列表 |
+| ToList\<T\> | List\<T\> | Lambda | 执行SQL查询，返回指定字段的记录，记录不存在时返回 Count 为 0 的列表 |
+| ToList\<T\> | List\<T\> | string field | 执行SQL查询，返回 field 指定字段的记录，并以元组或基础类型(int,string,long)接收，记录不存在时返回 Count 为 0 的列表 |
+| 【Pagination】 |
+| Count | long | | Number of records queried |
+| Count | \<this\> | out long | The number of records to be queried, returned in the form of parameter with `out` |
+| Skip | \<this\> | int offset | Query the number of rows shifted backward |
+| Offset | \<this\> | int offset | Query the number of rows shifted backward |
+| Limit | \<this\> | int limit | 查询多少条数据 |
+| Take | \<this\> | int limit | 查询多少条数据 |
+| Page | \<this\> | int pageIndex, int pageSize | 分页 |
+
+## 参考资料
+
+- [《多表查询》](%e5%a4%9a%e8%a1%a8%e6%9f%a5%e8%af%a2)
+- [《返回数据》](%e8%bf%94%e5%9b%9e%e6%95%b0%e6%8d%ae)
+- [《LinqToSql》](LinqToSql)
+- [《仓储层Repository》](Repository)
+- [《过滤器、全局过滤器》](%e8%bf%87%e6%bb%a4%e5%99%a8)
+- [《优化之：延时加载》](%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd)
+- [《优化之：贪婪加载》](%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
+- [《Expression 表达式函数》](%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0)
+- [《性能》](%e6%80%a7%e8%83%bd)
+- [《租户》](%e7%a7%9f%e6%88%b7)
+- [《分表、分库》](%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
