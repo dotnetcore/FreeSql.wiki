@@ -5,6 +5,7 @@
 [![stats](https://img.shields.io/nuget/dt/FreeSql.svg?style=flat-square)](https://www.nuget.org/stats/packages/FreeSql?groupby=Version)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/dotnetcore/FreeSql/blob/master/LICENSE)
 
+[中文](%E9%A6%96%E9%A1%B5) | **English**
 
 [![Stargazers over time](https://starchart.cc/dotnetcore/FreeSql.svg)](https://starchart.cc/dotnetcore/FreeSql)
 
