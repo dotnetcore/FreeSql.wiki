@@ -5,7 +5,7 @@
 ```csharp
 static IFreeSql fsql = new FreeSql.FreeSqlBuilder()
     .UseConnectionString(FreeSql.DataType.MySql, connectionString)
-    .Build(); //请务必定义成 Singleton 单例模式
+    .Build(); //Be sure to define as singleton mode
 
 class Topic {
     [Column(IsIdentity = true)]
@@ -18,7 +18,8 @@ class Topic {
 }
 ```
 
-## 单表
+## Single Table
+
 ```csharp
 fsql.Select<Topic>()
   .Where(a => a.Id == 10)
@@ -52,9 +53,9 @@ fsql.Select<Topic>()
 //FROM (select * from Topic where clicks > @val) a 
 ```
 
-> WithSql 使用多次为 UNION ALL 查询
+> When `WithSql` is used multiple times, it will be converted to `UNION ALL` query
 
-## 参考资料
+## Reference
 
 - [《多表查询》](%e5%a4%9a%e8%a1%a8%e6%9f%a5%e8%af%a2)
 - [《返回数据》](%e8%bf%94%e5%9b%9e%e6%95%b0%e6%8d%ae)
