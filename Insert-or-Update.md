@@ -28,20 +28,20 @@ Note: the common repository in `FreeSql.Repository` also has `InsertOrUpdate` me
 
 ## 2. InsertOrUpdate in `FreeSql.Repository` 
 
-使用此方法需要引用 FreeSql.Repository 或 FreeSql.DbContext 功能包。
+To use this method, you need to reference the `FreeSql.Repository` or `FreeSql.DbContext` extensions package.
 
 ```csharp
 var repo = fsql.GetRepository<T>();
-repo.InsertOrUpdate(实体);
+repo.InsertOrUpdate(YOUR_ENTITY);
 ```
 
-如果内部的状态管理存在数据，则更新。
+If there is data in the internal state management, then update it.
 
-如果内部的状态管理不存在数据，则查询数据库，判断是否存在。
+If there is no data in the internal state management, query the database to determine whether it exists.
 
-> 存在则更新，不存在则插入
+> Update if it exists, insert if it doesn't exist
 
-缺点：不支持批量操作
+Disadvantages: does not support batch operations
 
 ---
 
@@ -54,19 +54,19 @@ public void BeginEdit()
     fsql.Delete<BeginEdit01>().Where("1=1").ExecuteAffrows();
     var repo = fsql.GetRepository<BeginEdit01>();
     var cts = new[] {
-        new BeginEdit01 { Name = "分类1" },
-        new BeginEdit01 { Name = "分类1_1" },
-        new BeginEdit01 { Name = "分类1_2" },
-        new BeginEdit01 { Name = "分类1_3" },
-        new BeginEdit01 { Name = "分类2" },
-        new BeginEdit01 { Name = "分类2_1" },
-        new BeginEdit01 { Name = "分类2_2" }
+        new BeginEdit01 { Name = "Category1" },
+        new BeginEdit01 { Name = "Category1_1" },
+        new BeginEdit01 { Name = "Category1_2" },
+        new BeginEdit01 { Name = "Category1_3" },
+        new BeginEdit01 { Name = "Category2" },
+        new BeginEdit01 { Name = "Category2_1" },
+        new BeginEdit01 { Name = "Category2_2" }
     }.ToList();
     repo.Insert(cts);
 
-    repo.BeginEdit(cts); //开始对 cts 进行编辑
+    repo.BeginEdit(cts); //Start editing `cts`
 
-    cts.Add(new BeginEdit01 { Name = "分类2_3" });
+    cts.Add(new BeginEdit01 { Name = "Category2_3" });
     cts[0].Name = "123123";
     cts.RemoveAt(1);
 
@@ -79,10 +79,10 @@ class BeginEdit01
 }
 ```
 
-上面的代码 EndEdit 方法执行的时候产生 3 条 SQL 如下：
+When the above code `EndEdit` method is executed, 3 SQL statements are generated, as follows:
 
 ```sql
-INSERT INTO "BeginEdit01"("Id", "Name") VALUES('5f26bf07-6ac3-cbe8-00da-7dd74818c3a6', '分类2_3')
+INSERT INTO "BeginEdit01"("Id", "Name") VALUES('5f26bf07-6ac3-cbe8-00da-7dd74818c3a6', 'Category2_3')
 
 
 UPDATE "BeginEdit01" SET "Name" = '123123' 
@@ -92,9 +92,9 @@ WHERE ("Id" = '5f26bf00-6ac3-cbe8-00da-7dd01be76e26')
 DELETE FROM "BeginEdit01" WHERE ("Id" = '5f26bf00-6ac3-cbe8-00da-7dd11bcf54dc')
 ```
 
-场景：winform 加载表数据后，一顿添加、修改、删除操作之后，点击【保存】
+Use case: In winform, after loading the table data, perform some operations such as adding, modifying, and deleting, and then click [Save]
 
-提醒：该操作只对变量 cts 有效，不是针对全表对比更新。
+Note: This operation is only valid for the variable `cts`, not for comparison and update of the entire table.
 
 ## 4. `On Duplicate Key Update` (MySql only)
 
