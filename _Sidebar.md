@@ -12,7 +12,7 @@
 * [添加或修改](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9) [Insert or Update](Insert-or-Update) ✨
 * [查询](%e6%9f%a5%e8%af%a2)
     * [分页](%e5%88%86%e9%a1%b5%e6%9f%a5%e8%af%a2) [Pagination](Pagination)
-    * [单表](%e5%8d%95%e8%a1%a8%e6%9f%a5%e8%af%a2)
+    * [单表](%e5%8d%95%e8%a1%a8%e6%9f%a5%e8%af%a2) [Single Table](Query-from-Single-Table)
     * [多表](%e5%a4%9a%e8%a1%a8%e6%9f%a5%e8%af%a2)
     * [分组聚合](%e5%88%86%e7%bb%84%e8%81%9a%e5%90%88%e6%9f%a5%e8%af%a2)
     * [返回数据✨](%e8%bf%94%e5%9b%9e%e6%95%b0%e6%8d%ae)
