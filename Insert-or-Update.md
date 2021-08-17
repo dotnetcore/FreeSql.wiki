@@ -2,27 +2,27 @@
 
 ## 1. IFreeSql.InsertOrUpdate
 
-IFreeSql 定义了 InsertOrUpdate 方法实现添加或修改的功能，利用数据库特性：(v1.5.0+)
+`IFreeSql` defines the `InsertOrUpdate` method, which uses the characteristics and functions of the database to implement the added or modified functions. (since 1.5.0)
 
 | Database | Features | | Database | Features |
 | -- | -- | -- | -- | -- |
-| MySql | on duplicate key update | | 达梦 | merge into |
-| PostgreSQL | on conflict do update | | 人大金仓 | on conflict do update |
-| SqlServer | merge into | | 神通 | merge into |
-| Oracle | merge into | | MsAccess | 不支持 |
+| MySql | on duplicate key update | | Dameng | merge into |
+| PostgreSQL | on conflict do update | | Kingbase ES | on conflict do update |
+| SqlServer | merge into | | Shentong Database | merge into |
+| Oracle | merge into | | MsAccess | not support |
 | Sqlite | replace into | | | |
 | Firebird | merge into | | | |
 
 ```csharp
 fsql.InsertOrUpdate<T>()
-  .SetSource(items) //需要操作的数据
-  //.IfExistsDoNothing() //如果数据存在，啥事也不干（相当于只有不存在数据时才插入）
+  .SetSource(items) //Data to be processed
+  //.IfExistsDoNothing() //If the data exists, do nothing (that means, insert the data if and only if the data does not exist)
   .ExecuteAffrows();
 ```
 
-当实体类有自增属性时，批量 InsertOrUpdate 最多可被拆成两次执行，内部计算出未设置自增值、和有设置自增值的数据，分别执行 insert into 和 上面讲到的 merge into 两种命令（采用事务执行）。
+When the entity class has auto-increment properties, batch `InsertOrUpdate` can be split into two executions at most. Internally, FreeSql will calculate the data without self-increment and with self-increment, and execute the two commands of `insert into` and `merge into` mentioned above (using transaction execution). 
 
-注意：FreeSql.Repository 通用仓储也有 InsertOrUpdate 方法，它们的机制不一样。
+Note: the common repository in `FreeSql.Repository` also has `InsertOrUpdate` method, but their mechanism is different. 
 
 ---
 
