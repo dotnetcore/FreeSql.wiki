@@ -1,6 +1,6 @@
 [中文](%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9) | **English**
 
-## 1、IFreeSql.InsertOrUpdate
+## 1. IFreeSql.InsertOrUpdate
 
 IFreeSql 定义了 InsertOrUpdate 方法实现添加或修改的功能，利用数据库特性：(v1.5.0+)
 
@@ -26,7 +26,7 @@ fsql.InsertOrUpdate<T>()
 
 ---
 
-## 2、FreeSql.Repository 之 InsertOrUpdate
+## 2. InsertOrUpdate in `FreeSql.Repository` 
 
 使用此方法需要引用 FreeSql.Repository 或 FreeSql.DbContext 功能包。
 
@@ -45,7 +45,7 @@ repo.InsertOrUpdate(实体);
 
 ---
 
-## 3、BeginEdit 批量编辑
+## 3. Batch Editing: `BeginEdit`
 
 ```csharp
 [Fact]
@@ -96,7 +96,7 @@ DELETE FROM "BeginEdit01" WHERE ("Id" = '5f26bf00-6ac3-cbe8-00da-7dd11bcf54dc')
 
 提醒：该操作只对变量 cts 有效，不是针对全表对比更新。
 
-## 4、MySql 特有功能 On Duplicate Key Update
+## 4. `On Duplicate Key Update` (MySql only)
 
 FreeSql.Provider.MySql 和 FreeSql.Provider.MySqlConnector 支持 MySql 特有的功能，On Duplicate Key Update。
 
@@ -154,7 +154,7 @@ fsql.Insert(item)
 
 ---
 
-## 5、PostgreSQL 特有功能 On Conflict Do Update
+## 5. `On Conflict Do Update` (PostgreSQL only)
 
 FreeSql.Provider.PostgreSQL 支持 PostgreSQL 9.5+ 特有的功能，On Conflict(id) Do Update。
 
