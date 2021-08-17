@@ -9,7 +9,7 @@
 * [修改](%e4%bf%ae%e6%94%b9) [Update Data](Update-Data)
     * [更新实体](%e4%bf%ae%e6%94%b9#2%E6%9B%B4%E6%96%B0%E5%AE%9E%E4%BD%93) [Entity](Update-Data#3-update-the-entity)
     * [更新指定列](%e4%bf%ae%e6%94%b9#1%E6%9B%B4%E6%96%B0%E6%8C%87%E5%AE%9A%E5%88%97) [Specified Columns](Update-Data#1-update-the-specified-column)
-* [添加或修改✨](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9)
+* [添加或修改](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9) [Insert or Update](Insert-or-Update) ✨
 * [查询](%e6%9f%a5%e8%af%a2)
     * [分页](%e5%88%86%e9%a1%b5%e6%9f%a5%e8%af%a2) [Pagination](Pagination)
     * [单表](%e5%8d%95%e8%a1%a8%e6%9f%a5%e8%af%a2)
