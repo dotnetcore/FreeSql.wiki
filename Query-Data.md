@@ -86,34 +86,34 @@ fsql.Select<VM_District_Parent>().WhereDynamicFilter(dyfilter).ToList();
 | WhereCascade | \<this\> | Lambda | When querying multiple tables, add conditions to each table. |
 | WhereDynamicFilter | \<this\> | DynamicFilterInfo | Dynamic filter conditions (interact with the front end) |
 | 【Group】 |
-| GroupBy | \<this\> | Lambda | 按选择的列分组，GroupBy(a => a.Name) | GroupBy(a => new{a.Name,a.Time}) |
-| GroupBy | \<this\> | string, parms | 按原生sql语法分组，GroupBy("concat(name, @cc)", new { cc = 1 }) ，注意前缀@，[根据具体数据库决定](ADO#参数化)|
-| Having | \<this\> | string, parms | 按原生sql语法聚合条件过滤，Having("count(name) = @cc", new { cc = 1 })，注意前缀@，[根据具体数据库决定](ADO#参数化) |
-| Distinct | \<this\> |  | .Distinct().ToList(x => x.GroupName) 是对指定字段 |
+| GroupBy | \<this\> | Lambda | Group by selected column, `GroupBy(a => a.Name)` | `GroupBy(a => new{a.Name,a.Time})` |
+| GroupBy | \<this\> | string, parms | Group by native sql syntax `GroupBy("concat(name, @cc)", new { cc = 1 })`. Note that the prefix `@` will be [determined according to the specific database](ActiveX-Data-Objects#parameterization)|
+| Having | \<this\> | string, parms | Filter by aggregation conditions of native sql syntax `Having("count(name) = @cc", new { cc = 1 })`. Note that the prefix `@` will be [determined according to the specific database](ActiveX-Data-Objects#parameterization) |
+| Distinct | \<this\> |  | `.Distinct().ToList(x => x.GroupName)` is to perform `DISTINCT` for the specified field. |
 | 【Order】 |
-| OrderBy | \<this\> | Lambda | 按列排序，OrderBy(a => a.Time)，可多次使用 |
+| OrderBy | \<this\> | Lambda | Sort by column, `OrderBy(a => a.Time)`, can be used multiple times |
 | OrderByDescending | \<this\> | Lambda | 按列倒向排序，OrderByDescending(a => a.Time) |
 | OrderBy | \<this\> | string, parms | 按原生sql语法排序，OrderBy("count(name) + @cc", new { cc = 1 }) |
-| OrderByPropertyName | string, bool | 按属性名字符串排序（支持导航属性） |
+| OrderByPropertyName | string, bool | | Sort by attribute name string (support navigation attributes) |
 | 【Join】 |
-| LeftJoin | \<this\> | Lambda | 左联查询，可使用导航属性，或指定关联的实体类型 |
-| InnerJoin | \<this\> | Lambda | 联接查询，可使用导航属性，或指定关联的实体类型 |
-| RightJoin | \<this\> | Lambda | 右联查询，可使用导航属性，或指定关联的实体类型 |
-| LeftJoin | \<this\> | string, parms | 左联查询，使用原生sql语法，LeftJoin("type b on b.id = a.id and b.clicks > @clicks", new { clicks = 1 }) |
-| InnerJoin | \<this\> | string, parms | 联接查询，使用原生sql语法，InnerJoin("type b on b.id = a.id and b.clicks > @clicks", new { clicks = 1 }) |
-| RightJoin | \<this\> | string, parms | 右联查询，使用原生sql语法，RightJoin("type b on b.id = a.id and b.clicks > @clicks", new { clicks = 1 }) |
-| From | \<this\> | Lambda | 多表查询，3个表以上使用非常方便，目前设计最大支持10个表 |
+| LeftJoin | \<this\> | Lambda | Left-join query, you can use navigation properties, or specify the associated entity type |
+| InnerJoin | \<this\> | Lambda | Inner-join query, you can use navigation properties, or specify the associated entity type |
+| RightJoin | \<this\> | Lambda | Right-join query, you can use navigation properties, or specify the associated entity type |
+| LeftJoin | \<this\> | string, parms | Left-join query, using native sql syntax, `LeftJoin("type b on b.id = a.id and b.clicks> @clicks", new {clicks = 1 })` |
+| InnerJoin | \<this\> | string, parms | Inner-join query, using native sql syntax, `InnerJoin("type b on b.id = a.id and b.clicks > @clicks", new { clicks = 1 })` |
+| RightJoin | \<this\> | string, parms | Right-join query, using native sql syntax, `RightJoin("type b on b.id = a.id and b.clicks > @clicks", new { clicks = 1 })` |
+| From | \<this\> | Lambda | Multi-table query, more than 3 tables will be very convenient to use (currently supports up to 10 tables by design) |
 | 【Other】 |
-| As | \<this\> | string alias = "a" | 指定别名 |
-| Master | \<this\> | | 指定从主库查询（默认查询从库） |
-| CommandTimeout | \<this\> | int | 命令超时设置(秒) |
-| WithTransaction | \<this\> | DbTransaction | 设置事务对象 |
-| WithConnection | \<this\> | DbConnection | 设置连接对象 |
-| WithLock | \<this\> | Enum | SqlServer NoLock 等特有的设置 |
-| ForUpdate | \<this\> | bool | 排他更新锁，对不同的数据库已作适配，详细说明见注释 |
-| AsQueryable | IQueryable |  | 将 ISelect 转换为 IQueryable，此方法主要用于扩展，比如：abp IRepository GetAll() 接口方法需要返回 IQueryable 对象。注意：IQueryable 方法污染较为严重，请尽量避免此转换 |
-| InsertInto | int | string, Lambda | 将查询转换为 INSERT INTO tableName SELECT ... FROM t 执行插入 |
-| ToUpdate | IUpdate\<TENtity\> | 无 | 将查询转为更新对象 |
-| ToDelete | IDelete\<TENtity\> | 无 | 将查询转为删除对象 |
-| ToTreeList | List\<TEntity\> | 无 | 将父子关系的数据以 TreeList 的形式返回 |
-| AsTreeCte | ISelect | (up, pathSelector, level) | 递归查询父子关系表 |
+| As | \<this\> | string alias = "a" | Specify alias |
+| Master | \<this\> | | Specify query from the main database (default query from the slave database) |
+| CommandTimeout | \<this\> | int | Command timeout setting (seconds) |
+| WithTransaction | \<this\> | DbTransaction | Set the transaction object |
+| WithConnection | \<this\> | DbConnection | Set the connection object |
+| WithLock | \<this\> | Enum | Specific settings such as SqlServer `NoLock` |
+| ForUpdate | \<this\> | bool | Exclusive update lock, adapted to different databases, see notes for details |
+| AsQueryable | IQueryable |  | Convert `ISelect` to `IQueryable`. This method is mainly used for extensions, for example: Abp's `IRepository GetAll()` interface method needs to return an `IQueryable` object. Note: `IQueryable` method is more polluted, please try to avoid this conversion. |
+| InsertInto | int | string, Lambda | Convert the query to `INSERT INTO tableName SELECT ... FROM t` and perform the insert. |
+| ToUpdate | IUpdate\<TEntity\> | 无 | Convert the query to `IUpdate<TEntity>` |
+| ToDelete | IDelete\<TEntity\> | 无 | Convert the query to `IDelete<TEntity>` |
+| ToTreeList | List\<TEntity\> | 无 | Return the data of the parent-child relationship in the form of a TreeList |
+| AsTreeCte | ISelect | (up, pathSelector, level) | Recursively query the parent-child relationship table |
