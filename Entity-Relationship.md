@@ -12,46 +12,46 @@
 
 [《导航属性【到底】可以解决什么问题？》](https://www.cnblogs.com/kellynic/p/13575053.html)
 
-# 自定义导航关系
+## 自定义导航关系
 
 ```csharp
-//导航属性，OneToMany
+//Navigation properties, OneToMany
 [Navigate(nameof(song_tag.song_id))]
 public virtual List<song_tag> Obj_song_tag { get; set; }
-//在 song_tag 查找 song_id 属性，与 本实体.主键 关联
+//Find the song_id property in song_tag and associate it with this ENTITY.PrimaryKey
 
-//导航属性，ManyToOne/OneToOne
+//Navigation properties, ManyToOne/OneToOne
 [Navigate(nameof(song_id))]
 public virtual Song Obj_song { get; set; }
-//在 本实体 查找 song_id 属性，与 Song.主键 关联
+//Find the song_id property in THIS ENTITY and associate it with the Song.PrimaryKey
 
-//导航属性，ManyToMany
+//Navigation properties, ManyToMany
 [Navigate(ManyToMany = typeof(tag_song))]
 public virtual List<tag> tags { get; set; }
 ```
 
 ---
 
-也可以使用 FluentApi 在外部设置导航关系：
+You can also use FluentApi to set the navigation relationship externally:
 
 ```csharp
-fsql.CodeFirst.ConfigEntity<实体类>(a => a
-    .Navigate(b => b.roles, null, typeof(多对多中间实体类))
+fsql.CodeFirst.ConfigEntity<YOUR_ENTITY>(a => a
+    .Navigate(b => b.roles, null, typeof(MANY_TO_MANY_MID_ENTITY))
     .Navigate(b => b.users, "uid")
 );
 ```
 
-优先级，特性 > FluentApi
+Priority: Attribute> FluentApi
 
-> 注意：
+> Note:
 
 1、属性设置 Column(IsIgnore = true) 后，导航属性会失效
 
 2、Navigate 设置的字符串是 类属性名，不是表 字段名！！！
 
-# 检测导航属性
+## Detect Navigation Properties
 
-如何检测一个导航属性是否配置生效：
+How to detect whether a navigation property is configured to take effect:
 
 ```csharp
 var tbref = fsql.CodeFirst
@@ -59,12 +59,17 @@ var tbref = fsql.CodeFirst
     .GetTableRef("Children", true);
 ```
 
+Method signature:
+
+```
 GetTableRef(string propertyName, bool isThrow);
+```
 
 
-# 约定命名（无须指明 Navigate）
+## Naming convention (no need to specify Navigate)
 
-### OneToOne 一对一
+### One-to-One
+
 ```csharp
 class User {
     public int Id { get; set; } //Id、UserId、User_id
@@ -79,9 +84,10 @@ class UserExt {
 }
 ```
 
-[《OneToOne 一对一，怎么添加数据？》](https://github.com/2881099/FreeSql/issues/45)
+[《How to add data in one-to-one mode?》](https://github.com/2881099/FreeSql/issues/45)
 
-### ManyToOne 多对一
+### Many-to-One
+
 ```csharp
 class Group {
     public int Id { get; set; } //Id、GroupId、Group_id
@@ -99,7 +105,8 @@ class User {
 }
 ```
 
-### OneToMany 一对多
+### One-to-Many
+
 ```csharp
 class Group {
     public int Id { get; set; } //Id、GroupId、Group_id
@@ -120,9 +127,9 @@ class User {
 }
 ```
 
-[《OneToMany 一对多，怎么添加数据？》](https://github.com/2881099/FreeSql/issues/46)
+[《How to add data in one-to-many mode?》](https://github.com/2881099/FreeSql/issues/46)
 
-### Parent 父子
+### Parent and Children
 ```csharp
 class Group {
     public int Id { get; set; } //Id、GroupId、Group_id
@@ -134,9 +141,12 @@ class Group {
 }
 ```
 
-父子关系，与一对多其实差不多，添加数据参数上面的连接；
+The parent-children relationship is similar to One-to-Many mode. You can also refer to this link:
 
-### ManyToMany 多对多 
+[《How to add data in one-to-many mode?》](https://github.com/2881099/FreeSql/issues/46)
+
+### Many-to-Many
+
 ```csharp
 class Song {
     [Column(IsIdentity = true)]
@@ -165,14 +175,14 @@ class Tag {
 }
 ```
 
-Song、Tag、Song_tag，这三个实体使用了 OneToMany、ManyToOne、Parent、ManyToMany 4种关系。
+Song, Tag, Song_tag, these three entities use the four relationships: OneToMany, ManyToOne, Parent, and ManyToMany.
 
-- [《实体特性说明》](%e5%ae%9e%e4%bd%93%e7%89%b9%e6%80%a7)
+## Reference
 
-- [《FluentApi，享受纯净实体类》](FluentApi)
+- [《CodeFirst Mode, Part 1: Entity Attributes》](Entity-Attributes)
+- [《CodeFirst Mode, Part 2: FluentApi》](FluentApi-Mode)
 
 - [《从数据库导入特性，懒人专利》](%e5%af%bc%e5%85%a5%e6%95%b0%e6%8d%ae%e5%ba%93%e7%89%b9%e6%80%a7)
 
-- [《Aop自定义特性，与其他 ORM 共用特性》](%e8%87%aa%e5%ae%9a%e4%b9%89%e7%89%b9%e6%80%a7)
-
-- [《类型映射，一览便知》](%e7%b1%bb%e5%9e%8b%e6%98%a0%e5%b0%84)
+- [《CodeFirst Mode, Part 3: Custom Attributes》](Custom-Attributes)
+- [《CodeFirst Mode, Part 4: Type Mapping》](Type-Mapping)
