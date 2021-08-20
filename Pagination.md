@@ -51,7 +51,7 @@ For `SqlServer 2012+` version, using the latest `fetch next rows` pagination;
 
 ## 参考资料
 
-- [《Query from Multi-table》](Query-from-Multi-table)
+- [《Query from Multi Tables》](Query-from-Multi-Tables)
 - [《Return Data》](Return-Data)
 - [《LinqToSql》](Linq-to-Sql)
 - [《Repository Layer》](Repository-Layer)
