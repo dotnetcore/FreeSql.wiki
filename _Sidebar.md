@@ -1,6 +1,6 @@
 ## Basic
 
-* [入门](%e5%85%a5%e9%97%a8) [Getting Start](Getting-Start)
+* [入门](%e5%85%a5%e9%97%a8) [Getting Started](Getting-Started)
 * [安装](%e5%ae%89%e8%a3%85) [How to Install](Install) 
 * [添加](%e6%b7%bb%e5%8a%a0) [Insert Data](Insert-Data)
     * [单条](%e6%b7%bb%e5%8a%a0#1%E5%8D%95%E6%9D%A1%E6%8F%92%E5%85%A5) [Single](Insert-Data#1-single-insert)
