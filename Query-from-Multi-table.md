@@ -3,7 +3,7 @@
 ```csharp
 static IFreeSql fsql = new FreeSql.FreeSqlBuilder()
     .UseConnectionString(FreeSql.DataType.MySql, connectionString)
-    .Build(); //请务必定义成 Singleton 单例模式
+    .Build(); //Be sure to define as singleton mode
 
 class Topic {
     [Column(IsIdentity = true)]
@@ -30,7 +30,8 @@ class CategoryType {
 }
 ```
 
-## 1、导航属性联表
+## 1. Navigation Property Table
+
 ```csharp
 fsql.Select<Topic>()
   .LeftJoin(a => a.Category.Id == a.CategoryId)
@@ -43,7 +44,7 @@ fsql.Select<Topic>()
 //LEFT JOIN `CategoryType` a__Category__Parent ON a__Category__Parent.`Id` = a__Category.`ParentId`
 ```
 
-> 提示：正确配置[导航关系](%e5%ae%9e%e4%bd%93%e5%85%b3%e7%b3%bb)后，不再需要手工调用 LeftJoin
+> Tip: After [the navigation relationship](Entity-Relationship) is configured correctly, you no longer need to manually call `LeftJoin`.
 
 ## 2、复杂联表
 ```csharp
