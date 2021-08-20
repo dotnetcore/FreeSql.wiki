@@ -121,7 +121,7 @@ Extended question: How to specify the fields of the SQL join table `b` in `ToLis
 })
 ```
 
-## 5. Subtable Exists
+## 5. Subtable: Exists
 
 ```csharp
 fsql.Select<Topic>()
@@ -138,35 +138,38 @@ fsql.Select<Topic>()
 
 > Tip: Since the entity class of the subquery is the same as the upper layer, use `As("b")` to specify the alias to distinguish.
 
-## 6、子表In
+## 6. Subtable: In
 
 ```csharp
 fsql.Select<Topic>()
   .Where(a => fsql.Select<Topic>().As("b").ToList(b => b.Id).Contains(a.Id))
   .ToList();
+
 //SELECT a.`Id`, a.`Title`, a.`Clicks`, a.`CreateTime`, a.`CategoryId`
 //FROM `Topic` a
 //WHERE (((a.`Id`) in (SELECT b.`Id`
 //    FROM `Topic` b)))
 ```
 
-## 7、子表Join
+## 7. Subtable: Join
 
-v1.8.0+ string.Join + ToList 实现将子查询的多行结果，拼接为一个字符串，如："1,2,3,4"
+Since version 1.8.0, `string.Join` + `ToList` can concatenate the results of multiple rows of sub-queries into one string, such as: "1,2,3,4":
 
 ```csharp
 fsql.Select<Topic>().ToList(a => new {
   id = a.Id,
   concat = string.Join(",", fsql.Select<StringJoin01>().ToList(b => b.Id))
 });
+
 //SELECT a.`Id`, (SELECT group_concat(b.`Id` separator ',') 
 //    FROM `StringJoin01` b) 
 //FROM `Topic` a
 ```
 
-> 提示：子查询 string.Join + ToList 适配了 sqlserver/pgsql/oracle/mysql/sqlite/firebird/达梦/金仓/翰高 [#405](https://github.com/dotnetcore/FreeSql/issues/405)
+> Tip: The subquery `string.Join` + `ToList` is adapted to sqlserver/pgsql/oracle/mysql/sqlite/firebird/Dameng/KingbaseES/翰高[#405](https://github.com/dotnetcore/FreeSql/issues/405)
 
-## 8、子表First/Count/Sum/Max/Min/Avg
+## 8. Subtable: First/Count/Sum/Max/Min/Avg
+
 ```csharp
 fsql.Select<Category>().ToList(a => new  {
   all = a,
@@ -179,7 +182,7 @@ fsql.Select<Category>().ToList(a => new  {
 });
 ```
 
-## 9、AsSelect
+## 9. AsSelect
 
 ```csharp
 fsql.Select<Category>()
@@ -187,7 +190,7 @@ fsql.Select<Category>()
   .ToList();
 ```
 
-效果等同于：
+The effect is equivalent to:
 
 ```csharp
 fsql.Select<Category>()
@@ -195,13 +198,13 @@ fsql.Select<Category>()
   .ToList();
 ```
 
-将集合属性快速转换为 ISelect 进行子查询操作。
+Quickly convert the collection properties to `ISelect` for sub-query operations.
 
-## 10、WhereCascade
+## 10. WhereCascade
 
-多表查询时，像isdeleted每个表都给条件，挺麻烦的。WhereCascade使用后生成sql时，所有表都附上这个条件。
+When querying multiple tables, it is troublesome to add conditions to each table like `ISelect`, and `WhereCascade` came into being. After using `WhereCascade`, when SQL is generated, all tables will be attached to this condition.
 
-如：
+Such as:
 
 ```csharp
 fsql.Select<t1>()
@@ -210,7 +213,7 @@ fsql.Select<t1>()
 .ToList();
 ```
 
-得到的 SQL：
+The SQL obtained is:
 
 ```sql
 SELECT ...
@@ -219,26 +222,26 @@ LEFT JOIN t2 on ... AND (t2.IsDeleted = 0)
 WHERE t1.IsDeleted = 0
 ```
 
-实体可附加表达式时才生效，支持子表查询。单次查询使用的表数目越多收益越大。
+It will only take effect when the entity can attach expressions, and supports sub-table query. The more tables used in a single query, the greater the benefits.
 
-可应用范围：
+Applicable to: 
 
-- 子查询，一对多、多对多、自定义的子查询；
-- Join 查询，导航属性、自定义的Join查询；
-- Include/[IncludeMany](%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd#3%E5%AF%BC%E8%88%AA%E5%B1%9E%E6%80%A7-onetomanymanytomany) 的子集合查询；
+- Subqueries, one-to-many, many-to-many, and custom sub-queries;
+- Join query, navigation properties, custom Join query;
+- Include/[IncludeMany](Lazy-Loading#2-Navigation-Property-OneToManyManyToMany) sub-collection query; 
 
-> 暂时不支持【延时属性】的广播；
+> The propagation of **Lazy Property** is temporarily not supported; 
 
-> 此功能和【过滤器】不同，用于单次多表查询条件的传播；
+> This function is different from **Filter**, this function is used for the propagation of single multi-table query conditions; 
 
-## 参考资料
+## Reference
 
-- [《返回数据》](%e8%bf%94%e5%9b%9e%e6%95%b0%e6%8d%ae)
-- [《仓储层Repository》](Repository)
-- [《LinqToSql》](LinqToSql)
-- [《优化之：延时加载》](%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd)
-- [《优化之：贪婪加载》](%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
-- [《Expression 表达式函数》](%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0)
-- [《性能》](%e6%80%a7%e8%83%bd)
-- [《分表、分库》](%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
-- [《租户》](%e7%a7%9f%e6%88%b7)
+- [《Return Data》](Return-Data)
+- [《Repository Layer》](Repository-Layer)
+- [《LinqToSql》](Linq-to-Sql)
+- [《FreeSql Optimization: Lazy Loading》](Lazy-Loading)
+- [《FreeSql Optimization: Greed Loading》](Greed-Loading)
+- [《Expression Function》](Expression-Function)
+- [《Performance》](Performance)
+- [《Sharding Tables and Database》](Sharding-Tables-and-Database)
+- [《Tenant》](Tenant)
