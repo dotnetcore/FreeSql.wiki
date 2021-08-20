@@ -46,7 +46,8 @@ fsql.Select<Topic>()
 
 > Tip: After [the navigation relationship](Entity-Relationship) is configured correctly, you no longer need to manually call `LeftJoin`.
 
-## 2、复杂联表
+## 2. Complex multi-table join
+
 ```csharp
 fsql.Select<Topic, Category, CategoryType>()
   .LeftJoin((a,b,c) => a.CategoryId == b.Id)
@@ -54,14 +55,14 @@ fsql.Select<Topic, Category, CategoryType>()
   .Where((a,b,c) => c.Id > 0)
   .ToList((a,b,c) => new { a,b,c });
 
-//或者
+//OR
 fsql.Select<Topic>().From<Category, CategoryType>((s, b, c) => s
   .LeftJoin(a => a.CategoryId == b.Id)
   .LeftJoin(a => b.ParentId == c.Id))
   .Where((a,b,c) => c.Id > 0)
   .ToList((a,b,c) => new { a,b,c });
 
-//减少定义 a,b,c 写法
+//WITHOUT DEFINE a, b, c
 fsql.Select<Topic, Category, CategoryType>()
   .LeftJoin(w => w.t1.CategoryId == w.t2.Id)
   .LeftJoin(w => w.t2.ParentId == w.t3.Id)
@@ -77,6 +78,8 @@ fsql.Select<Topic, Category, CategoryType>()
 
 > 经验：[一对多，分表只取最后一条记录](https://github.com/dotnetcore/FreeSql/issues/430)
 
+> Experience: [One-to-many, only the last record is taken from the associated table ](https://github.com/dotnetcore/FreeSql/issues/430)
+
 ## 3、WithSql
 
 ```csharp
@@ -84,31 +87,34 @@ fsql.Select<Topic, Category, CategoryType>()
   .WithSql(
       "select * from Topic where id=@id1",
       "select * from Category where id=@id2",
-      null, //不设置 CategoryType 对应的 SQL
+      null, //Do not set the SQL corresponding to CategoryType
       new { id1 = 10, id2 = 11, id3 = 13 }
   )
   .LeftJoin((a,b,c) => a.CategoryId == b.Id)
   .LeftJoin((a,b,c) => b.ParentId == c.Id)
   .ToList();
+
 //SELECT ...
 //FROM ( select * from Topic where id=@id1 ) a
 //LEFT JOIN ( select * from Category where id=@id2 ) b ON a.`CategoryId` = b.`Id`
 //LEFT JOIN `CategoryType` c ON b.`ParentId` = c.`Id`
 ```
 
-> 提示：ISelect.ToSql 可与 WithSql 配合使用
+> Tip: `ISelect.ToSql` can be used with `WithSql`
 
-## 4、SQL联表
+## 4. SQL join table
+
 ```csharp
 fsql.Select<Topic>()
   .LeftJoin("Category b on b.Id = a.CategoryId and b.Name = @bname", new { bname = "xxx" })
   .ToList();
+
 //SELECT a.`Id`, a.`Title`, a.`Clicks`, a.`CreateTime`, a.`CategoryId`
 //FROM `Topic` a
 //LEFT JOIN Category b on b.Id = a.CategoryId and b.Name = @bname
 ```
 
-延伸问题：SQL联表 b 表的字段如何在 ToList 中指定？
+Extended question: How to specify the fields of the SQL join table `b` in `ToList`?
 
 ```csharp
 .ToList(a => new {
@@ -117,11 +123,12 @@ fsql.Select<Topic>()
 })
 ```
 
-## 5、子表Exists
+## 5. Subtable Exists
 ```csharp
 fsql.Select<Topic>()
   .Where(a => fsql.Select<Topic>().As("b").Where(b => b.Id == a.Id).Any())
   .ToList();
+
 //SELECT a.`Id`, a.`Title`, a.`Clicks`, a.`CreateTime`, a.`CategoryId`
 //FROM `Topic` a
 //WHERE (exists(SELECT 1
@@ -130,7 +137,7 @@ fsql.Select<Topic>()
 //    limit 0,1))
 ```
 
-> 提示：由于子查询的实体类与上层相同，使用 As("b") 指明别名，以便区分
+> Tip: Since the entity class of the subquery is the same as the upper layer, use `As("b")` to specify the alias to distinguish.
 
 ## 6、子表In
 
