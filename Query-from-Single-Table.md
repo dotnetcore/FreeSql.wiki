@@ -57,7 +57,7 @@ fsql.Select<Topic>()
 
 ## Reference
 
-- [《Query from Multi-table》](Query-from-Multi-table)
+- [《Query from Multi Tables》](Query-from-Multi-Tables)
 - [《Return Data》](Return-Data)
 - [《LinqToSql》](Linq-to-Sql)
 - [《Repository Layer》](Repository-Layer)
