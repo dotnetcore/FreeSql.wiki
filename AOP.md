@@ -30,7 +30,7 @@ fsql.Aop.AuditValue += (s, e) =>
 {
     if (e.Column.CsType == typeof(long) && 
         e.Property.GetCustomAttribute<SnowflakeAttribute>(false) != null && 
-        e.Value?.ToString() == 0)
+        e.Value?.ToString() == "0")
         e.Value = new Snowflake().GetId();
 };
 
