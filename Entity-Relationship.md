@@ -1,18 +1,18 @@
 [中文](%e5%ae%9e%e4%bd%93%e5%85%b3%e7%b3%bb) | **English**
 
-导航属性是 FreeSql 的特色功能之一，可通过约定配置、或自定义配置对象间的关系。
+Navigation properties are one of FreeSql's characteristic functions, which can be configured by agreement or customized configuration of the relationship between objects.
 
-导航属性有 OneToMany, ManyToOne, ManyToMany, OneToOne, Parent 五种配置关系。
+Navigation properties have five configuration relationships: OneToMany, ManyToOne, ManyToMany, OneToOne, and Parent.
 
-有了导航属性，多表查询会非常方便，lambda 表达式中直接使用导航对象点点点，舒服！！
+With navigation properties, multi-table query is very convenient. Directly using navigation objects in lambda expressions can get the IDE's BUFF blessing.
 
-- 可约定（命名约定），可不约定（需指定 Navigate 特性关联）；
-- 无关联的，查询时可以指明 On 条件，LeftJoin(a => a.Parent.Id == a.ParentId)；
-- 已关联的，直接使用导航对象就行，On 条件会自动附上；
+- Naming convention,or not (need to specify Navigate attribute association);
+- If there is no association relationship, you can specify the `On` condition when querying, `LeftJoin(a => a.Parent.Id == a.ParentId)`;
+- If there is an association relationship, just use the navigation object directly, and the `On` condition will be automatically attached;
 
-[《导航属性【到底】可以解决什么问题？》](https://www.cnblogs.com/kellynic/p/13575053.html)
+[《What problems can navigation properties solve?》](https://www.cnblogs.com/kellynic/p/13575053.html)
 
-## 自定义导航关系
+## Custom Navigation Relationship
 
 ```csharp
 //Navigation properties, OneToMany
