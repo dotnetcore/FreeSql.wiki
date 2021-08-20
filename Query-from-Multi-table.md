@@ -76,11 +76,9 @@ fsql.Select<Topic, Category, CategoryType>()
 //WHERE c. `Id` > 0
 ```
 
-> 经验：[一对多，分表只取最后一条记录](https://github.com/dotnetcore/FreeSql/issues/430)
-
 > Experience: [One-to-many, only the last record is taken from the associated table ](https://github.com/dotnetcore/FreeSql/issues/430)
 
-## 3、WithSql
+## 3. WithSql
 
 ```csharp
 fsql.Select<Topic, Category, CategoryType>()
@@ -124,6 +122,7 @@ Extended question: How to specify the fields of the SQL join table `b` in `ToLis
 ```
 
 ## 5. Subtable Exists
+
 ```csharp
 fsql.Select<Topic>()
   .Where(a => fsql.Select<Topic>().As("b").Where(b => b.Id == a.Id).Any())
