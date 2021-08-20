@@ -70,4 +70,4 @@ FreeSql supports basic CURD. In addition, it also supports creating models based
 - [《FreeSql Optimization: Lazy Loading》](Lazy-Loading)
 - [《FreeSql Optimization: Greed Loading》](Greed-Loading)
 - [《Expression Function》](Expression-Function)
-- [《AOP》](AOP)
+- [《AOP》](Aspect-Oriented-Programming)
