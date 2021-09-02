@@ -17,7 +17,7 @@ IFreeSql fsql = new FreeSql.FreeSqlBuilder()
 
 | 创建数据库 | Sqlite|Sql Server | MySql|PostgreSQL|Oracle
 | - | - | - | - | - | - |
-|   | √ | X [参考](https://github.com/luoyunchong/lin-cms-dotnetcore/blob/master/src/LinCms.Infrastructure/FreeSql/FreeSqlExtension.cs#L151) | X [参考](https://github.com/luoyunchong/lin-cms-dotnetcore/blob/master/src/LinCms.Infrastructure/FreeSql/FreeSqlExtension.cs#L126)| X[参考](https://github.com/luoyunchong/lin-cms-dotnetcore/blob/master/src/LinCms.Infrastructure/FreeSql/FreeSqlExtension.cs#L233) | X |
+|   | √ | X [参考](https://github.com/luoyunchong/lin-cms-dotnetcore/blob/master/src/LinCms.Infrastructure/FreeSql/FreeSqlExtension.cs#L153) | X [参考](https://github.com/luoyunchong/lin-cms-dotnetcore/blob/master/src/LinCms.Infrastructure/FreeSql/FreeSqlExtension.cs#L129)| X[参考](https://github.com/luoyunchong/lin-cms-dotnetcore/blob/master/src/LinCms.Infrastructure/FreeSql/FreeSqlExtension.cs#L233) | X |
 
 | 实体＆表对比 | 添加 | 改名 | 删除 |
 | - | - | - | - |
