@@ -1,3 +1,5 @@
+**中文** | [English](Unit-of-Work-Manager)
+
 ## ASP.NET Core下FreeSql的仓储事务
 #### 第一步：配置 Startup.cs 注入
 引入包
