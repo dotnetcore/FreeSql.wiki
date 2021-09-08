@@ -152,13 +152,13 @@ SqlServer 提供的 output inserted 特性，在表使用了自增或数据库�
 * 使用 uuid 作为主键（即 Guid）；
 * 避免使用数据库的默认值功能；
 
-## Cascade
+## Cascade Saving
 
-请移步文档[《联级保存》](%e8%81%94%e7%ba%a7%e4%bf%9d%e5%ad%98)
+Please view the documentation of [Cascade Saving](Cascade-Saving).
 
 ## APIs
 
-| 属性 | 返回值 | 说明 |
+| Property | Return | Description |
 | -- | -- | -- |
 | EntityType | Type | 仓储正在操作的实体类型，注意它不一定是 TEntity |
 | UnitOfWork | IUnitOfWork | 正在使用的工作单元 |
@@ -167,7 +167,7 @@ SqlServer 提供的 output inserted 特性，在表使用了自增或数据库�
 | DataFilter | IDataFilter\<TEntity\> | 仓储过滤器，本对象内生效 |
 | Select | ISelect\<TEntity\> | 准备查询数据 |
 
-| 方法 | 返回值 | 参数 | 说明 |
+| Method | Return | Parameter | Description |
 | -- | -- | -- | -- |
 | AsType | void | Type | 改变仓储正在操作的实体类型 |
 | Get | TEntity | TKey | 根据主键，查询数据 |
@@ -189,7 +189,7 @@ SqlServer 提供的 output inserted 特性，在表使用了自增或数据库�
 | [BeginEdit](%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9#3beginedit-%E6%89%B9%E9%87%8F%E7%BC%96%E8%BE%91) | - | List\<TEntity\> | 准备编辑一个 List 实体 |
 | EndEdit | int | 无 | 完成编辑数据，进行保存动作 |
 
-> 状态管理，可实现 Update 只更新变化的字段（不更新所有字段），灵活使用 Attach 和 Update 用起来非常舒服。
+> State management can realize that `Update` only updates the changed fields (not all fields), and it is very comfortable to use `Attach` and `Update` flexibly.
 
 ## Reference
 
