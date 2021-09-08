@@ -4,7 +4,7 @@ As an extension, FreeSql.Repository realizes the functions of the common DAL. Th
 
 ## Features
 
-- `Select/Attach` Snapshot object, the corresponding `Update` only updates the changed fields.
+- `Select/Attach`: Snapshot object, the corresponding `Update` only updates the changed fields.
 - `Insert`: Insert data, adapt to each database to optimize execution `ExecuteAffrows`, `ExecuteIdentity` or `ExecuteInserted`;
 - `InsertOrUpdate`: Insert or update data.
 - `SaveMany`: Quickly save navigation objects (one-to-many, many-to-many).
@@ -73,7 +73,7 @@ public void ConfigureServices(IServiceCollection services) {
     );
 }
 
-//在控制器使用
+//Use in the controller
 public SongsController(IBaseRepository<Song> repos1) {
 }
 ```
@@ -84,45 +84,49 @@ For more information: [《Filters and Global Filters》](Filters-and-Global-Filt
 
 ## State Management
 
-只更新变化的属性：
+Only update the changed properties:
+
 ```csharp
 var repo = fsql.GetRepository<Topic>();
-var item = repo.Where(a => a.Id == 1).First();  //此时快照 item
+var item = repo.Where(a => a.Id == 1).First();  //Take a snapshot of item at this time
 item.Title = "newtitle";
-repo.Update(item); //对比快照时的变化
+repo.Update(item); //Compare with snapshots to get changes
+
 //UPDATE `tb_topic` SET `Title` = @p_0
 //WHERE (`Id` = 1)
 ```
 
-是不是觉得先查询再更新，啰嗦？
+Or further streamline:
+
 ```csharp
 var repo = fsql.GetRepository<Topic>();
 var item = new Topic { Id = 1 };
-repo.Attach(item); //此时快照 item
+repo.Attach(item); //Take a snapshot of item at this time
 item.Title = "newtitle";
-repo.Update(item); //对比快照时的变化
+repo.Update(item); //Compare with snapshots to get changes
+
 //UPDATE `tb_topic` SET `Title` = @p_0
 //WHERE (`Id` = 1)
 ```
 
 ## Filtering and Verification
 
-假设我们有User(用户)、Topic(主题)两个实体，在领域类中定义了两个仓储：
+Suppose we have two entities: `User` and `Topic`, and two repositories are defined in the domain class:
 
 ```csharp
 var userRepository = fsql.GetGuidRepository<User>();
 var topicRepository = fsql.GetGuidRepository<Topic>();
 ```
 
-在开发过程中，总是担心 topicRepository 的数据安全问题，即有可能查询或操作到其他用户的主题。因此我们在v0.0.7版本进行了改进，增加了 filter lambda 表达式参数。
+In practice, we always worry about the data security of `topicRepository`, that is, it is possible to query or change the topic of other users. Therefore, we have made improvements in the v0.0.7 version, adding the filter lambda expression parameter.
 
 ```csharp
 var userRepository = fsql.GetGuidRepository<User>(a => a.Id == 1);
 var topicRepository = fsql.GetGuidRepository<Topic>(a => a.UserId == 1);
 ```
 
-* 在查询/修改/删除时附加此条件，从而达到不会修改其他用户的数据；
-* 在添加时，使用表达式验证数据的合法性，若不合法则抛出异常；
+* Attach this condition when querying/modifying/deleting, so that the data of other users will not be modified.
+* When adding, use expressions to verify the legality of the data, if not legal, an exception will be thrown.
 
 ## Sharding Tables and Database
 
