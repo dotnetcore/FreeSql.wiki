@@ -160,34 +160,34 @@ Please view the documentation of [Cascade Saving](Cascade-Saving).
 
 | Property | Return | Description |
 | -- | -- | -- |
-| EntityType | Type | 仓储正在操作的实体类型，注意它不一定是 TEntity |
-| UnitOfWork | IUnitOfWork | 正在使用的工作单元 |
-| Orm | IFreeSql | 正在使用的 Orm |
-| DbContextOptions | DbContextOptions | 正在使用的 DbContext 设置，修改设置不影响其他 |
-| DataFilter | IDataFilter\<TEntity\> | 仓储过滤器，本对象内生效 |
-| Select | ISelect\<TEntity\> | 准备查询数据 |
+| EntityType | Type | The entity type that the repository is operating. Note that it is not necessarily `TEntity` |
+| UnitOfWork | IUnitOfWork | Unit of work currently in use |
+| Orm | IFreeSql | ORM currently in use |
+| DbContextOptions | DbContextOptions | DbContext settings currently in use，modifying the DbContextOptions will not affect other repository. |
+| DataFilter | IDataFilter\<TEntity\> | Repository Filter, valid in this object |
+| Select | ISelect\<TEntity\> | Prepare to query data |
 
 | Method | Return | Parameter | Description |
 | -- | -- | -- | -- |
-| AsType | void | Type | 改变仓储正在操作的实体类型 |
-| Get | TEntity | TKey | 根据主键，查询数据 |
-| Find | TEntity | TKey | 根据主键，查询数据 |
-| Delete | int | TKey | 根据主键删除数据 |
-| Delete | int | Lambda | 根据 lambda 条件删除数据 |
-| Delete | int | TEntity | 删除数据 |
-| Delete | int | IEnumerable\<TEntity\> | 批量删除数据 |
+| AsType | void | Type | Change the type of entity that the repository is operating |
+| Get | TEntity | TKey | Query data by the primary key |
+| Find | TEntity | TKey | Query data by the primary key |
+| Delete | int | TKey | Delete data by the primary key |
+| Delete | int | Lambda | Delete data by lambda conditions |
+| Delete | int | TEntity | Query entity |
+| Delete | int | IEnumerable\<TEntity\> | Delete data in bulk |
 | Insert | - | TEntity | 插入数据，若实体有自增列，插入后的自增值会填充到实体中 |
-| Insert | - | IEnumerable\<TEntity\> | 批量插入数据 |
-| Update | - | TEntity | 更新数据 |
-| Update | - | IEnumerable\<TEntity\> | 批量更新数据 |
-| InsertOrUpdate | - | TEntity | 插入或更新数据 |
-| FlushState | - | 无 | 清除状态管理数据 |
+| Insert | - | IEnumerable\<TEntity\> | Insert data in bulk |
+| Update | - | TEntity | Update entity |
+| Update | - | IEnumerable\<TEntity\> | Update data in bulk |
+| InsertOrUpdate | - | TEntity | Insert ot update data in bulk |
+| FlushState | - | - | Clear status information |
 | Attach | - | TEntity | 附加实体到状态管理，可用于不查询就更新或删除 |
 | Attach | - | IEnumerable\<TEntity\> | 批量附加实体到状态管理 |
 | AttachOnlyPrimary | - | TEntity | 只附加实体的主键数据到状态管理 |
 | [SaveMany](%E8%81%94%E7%BA%A7%E4%BF%9D%E5%AD%98#savemany) | - | TEntity, string | 保存实体的指定 ManyToMany/OneToMany 导航属性（完整对比） |
 | [BeginEdit](%E6%B7%BB%E5%8A%A0%E6%88%96%E4%BF%AE%E6%94%B9#3beginedit-%E6%89%B9%E9%87%8F%E7%BC%96%E8%BE%91) | - | List\<TEntity\> | 准备编辑一个 List 实体 |
-| EndEdit | int | 无 | 完成编辑数据，进行保存动作 |
+| EndEdit | int | - | 完成编辑数据，进行保存动作 |
 
 > State management can realize that `Update` only updates the changed fields (not all fields), and it is very comfortable to use `Attach` and `Update` flexibly.
 
