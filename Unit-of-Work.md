@@ -79,7 +79,7 @@ fsql.SetDbContextOptions(opt => {
 });
 ```
 
-Individual settings:
+Individual Settings:
 
 ```csharp
 var uow = fsql.CreateUnitOfWork();
