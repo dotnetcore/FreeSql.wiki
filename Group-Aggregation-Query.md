@@ -38,7 +38,7 @@ var list = fsql.Select<Topic>()
 
 ## Navigation Property Grouping
 
-假如 Topic 有导航属性 Category，Category 又有导航属性 Area，导航属性分组代码如下：
+If `Topic` has the navigation property `Category`, and `Category` has the navigation property `Area`, the navigation property grouping code is as follows:
 
 ```csharp
 var list = fsql.Select<Topic>()
@@ -46,7 +46,7 @@ var list = fsql.Select<Topic>()
     .ToList(a => new { a.Key.Category.Area.Name });
 ```
 
-注意：如上这样编写，会报错无法解析 a.Key.Category.Area.Name，解决办法使用 Include：
+Note: Write as above, an error will be reported and cannot be resolved `a.Key.Category.Area.Name`. The solution is to use `Include`:
 
 ```csharp
 var list = fsql.Select<Topic>()
@@ -91,14 +91,14 @@ var list = fsql.Select<Topic>()
 
 | Method | Return | Parameter | Description |
 | ------------- | - | - | - |
-| ToSql | string | | 返回即将执行的SQL语句 |
-| ToList\<T\> | List\<T\> | Lambda | 执行SQL查询，返回指定字段的记录，记录不存在时返回 Count 为 0 的列表 |
-| ToList\<T\> | List\<T\> | string field | 执行SQL查询，返回 field 指定字段的记录，并以元组或基础类型(int,string,long)接收，记录不存在时返回 Count 为 0 的列表 |
-| ToAggregate\<T\> | List\<T\> | Lambda | 执行SQL查询，返回指定字段的聚合结果（适合不需要 GroupBy 的场景） |
-| Sum | T | Lambda | 指定一个列求和 |
-| Min | T | Lambda | 指定一个列求最小值 |
-| Max | T | Lambda | 指定一个列求最大值 |
-| Avg | T | Lambda | 指定一个列求平均值 |
+| ToSql | string | | Return the SQL statement to be executed |
+| ToList\<T\> | List\<T\> | Lambda | Execute SQL query and return the records of the specified field. When the record does not exist, return a list with Count of 0. |
+| ToList\<T\> | List\<T\> | string field | Execute SQL query, and return the record of the field specified by field, and receive it as a tuple or basic type (int, string, long). If the record does not exist, return a list with Count of 0.  |
+| ToAggregate\<T\> | List\<T\> | Lambda | Execute SQL query and return the aggregate result of the specified field. (Suitable for scenarios where GroupBy is not required) |
+| Sum | T | Lambda | Specify a column to sum. |
+| Min | T | Lambda | Specify a column to find the minimum. |
+| Max | T | Lambda | Specify a column to find the maximum. |
+| Avg | T | Lambda | Specify a column to average. |
 | 【Grouping】 |
 | GroupBy | \<this\> | Lambda | 按选择的列分组，GroupBy(a => a.Name) | GroupBy(a => new{a.Name,a.Time}) |
 | GroupBy | \<this\> | string, parms | 按原生sql语法分组，GroupBy("concat(name, @cc)", new { cc = 1 }) |
@@ -109,13 +109,13 @@ var list = fsql.Select<Topic>()
 
 ## Reference
 
-- [《多表查询》](%e5%a4%9a%e8%a1%a8%e6%9f%a5%e8%af%a2)
-- [《返回数据》](%e8%bf%94%e5%9b%9e%e6%95%b0%e6%8d%ae)
-- [《LinqToSql》](LinqToSql)
-- [《仓储层Repository》](Repository)
-- [《过滤器、全局过滤器》](%e8%bf%87%e6%bb%a4%e5%99%a8)
-- [《优化之：延时加载》](%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd)
-- [《优化之：贪婪加载》](%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
-- [《Expression 表达式函数》](%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0)
-- [《性能》](%e6%80%a7%e8%83%bd)
-- [《租户》](%e7%a7%9f%e6%88%b7)
+- [《Query from Multi Tables》](Query-from-Multi-Tablea)
+- [《Return Data》](Return-Data)
+- [《LinqToSql》](Linq-to-Sql)
+- [《Repository Layer》](Repository-Layer)
+- [《Filters and Global Filters》](Filters-and-Global-Filters)
+- [《FreeSql Optimization: Lazy Loading》](Lazy-Loading)
+- [《FreeSql Optimization: Greed Loading》](Greed-Loading)
+- [《Expression Function》](Expression-Function)
+- [《Performance》](Performance)
+- [《Tenant》](Tenant)
