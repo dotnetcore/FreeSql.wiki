@@ -100,12 +100,12 @@ var list = fsql.Select<Topic>()
 | Max | T | Lambda | Specify a column to find the maximum. |
 | Avg | T | Lambda | Specify a column to average. |
 | 【Grouping】 |
-| GroupBy | \<this\> | Lambda | 按选择的列分组，GroupBy(a => a.Name) | GroupBy(a => new{a.Name,a.Time}) |
-| GroupBy | \<this\> | string, parms | 按原生sql语法分组，GroupBy("concat(name, @cc)", new { cc = 1 }) |
-| Having | \<this\> | string, parms | 按原生sql语法聚合条件过滤，Having("count(name) = @cc", new { cc = 1 }) |
+| GroupBy | \<this\> | Lambda | Group by the selected column, GroupBy(a => a.Name) | GroupBy(a => new{a.Name,a.Time}) |
+| GroupBy | \<this\> | string, parms | Group by raw sql statement, GroupBy("concat(name, @cc)", new { cc = 1 }) |
+| Having | \<this\> | string, parms | Filter by raw SQL statement aggregation conditions, Having("count(name) = @cc", new { cc = 1 }) |
 | 【Members】 |
-| Key | | | 返回 GroupBy 选择的对象 |
-| Value | | | 返回主表 或 From\<T2,T3....\> 的字段选择器 |
+| Key | | | Returns the object selected by GroupBy |
+| Value | | | Return to the main table or the field selector of From\<T2,T3....\> |
 
 ## Reference
 
