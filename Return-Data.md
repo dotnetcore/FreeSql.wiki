@@ -1,59 +1,70 @@
 [中文](%e8%bf%94%e5%9b%9e%e6%95%b0%e6%8d%ae) | **English**
 
-FreeSql 采用 ExpressionTree 优化读取速读，如果懂技术的你一定知道 .NETCore 技术下除了原生代码，最快就是 Emit 和 ExpressionTree。项目在初期使用的反射+缓存，虽然 .NETCore 优化了反射性能，但经过与Dapper性能测试对比之后，发现仍然有一定差距，改成 ExpresstionTree 后才与 Dapper 性能相当。FreeSql 支持的类型较多，实现 ExpressionTree 的复杂度较大，有兴趣的朋友可以翻阅源代码。
+FreeSql uses ExpressionTree to optimize the reading speed. If you know the technology, you must know that in addition to native code under .NETCore technology, the fastest are Emit and ExpressionTree. 
 
-## 1、返回单条记录
+At the beginning, we used Reflection + Cache. Although .NETCore optimized the reflection performance, after comparing the performance with Dapper, we found that there was still a certain gap. After we refactored to an implementation based on ExpresstionTree, our performance was comparable to Dapper. 
+
+FreeSql supports many types, and the complexity of implementing ExpressionTree is relatively large. If developers are interested in this, you can browse the source code.
+
+## Return a Single Record
+
 ```csharp
 Topic t1 = fsql.Select<Topic>().ToOne();
 ```
 
-> FreeSql 约定，ToOne/First 永远返回 null 或 有数据的实体对象，ToList 永远返回非 null 的 List\<实体类型\>
+> The FreeSql convention is that `ToOne`/`First` will always return null or entity object with data, and `ToList` will always return a non-null List\<entity type\>
 
-## 2、返回 List
+## Return List
+
 ```csharp
 List<Topic> t1 = fsql.Select<Topic>().ToList();
 ```
 
-## 3、返回 TreeList
+## Return TreeList
+
 ```csharp
 List<Category> t2 = fsql.Select<Category>.ToTreeList();
-List<Category> t3 = fsql.Select<Category>.Where(a => a.Name = "家电").AsTreeCte().ToTreeList();
-//v1.6.0 AsTreeCte() 递归CTE查询 家电 下的所有子分类
+List<Category> t3 = fsql.Select<Category>.Where(a => a.Name = "Home Appliances").AsTreeCte().ToTreeList();
+//v1.6.0 AsTreeCte() Recursive CTE query for all sub-categories under "Home Appliances"
 ```
-> 查询数据加工为树型，注意：实体需要配置父子导航属性
+> The query data will be processed into a tree type. 
 
-## 4、返回 List + 导航属性的数据
+Note: the entity needs to be configured with parent-child navigation properties
+
+## Return List with Navigation Property Data
 ```csharp
 List<Topic> t4 = fsql.Select<Topic>().LeftJoin(a => a.Type.Id == a.TypeId).ToList();
-//此时会查询 Topic普通字段 + 导航对象Type 字段
 ```
 
-## 5、指定字段返回
+> At this time, the common field of `Topic` and the `Type` field of navigation property will be queried
+
+## Return the Specify Field
+
 ```csharp
-//返回一个字段
+//Return a field
 List<int> t5 = fsql.Select<Topic>().ToList(a => a.Id);
 
-//返回匿名类
-List<匿名类> t6 = fsql.Select<Topic>().ToList(a => new { a.Id, a.Title });
+//Return anonymous class
+List<ANONYMOUS_TYPE> t6 = fsql.Select<Topic>().ToList(a => new { a.Id, a.Title });
 
-//返回元组
+//Return tuple
 List<(int, string)> t7 = fsql.Select<Topic>().ToList<(int, string)>("id, title");
 
-//返回导航属性
-List<匿名类> t8 = fsql.Select<Topic>().ToList(a => new {
+//Return to navigation properties
+List<ANONYMOUS_TYPE> t8 = fsql.Select<Topic>().ToList(a => new {
     a.Id, a.Title,
-    a.Type //可以直接返回导航属性 Type
+    a.Type //You can directly return the navigation property "Type"
 });
 
-//返回SQL字段
-List<匿名类> t9 = fsql.Select<Topic>().ToList(a => new {
-    cstitle = "substr(a.title, 0, 2)", //将 substr(a.title, 0, 2) 作为查询字段
-    csnow = Convert.ToDateTime("now()"), //将 now() 作为查询字段
-    //奇思妙想：怎么查询开窗函数的结果
+//Return SQL field
+List<ANONYMOUS_TYPE> t9 = fsql.Select<Topic>().ToList(a => new {
+    cstitle = "substr(a.title, 0, 2)", //Use substr(a.title, 0, 2) as the query field
+    csnow = Convert.ToDateTime("now()"), //Use now() as the query field
+    //Wonderful idea: how to query the result of window function
 });
 
-//返回子查询的字段
-List<匿名类> t10 = fsql.Select<Topic>().ToList(a => new {
+//Return the fields of the subquery
+List<ANONYMOUS_TYPE> t10 = fsql.Select<Topic>().ToList(a => new {
     a.Id,
     count = fsql.Select<T2>().Count(),
     max = fsql.Select<T2>().Max(b => b.Id),
@@ -62,20 +73,21 @@ List<匿名类> t10 = fsql.Select<Topic>().ToList(a => new {
 });
 ```
 
-> 常量机制早期留给了原生SQL，如果真的需要返回该字符串："'xxx'"
+> In the early constant mechanism, we left it to raw SQL. If you really need to return the string, you can write: "'xxx'"
 
-### 6、忽略字段返回
+### Ignore the Specified Field When Returning
 
-参考实现：https://github.com/dotnetcore/FreeSql/issues/528
+Reference to: https://github.com/dotnetcore/FreeSql/issues/528
 
-### 7、ToSql
+### ToSql
 
-每个 ToList 都可以使用 ToSql 返回 SQL String，有两个选项：
+All `ToList` can use `ToSql` to return SQL string. There are two options:
 
 - FieldAliasOptions.AsIndex(默认) 自动产生 as1, as2, as3 .... 字段别名，可以最大程度防止多表，存在相同字段的问题；
 - FieldAliasOptions.AsProperty 使用属性名作为字段别名，合适使用二次构造 SQL 再次执行；
 
-### 8、执行SQL
+### Executing SQL
+
 ```csharp
 class xxx {
     public int Id { get; set; }
@@ -88,34 +100,37 @@ List<(int, string ,string)> t12 = fsql.Ado.Query<(int, string, string)>("select 
 List<dynamic> t13 = fsql.Ado.Query<dynamic>("select * from song");
 ```
 
-> 注意：Ado.Query 的实体特性是无效的，比如 [Column(Name = "xxx")] 无效
+> Note: The entity attributes of `Ado.Query` are invalid, for example, `[Column(Name = "xxx")]` is invalid
 
 ## 9、WithSql
+
 ```csharp
 fsql.Select<Topic>()
   .WithSql("select * from Topic where clicks > @val", new { val = 10 })
   .Page(1, 10)
   .ToList()
+
 //SELECT a.`Id`, a.`Clicks`, a.`CategoryId`, a.`Title`, a.`CreateTime` 
 //FROM (select * from Topic where clicks > @val) a 
 ```
 
-> WithSql 使用多次为 UNION ALL 查询
+> When `WithSql` is used multiple times, `UNION ALL` query will be used
 
-## 10、ToChunk
+## ToChunk
 
-执行查询，分块返回数据，可减少内存开销。比如读取10万条数据，每次返回100条处理。
+Execute queries and return data in blocks, which can reduce memory overhead. For example, if 100,000 pieces of data are read, 100 pieces of data are returned for processing each time.
+
 ```csharp
 var testlist1 = fsql.Select<Song>().OrderBy(a => a.Id).ToList();
 var testlist2 = new List<Song>();
 fsql.Select<Song>().OrderBy(a => a.Id).ToChunk(100, done => {
     testlist2.AddRange(done.Object);
-    //done.IsBreak = true; v1.7.0 停止读取
+    //done.IsBreak = true; v1.7.0 stop reading 
 });
-//这里示范，最终 testlist1 与 testlist2 返回的数据相同。
+//Here is a demonstration that the final data returned by testlist1 and testlist2 are the same.
 ```
 
-## 11、Dto 映射查询
+## Dto Mapping
 
 ```csharp
 fsql.Select<Song>().ToList<Dto>();
@@ -131,7 +146,7 @@ fsql.Select<Song>().ToList(a => new { id = a.id })
 //情况4：Lambda 匿名类型，只查询指定字段 id，返回 List<匿名对象>
 ```
 
-> 请仔细处理区别，请仔细处理区别，请仔细处理区别
+> Please handle the difference carefully.
 
 ```csharp
 fsql.Select<Song>().ToList(a => new Dto(a.id))
@@ -147,7 +162,7 @@ fsql.Select<Song>().ToList(a => new Song(a.id) { xxx = a.ext })
 //情况8：查询 id, ext，返回 List<Song>
 ```
 
-> GroupBy 所有方法不使用 DTO 映射规则
+> All methods of GroupBy are not applicable to DTO mapping rules
 
 这种映射支持单表/多表，在查询数据之前映射（不是先查询所有字段再到内存映射）
 
@@ -157,7 +172,7 @@ fsql.Select<Song>().ToList(a => new Song(a.id) { xxx = a.ext })
 
 A, B, C 都有 id，Dto { id, a1, a2, b1, b2 }，A.id 被映射。也可以指定 id = C.id 映射。
 
-> 友情提醒：在 dto 可以直接映射一个导航属性
+> Reminder: You can directly map a navigation property in DTO
 
 ## API
 
