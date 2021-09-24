@@ -14,7 +14,7 @@
     * [分页](%e5%88%86%e9%a1%b5%e6%9f%a5%e8%af%a2) [Pagination](Pagination)
     * [单表](%e5%8d%95%e8%a1%a8%e6%9f%a5%e8%af%a2) [Single Table](Query-from-Single-Table)
     * [多表](%e5%a4%9a%e8%a1%a8%e6%9f%a5%e8%af%a2) [Multi Tables](Query-from-Multi-Tables)
-    * [分组聚合](%e5%88%86%e7%bb%84%e8%81%9a%e5%90%88%e6%9f%a5%e8%af%a2)
+    * [分组聚合](%e5%88%86%e7%bb%84%e8%81%9a%e5%90%88%e6%9f%a5%e8%af%a2) [Group Aggregation](Group-Aggregation-Query)
     * [返回数据✨](%e8%bf%94%e5%9b%9e%e6%95%b0%e6%8d%ae)
     * [延时加载](%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd)
     * [贪婪加载✨](%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd)
