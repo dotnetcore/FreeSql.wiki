@@ -80,7 +80,7 @@ Assert.Equal("110100", t1[0].Childs[0].Childs[0].Code);
 Assert.Equal("110101", t1[0].Childs[0].Childs[1].Code);
 ```
 
-查询数据本来是平面的，ToTreeList 方法将返回的平面数据在内存中加工为树型 List 返回。
+The query data is originally flat. The `ToTreeList` method processes the returned flat data into a tree list in memory and returns it.
 
 ## Delete Recursively - AsTreeCte
 
@@ -111,10 +111,10 @@ If you do not design an infinite level classification table with data redundancy
 
 | Parameter | Description |
 | -- | -- |
-| (Optional) pathSelector | 路径内容选择，可以设置查询返回：中国 -> 北京 -> 东城区 |
-| (Optional) up | false(默认)：由父级向子级的递归查询，true：由子级向父级的递归查询 |
-| (Optional) pathSeparator | 设置 pathSelector 的连接符，默认：-> |
-| (Optional) level | 设置递归层级 |
+| (Optional) pathSelector | Path content selection, you can set the query to return: `中国 -> 北京 -> 东城区` |
+| (Optional) up | _false_ (default): recursive query from parent to child; <br />_true_: recursive query from child to parent |
+| (Optional) pathSeparator | Set the connector of `pathSelector`, default: `->` |
+| (Optional) level | Set recursion level |
 
 > Databases that have passed the test: MySql8.0, SqlServer, PostgreSQL, Oracle, Sqlite, Firebird, 达梦， 人大金仓 and 翰高.
 
