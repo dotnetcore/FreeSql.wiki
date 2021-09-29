@@ -49,7 +49,7 @@ For `SqlServer 2012+` version, using the latest `fetch next rows` pagination;
 | Take | \<this\> | int limit | Number of query data |
 | Page | \<this\> | int pageIndex, int pageSize | Pagination |
 
-## 参考资料
+## Reference
 
 - [《Query from Multi Tables》](Query-from-Multi-Tables)
 - [《Return Data》](Return-Data)
