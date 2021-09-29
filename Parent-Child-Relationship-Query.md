@@ -8,7 +8,7 @@
 
 方法1设计最简单，本文解决它的递归查询问题，让使用透明化。
 
-## 父子导航属性
+## Parent-child Navigation Properties
 
 FreeSql 导航属性之中，有针对父子关系的设置方式，如下：
 
@@ -63,7 +63,7 @@ repo.Insert(new Area
 });
 ```
 
-## 1、ToTreeList
+## ToTreeList
 
 配置好父子属性之后，就可以这样用了：
 
@@ -80,19 +80,19 @@ Assert.Equal("110101", t1[0].Childs[0].Childs[1].Code);
 
 查询数据本来是平面的，ToTreeList 方法将返回的平面数据在内存中加工为树型 List 返回。
 
-## 2、AsTreeCte 递归删除
+## Delete Recursively - AsTreeCte
 
-很常见的无限级分类表功能，删除树节点时，把子节点也处理一下。
+Very common infinite level classification table function, when deleting a tree node, the child nodes are also processed.
 
 ```csharp
 fsql.Select<Area>()
   .Where(a => a.Name == "中国")
   .AsTreeCte()
   .ToDelete()
-  .ExecuteAffrows(); //删除 中国 下的所有记录
+  .ExecuteAffrows(); //Delete all records under 中国.
 ```
 
-如果软删除：
+If logically delete:
 
 ```csharp
 fsql.Select<Area>()
@@ -100,30 +100,30 @@ fsql.Select<Area>()
   .AsTreeCte()
   .ToUpdate()
   .Set(a => a.IsDeleted, true)
-  .ExecuteAffrows(); //软删除 中国 下的所有记录
+  .ExecuteAffrows(); //Logically delete all records under 中国.
 ```
 
-## 3、AsTreeCte 递归查询
+## Query Recursively - AsTreeCte
 
-若不做数据冗余的无限级分类表设计，递归查询少不了，AsTreeCte 正是解决递归查询的封装，方法参数说明：
+If you do not design an infinite level classification table with data redundancy, recursive query is essential. `AsTreeCte` is the package for solving recursive query. Method parameters description:
 
-| 参数 | 描述 |
+| Parameter | Description |
 | -- | -- |
-| (可选) pathSelector | 路径内容选择，可以设置查询返回：中国 -> 北京 -> 东城区 |
-| (可选) up | false(默认)：由父级向子级的递归查询，true：由子级向父级的递归查询 |
-| (可选) pathSeparator | 设置 pathSelector 的连接符，默认：-> |
-| (可选) level | 设置递归层级 |
+| (Optional) pathSelector | 路径内容选择，可以设置查询返回：中国 -> 北京 -> 东城区 |
+| (Optional) up | false(默认)：由父级向子级的递归查询，true：由子级向父级的递归查询 |
+| (Optional) pathSeparator | 设置 pathSelector 的连接符，默认：-> |
+| (Optional) level | 设置递归层级 |
 
-> 通过测试的数据库：MySql8.0、SqlServer、PostgreSQL、Oracle、Sqlite、Firebird、达梦、人大金仓、翰高
+> Databases that have passed the test: MySql8.0, SqlServer, PostgreSQL, Oracle, Sqlite, Firebird, 达梦， 人大金仓 and 翰高.
 
-姿势一：AsTreeCte() + ToTreeList
+Practice 1: AsTreeCte() + ToTreeList
 
 ```csharp
 var t2 = fsql.Select<Area>()
   .Where(a => a.Name == "中国")
-  .AsTreeCte() //查询 中国 下的所有记录
+  .AsTreeCte() //Query all records under 中国
   .OrderBy(a => a.Code)
-  .ToTreeList(); //非必须，也可以使用 ToList（见姿势二）
+  .ToTreeList(); //Not necessary, you can also use ToList (see Practice 2)
 Assert.Single(t2);
 Assert.Equal("100000", t2[0].Code);
 Assert.Single(t2[0].Childs);
@@ -131,6 +131,7 @@ Assert.Equal("110000", t2[0].Childs[0].Code);
 Assert.Equal(2, t2[0].Childs[0].Childs.Count);
 Assert.Equal("110100", t2[0].Childs[0].Childs[0].Code);
 Assert.Equal("110101", t2[0].Childs[0].Childs[1].Code);
+
 // WITH "as_tree_cte"
 // as
 // (
@@ -149,7 +150,7 @@ Assert.Equal("110101", t2[0].Childs[0].Childs[1].Code);
 // ORDER BY a."Code"
 ```
 
-姿势二：AsTreeCte() + ToList
+Practice 2: AsTreeCte() + ToList
 ```csharp
 var t3 = fsql.Select<Area>()
   .Where(a => a.Name == "中国")
@@ -161,12 +162,12 @@ Assert.Equal("100000", t3[0].Code);
 Assert.Equal("110000", t3[1].Code);
 Assert.Equal("110100", t3[2].Code);
 Assert.Equal("110101", t3[3].Code);
-//执行的 SQL 与姿势一相同
+//The executed SQL is the same as Practice 1
 ```
 
-姿势三：AsTreeCte(pathSelector) + ToList
+Practice 3: AsTreeCte(pathSelector) + ToList
 
-设置 pathSelector 参数后，如何返回隐藏字段？
+After setting the `pathSelector` parameter, how to return the hidden field?
 
 ```csharp
 var t4 = fsql.Select<Area>()
@@ -187,6 +188,7 @@ Assert.Equal("中国[100000]", t4[0].path);
 Assert.Equal("中国[100000] -> 北京[110000]", t4[1].path);
 Assert.Equal("中国[100000] -> 北京[110000] -> 北京市[110100]", t4[2].path);
 Assert.Equal("中国[100000] -> 北京[110000] -> 东城区[110101]", t4[3].path);
+
 // WITH "as_tree_cte"
 // as
 // (
@@ -205,7 +207,7 @@ Assert.Equal("中国[100000] -> 北京[110000] -> 东城区[110101]", t4[3].path
 // ORDER BY a."Code"
 ```
 
-> 更多姿势...请根据代码注释进行尝试
+> More practice...please try according to the code comments.
 
 ## Reference
 
