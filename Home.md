@@ -52,7 +52,7 @@ FreeSql supports basic CURD. In addition, it also supports creating models based
 - 🚧 [《Sharding Tables and Database》](Sharding-Tables-and-Database)
 - 🚧 [《Tenant》](Tenant)
 - [《Return Data》](Return-Data)
-- 🚧 [《FreeSql Optimization: Lazy Loading》](Lazy-Loading)
+- [《FreeSql Optimization: Lazy Loading》](Lazy-Loading)
 - 🚧 [《FreeSql Optimization: Greed Loading》](Greed-Loading)
 - 🚧 [《Expression Function》](Expression-Function)
 - 🚧 [《ADO》](ActiveX-Data-Objects)
