@@ -9,8 +9,8 @@
 | MySql | on duplicate key update | | Dameng | merge into |
 | PostgreSQL | on conflict do update | | Kingbase ES | on conflict do update |
 | SqlServer | merge into | | Shentong Database | merge into |
-| Oracle | merge into | | MsAccess | not support |
-| Sqlite | replace into | | | |
+| Oracle | merge into | | GBase | merge into |
+| Sqlite | replace into | | MsAccess | not support |
 | Firebird | merge into | | | |
 
 ```csharp

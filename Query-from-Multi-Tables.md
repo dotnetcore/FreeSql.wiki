@@ -166,7 +166,7 @@ fsql.Select<Topic>().ToList(a => new {
 //FROM `Topic` a
 ```
 
-> Tip: The subquery `string.Join` + `ToList` is adapted to sqlserver/pgsql/oracle/mysql/sqlite/firebird/Dameng/KingbaseES/翰高[#405](https://github.com/dotnetcore/FreeSql/issues/405)
+> Tip: The subquery `string.Join` + `ToList` is adapted to sqlserver/pgsql/oracle/mysql/sqlite/firebird/达梦/金仓/南大/翰高 [#405](https://github.com/dotnetcore/FreeSql/issues/405)
 
 ## 8. Subtable: First/Count/Sum/Max/Min/Avg
 
