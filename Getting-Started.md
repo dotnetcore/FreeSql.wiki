@@ -2,7 +2,7 @@
 
 FreeSql is a powerful **.NET ORM** that supports all *.NET Standard* runtime platforms like *.NET Framework 4.0+*, *.NET Core 2.1+* and *Xamarin*, etc.
 
-FreeSql supports MySql, SqlServer, PostgreSQL, Oracle, Sqlite, Firebird, Dameng, Shentong Database, Kingbase ES, Hangao Database, HUAWEI GaussDB and MsAccess.
+FreeSql supports MySql, SqlServer, PostgreSQL, Oracle, Sqlite, Firebird, Dameng, Shentong Database, Kingbase ES, Hangao Database, ClickHouse, GBase and MsAccess.
 
 QQ Groups：4336577(full)、8578575(full)、**52508226(available)**
 

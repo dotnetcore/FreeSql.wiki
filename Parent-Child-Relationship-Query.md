@@ -116,7 +116,7 @@ If you do not design an infinite level classification table with data redundancy
 | (Optional) pathSeparator | Set the connector of `pathSelector`, default: `->` |
 | (Optional) level | Set recursion level |
 
-> Databases that have passed the test: MySql8.0, SqlServer, PostgreSQL, Oracle, Sqlite, Firebird, 达梦, 人大金仓, 神舟通用, 南大通用 and 翰高.
+> Databases that have passed the test: MySql8.0, SqlServer, PostgreSQL, Oracle, Sqlite, Firebird, 达梦, 人大金仓, 神舟通用, 南大通用, 翰高, MSAccess And ClickHouse.
 
 Practice 1: AsTreeCte() + ToTreeList
 
