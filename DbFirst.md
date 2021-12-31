@@ -79,7 +79,7 @@ C:\WINDOWS\system32>FreeSql.Generator --help
      -NameSpace                * 命名空间
 
      -DB "MySql,data source=127.0.0.1;port=3306;user id=root;password=root;initial catalog=数据库;charset=utf8;sslmode=none;max pool size=2"
-     -DB "SqlServer,data source=.;integrated security=True;initial catalog=数据库;pooling=true;max pool size=2"
+     -DB "SqlServer,data source=.;initial catalog=数据库;User Id=sa;Password=123456;TrustServerCertificate=true;pooling=true;max pool size=2"
      -DB "PostgreSQL,host=192.168.164.10;port=5432;username=postgres;password=123456;database=数据库;pooling=true;maximum pool size=2"
      -DB "Oracle,user id=user1;password=123456;data source=//127.0.0.1:1521/XE;pooling=true;max pool size=2"
      -DB "Sqlite,data source=document.db"
@@ -115,18 +115,15 @@ C:\WINDOWS\system32>FreeSql.Generator --help
 | -FileName    | 文件名，默认：{name}.cs                                                                                                                            |
 | -Output      | 推荐在实体类目录创建 gen.bat，双击它重新所有实体类                                                                                                 |
 
-                        
+### [数据库ConnectionStrings参考](https://github.com/dotnetcore/FreeSql/wiki/%e5%85%a5%e9%97%a8#connectionstrings)                   
 ### -DB参数
+- 语法
 ```
--DB "MySql,data source=127.0.0.1;port=3306;user id=root;password=root;initial catalog=数据库;charset=utf8;sslmode=none;max pool size=2"
--DB "SqlServer,data source=.;integrated security=True;initial catalog=数据库;pooling=true;max pool size=2"
--DB "PostgreSQL,host=192.168.164.10;port=5432;username=postgres;password=123456;database=数据库;pooling=true;maximum pool size=2"
--DB "Oracle,user id=user1;password=123456;data source=//127.0.0.1:1521/XE;pooling=true;max pool size=2"
--DB "Sqlite,data source=document.db"
--DB "Firebird,database=localhost:D:\fbdata\EXAMPLES.fdb;user=sysdba;password=123456;max pool size=2"
--DB "Dameng,server=127.0.0.1;port=5236;user id=2user;password=123456789;database=2user;poolsize=2"
--DB "KingbaseES,server=127.0.0.1;port=54321;uid=USER2;pwd=123456789;database=数据库"
--DB "ShenTong,host=192.168.164.10;port=2003;database=数据库;username=SYSDBA;password=szoscar55;maxpoolsize=2"
+-DB "[数据库类型],[数据库连接串]"
+```
+- 参考
+```
+-DB "MySql,Data Source=127.0.0.1;Port=3306;User ID=root;Password=123456;Initial Catalog=lincms;Charset=utf8;SslMode=none;Max pool size=2"
 ```
 
 ### 示例
