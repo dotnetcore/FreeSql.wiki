@@ -156,6 +156,7 @@ fsql.Delete<Blog>()
 | -- | -- | -- |
 | UseConnectionString | this | Connection string |
 | UseSlave | this | Set up the slave database, support multipleslace databases. |
+| UseSlaveWeight | this | Set up the slave database weight. |
 | UseConnectionFactory | this | Set up a custom database connection object (abandon the built-in object connection pool technology) |
 | UseAutoSyncStructure | this | **[Recommended development environment]** Automatically synchronize the entity structure to the database, and check entity creation or modification table structure during program operation |
 | UseNoneCommandParameter | this | Do not use command parameterized execution. for `Insert/Update`, you can also temporarily use `IInsert/IUpdate.NoneParameter()` |
