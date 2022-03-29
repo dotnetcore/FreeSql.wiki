@@ -150,7 +150,17 @@ All Columns < Specified columns (InsertColumns) < Ignored Columns (IgnoreColumns
 - Otherwise, when using `InsertColumns` and not using `IgnoreColumns`, only the specified columns are inserted into the database;
 - Otherwise, in the case of using `IgnoreColumns`, only unspecified columns are inserted into the database.
 
-## 7. Import table data
+## 7、Dictionary Insert
+
+```csharp
+Dictionary<string, object> dic = new Dictionary<string, object>();
+dic.Add("id", 1);
+dic.Add("name", "xxxx");
+
+fsql.InsertDict(dic).AsTable("table1").ExecuteAffrows();
+```
+
+## 8. Import table data
 
 ```csharp
 int affrows = fsql.Select<Topic>()
@@ -170,7 +180,7 @@ limit 10
 
 Note: Because `Clicks` and `CreateTime` are not selected, it'll use the value set by the target entity attribute `[Column(InsertValueSql = xx)]`, or the default value of `C#` of the target entity attribute.
 
-## 8. `Insert Ignore Into` (MySql only)
+## 9. `Insert Ignore Into` (MySql only)
 
 ```csharp
 fsql.Insert<Topic>().MySqlIgnoreInto().AppendData(items).ExecuteAffrows();
@@ -179,11 +189,11 @@ fsql.Insert<Topic>().MySqlIgnoreInto().AppendData(items).ExecuteAffrows();
 //(@Clicks5), (@Clicks6), (@Clicks7), (@Clicks8), (@Clicks9)
 ```
 
-## 9. `On Duplicate Key Update` (MySql only)
+## 10. `On Duplicate Key Update` (MySql only)
 
 [More information...](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9#mysql-%E7%89%B9%E6%9C%89%E5%8A%9F%E8%83%BD-on-duplicate-key-update)
 
-## 10. `On Conflict Do Update` (PostgreSQL only)
+## 11. `On Conflict Do Update` (PostgreSQL only)
 
 [More information...](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9#postgresql-%E7%89%B9%E6%9C%89%E5%8A%9F%E8%83%BD-on-conflict-do-update)
 

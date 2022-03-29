@@ -26,7 +26,20 @@ Note: the common repository in `FreeSql.Repository` also has `InsertOrUpdate` me
 
 ---
 
-## 2. InsertOrUpdate in `FreeSql.Repository` 
+## IFreeSql.InsertOrUpdateDict
+
+```csharp
+Dictionary<string, object> dic = new Dictionary<string, object>();
+dic.Add("id", 1);
+dic.Add("name", "xxxx");
+
+fsql.InsertOrUpdateDict(dic).AsTable("table1").WherePrimary("id").ExecuteAffrows();
+//The generated SQL is the same as above
+```
+
+---
+
+## 3. InsertOrUpdate in `FreeSql.Repository` 
 
 To use this method, you need to reference the `FreeSql.Repository` or `FreeSql.DbContext` extensions package.
 
@@ -45,7 +58,7 @@ Disadvantages: does not support batch operations
 
 ---
 
-## 3. Batch Editing: `BeginEdit`
+## 4. Batch Editing: `BeginEdit`
 
 ```csharp
 [Fact]
@@ -96,7 +109,7 @@ Use case: In winform, after loading the table data, perform some operations such
 
 Note: This operation is only valid for the variable `cts`, not for comparison and update of the entire table.
 
-## 4. `On Duplicate Key Update` (MySql only)
+## 5. `On Duplicate Key Update` (MySql only)
 
 `FreeSql.Provider.MySql` and `FreeSql.Provider.MySqlConnector` support MySql's unique function `On Duplicate Key Update`.
 
@@ -154,7 +167,7 @@ When a column that does not exist in the `insert` part, it will be set as a cons
 
 ---
 
-## 5. `On Conflict Do Update` (PostgreSQL only)
+## 6. `On Conflict Do Update` (PostgreSQL only)
 
 `FreeSql.Provider.PostgreSQL` supports PostgreSQL 9.5+ unique function `On Conflict(id) Do Update`.
 
