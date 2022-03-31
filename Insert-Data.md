@@ -153,7 +153,7 @@ All Columns < Specified columns (InsertColumns) < Ignored Columns (IgnoreColumns
 ## 7、Dictionary Insert
 
 ```csharp
-Dictionary<string, object> dic = new Dictionary<string, object>();
+var dic = new Dictionary<string, object>();
 dic.Add("id", 1);
 dic.Add("name", "xxxx");
 

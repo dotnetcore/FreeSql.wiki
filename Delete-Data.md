@@ -69,7 +69,7 @@ var t8 = fsql.Delete<Topic>().Where(items).ToSql();
 ## Dictionary Delete
 
 ```csharp
-Dictionary<string, object> dic = new Dictionary<string, object>();
+var dic = new Dictionary<string, object>();
 dic.Add("id", 1);
 dic.Add("name", "xxxx");
 
