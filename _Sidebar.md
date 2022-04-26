@@ -58,7 +58,7 @@
 ## 学习与交流
 
 * [常见问题](%e5%b8%b8%e8%a7%81%e9%97%ae%e9%a2%98)
-* [提交Issue](https://github.com/2881099/FreeSql/issues/new)
+* [提交Issues](https://github.com/dotnetcore/FreeSql/issues/new/choose)
 
 ## 信息
 
