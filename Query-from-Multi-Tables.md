@@ -182,11 +182,11 @@ fsql.Select<Category>().ToList(a => new  {
 });
 ```
 
-## 9. AsSelect
+## 9. Collection properties
 
 ```csharp
 fsql.Select<Category>()
-  .Where(a => a.Topics.AsSelect().Any(b => b.Title.Contains("xx")))
+  .Where(a => a.Topics.Any(b => b.Title.Contains("xx"))) //v3.2.600 Within a.Topics.AsSelect()
   .ToList();
 ```
 
