@@ -16,6 +16,11 @@ Define entity class:
         public decimal Point { get; set; }
         public Sex? Sex { get; set; }
     }
+    public enum Sex
+    {
+        Boy,
+        Girl
+    }
     public class TestClssDto
     {
         public string ID { get; set; }
