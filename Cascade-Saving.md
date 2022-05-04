@@ -20,7 +20,7 @@ Method 2: Additional save, do not delete the existing data in the table
 
 ```csharp
 var repo = fsql.GetRepository<T>();
-repo.DbContextOptions.EnableAddOrUpdateNavigateList = true; //Need to be opened manually
+repo.DbContextOptions.EnableAddOrUpdateNavigate = true; //Need to be opened manually
 repo.Insert(item);
 ```
 - Do not delete the existing data in the table, confirm?
@@ -35,7 +35,7 @@ repo.Insert(item);
 
 There is only one mechanism: complete preservation.
 
-> Enabling the `EnableAddOrUpdateNavigateList` option or `SaveMany` is a complete save.
+> Enabling the `EnableAddOrUpdateNavigate` option or `SaveMany` is a complete save.
 
 ---
 
@@ -53,9 +53,9 @@ class CagetoryParent {
 }
 
 [Fact]
-public void EnableAddOrUpdateNavigateList_OneToMany_Parent() {
+public void EnableAddOrUpdateNavigate_OneToMany_Parent() {
     var repo = fsql.GetRepository<CagetoryParent>();
-    repo.DbContextOptions.EnableAddOrUpdateNavigateList = true;
+    repo.DbContextOptions.EnableAddOrUpdateNavigate = true;
     var cts = new[] {
         new CagetoryParent
         {
@@ -130,7 +130,7 @@ class SongTag {
 }
 
 [Fact]
-public void EnableAddOrUpdateNavigateList_ManyToMany() {
+public void EnableAddOrUpdateNavigate_ManyToMany() {
     var tags = new[] {
         new Tag { TagName = "Pop" },
         new Tag { TagName = "Modern music" },
@@ -157,7 +157,7 @@ public void EnableAddOrUpdateNavigateList_ManyToMany() {
         }
     };
     var repo = fsql.GetRepository<Song>();
-    repo.DbContextOptions.EnableAddOrUpdateNavigateList = true;
+    repo.DbContextOptions.EnableAddOrUpdateNavigate = true;
     repo.Insert(ss);
     //INSERT INTO "EAUNL_MTM_SONG"("Id", "Name") VALUES('5d90fdb3-6a6b-2c58-00c8-37974177440d', 'Take Me To Your Heart.mp3'), ('5d90fdb3-6a6b-2c58-00c8-37987f29b197', 'Kiss Me More.mp3')
     //INSERT INTO "EAUNL_MTM_TAG"("Id", "TagName") VALUES('5d90fdb7-6a6b-2c58-00c8-37991ead4f05', 'Pop'), ('5d90fdbd-6a6b-2c58-00c8-379a0432a09c', 'Modern music')
