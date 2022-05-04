@@ -94,6 +94,74 @@ The benefits of using this method for complex deletion:
 - Preview data before deleting to prevent mistaken deletion operations;
 - Support complex deletion operations, for example: Use `Limit(10)` on `ISelect` to delete the first 10 records that meet the conditions;
 
+## IBaseRepository.DeleteCascade 级联删除
+
+According to the set navigation properties, recursively query and delete the OneToOne/OneToMany/ManyToMany data, and return the deleted data.
+
+```c#
+var repo = fsql.GetRepository<Group>();
+repo.DbContextOptions.EnableAddOrUpdateNavigate = true;
+var group = new UserGroup
+{
+    GroupName = "group01",
+    Users = new List<User>
+    {
+        new User { Username = "admin01", Password = "pwd01", UserExt = new UserExt { Remark = "user reamrk 01" } },
+        new User { Username = "admin02", Password = "pwd02", UserExt = new UserExt { Remark = "user reamrk 02" } },
+        new User { Username = "admin03", Password = "pwd03", UserExt = new UserExt { Remark = "user reamrk 02" } },
+    }
+};
+repo.Insert(group);
+//INSERT INTO "usergroup"("groupname") VALUES('group01') RETURNING "id"
+//INSERT INTO "user"("username", "password", "groupid") VALUES('admin01', 'pwd01', 1), ('admin02', 'pwd02', 1), ('admin03', 'pwd03', 1) RETURNING "id" as "Id", "username" as "Username", "password" as "Password", "groupid" as "GroupId"
+//INSERT INTO "userext"("userid", "remark") VALUES(3, 'user reamrk 01'), (4, 'user reamrk 02'), (5, 'user reamrk 03')
+
+var ret = repo.DeleteCascade(group);
+//SELECT a."id", a."username", a."password", a."groupid" FROM "user" a WHERE (a."groupid" = 1)
+//SELECT a."userid", a."remark" FROM "userext" a WHERE (a."userid" IN (3,4,5))
+//DELETE FROM "userext" WHERE ("userid" IN (3,4,5))
+//DELETE FROM "user" WHERE ("id" IN (3,4,5))
+//DELETE FROM "usergroup" WHERE ("id" = 1)
+
+//ret   Count = 7	System.Collections.Generic.List<object>
+//  [0]	{UserExt}	object {UserExt}
+//  [1]	{UserExt}	object {UserExt}
+//  [2]	{UserExt}	object {UserExt}
+//  [3]	{User}	    object {User}
+//  [4]	{User}	    object {User}
+//  [5]	{User}  	object {User}
+//  [6]	{UserGroup}	object {UserGroup}
+
+public class Group
+{
+    [Column(IsIdentity = true)]
+    public int Id { get; set; }
+    public string GroupName { get; set; }
+
+    [Navigate(nameof(User.GroupId))]
+    public List<User> Users { get; set; }
+}
+public class User
+{
+    [Column(IsIdentity = true)]
+    public int Id { get; set; }
+    public string Username { get; set; }
+    public string Password { get; set; }
+    public int GroupId { get; set; }
+
+    [Navigate(nameof(Id))]
+    public UserExt UserExt { get; set; }
+}
+public class UserExt
+{
+    [Column(IsPrimary = true)]
+    public int UserId { get; set; }
+    public string Remark { get; set; }
+
+    [Navigate(nameof(UserId))]
+    public User User { get; set; }
+}
+```
 
 ## Reference
 
