@@ -45,7 +45,7 @@ To define the Childs property, you can also use [Cascade Saving](Cascade-Saving)
 ```csharp
 fsql.Delete<Area>().Where("1=1").ExecuteAffrows();
 var repo = fsql.GetRepository<Area>();
-repo.DbContextOptions.EnableAddOrUpdateNavigate = true;
+repo.DbContextOptions.EnableCascadeSave = true;
 repo.DbContextOptions.NoneParameter = true;
 repo.Insert(new Area
 {

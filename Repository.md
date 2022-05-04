@@ -170,7 +170,7 @@ SqlServer 提供的 output inserted 特性，在表使用了自增或数据库�
 | Delete | int | Lambda | 根据 lambda 条件删除数据 |
 | Delete | int | TEntity | 删除数据 |
 | Delete | int | IEnumerable\<TEntity\> | 批量删除数据 |
-| DeleteCascade | List\<object\> | TEntity \| IEnumerable\<TEntity\> \| Lambda | 根据导航属性递归删除数据 |
+| DeleteCascadeByDatabase | List\<object\> | Lambda | 根据导航属性递归数据库删除数据 |
 | Insert | - | TEntity | 插入数据，若实体有自增列，插入后的自增值会填充到实体中 |
 | Insert | - | IEnumerable\<TEntity\> | 批量插入数据 |
 | Update | - | TEntity | 更新数据 |

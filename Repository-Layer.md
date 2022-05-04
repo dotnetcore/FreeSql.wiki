@@ -176,6 +176,7 @@ Please view the documentation of [Cascade Saving](Cascade-Saving).
 | Delete | int | Lambda | Delete data by lambda conditions |
 | Delete | int | TEntity | Query entity |
 | Delete | int | IEnumerable\<TEntity\> | Delete data in bulk |
+| DeleteCascadeByDatabase | List\<object\> | Lambda | Recursively delete data from the database according to navigation attributes |
 | Insert | - | TEntity | Insert data, if the entity has an auto-increment column, the auto-increment after insertion will be filled into the entity |
 | Insert | - | IEnumerable\<TEntity\> | Insert data in bulk |
 | Update | - | TEntity | Update entity |
