@@ -13,15 +13,13 @@ var repo = fsql.GetRepository<Type>();
 var type = new Type
 {
     name = "c#",
-    Topics = new List<Topic>(new[] {
-        new Topic
-        {
-            ...
-        }
+    Topics = new List<Topic>(new[]
+    {
+        new Topic { ... }
     })
 };
 repo.Insert(type);
-repo.SaveMany(type, "Topics"); //Manually and completely save topics
+repo.SaveMany(type, "Topics"); ////Manually and completely save topics
 ```
 
 -Savemany only supports onetomany and manytomany navigation properties
