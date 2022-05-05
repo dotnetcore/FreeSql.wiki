@@ -28,8 +28,6 @@ repo.SaveMany(type, "Topics"); //Manually and completely save topics
 -Save only topics, not downward recursive tracing
 -When topics is empty, delete all table data of topics existing in type, and confirm?
 
----
-
 ## EnableCascadeSave warehouse cascade save
 
 Dbcontext / repository EnableCascadeSave can realize recursive tracing and save the OneToOne/OneToMany/ManyToMany navigation attributes when saving objects. This document describes the mechanism to prevent misuse.
