@@ -22,9 +22,16 @@ repo.Insert(type);
 repo.SaveMany(type, "Topics"); ////Manually and completely save topics
 ```
 
--Savemany only supports onetomany and manytomany navigation properties
+-SaveMany only supports onetomany and manytomany navigation properties
 -Save only topics, not downward recursive tracing
 -When topics is empty, delete all table data of topics existing in type, and confirm?
+-The manytomany mechanism is to completely compare and save the intermediate table, and only append the external table without updating
+
+For example:
+
+-This table song
+-External table tag
+-Intermediate table Songtag
 
 ## EnableCascadeSave warehouse cascade save
 
