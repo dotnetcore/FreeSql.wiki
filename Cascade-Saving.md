@@ -1,57 +1,59 @@
 [中文](%e8%81%94%e7%ba%a7%e4%bf%9d%e5%ad%98) | **English**
 
-## SaveMany Savemany save manually
+It is found that n to 1 is not suitable for cascade preservation. Save the type information when saving the topic? Personally, I think the bottom-up saving function is too uncontrollable. FreeSQL does not support bottom-up saving at present. Therefore, we will only talk about OneToOne/OneToMany/ManyToMany cascade save. As for manytoone cascade storage, manual processing is used, which is more safe and controllable.
+
+## Savemany save manually
 
 Save completely, compare the existing data in the table, and calculate the execution of addition, modification and deletion.
 
+Recursive saving of navigation attributes is unsafe and uncontrollable. It is not a technical problem, but for security reasons. It provides a way to save navigation attributes manually and completely.
+
 ```csharp
-class Cagetory
+var repo = fsql.GetRepository<Type>();
+var type = new Type
 {
-    public Guid Id { get; set; }
-    public string Name { get; set; }
-
-    public Guid ParentId { get; set; }
-    [Navigate(nameof(ParentId))]
-    public List<Cagetory> Childs { get; set; }
-}
-
-//item = ...;
-var repo = fsql.GetRepository<Cagetory>();
-repo.Insert(item);
-repo.SaveMany(item, "Childs");
+    name = "c#",
+    Topics = new List<Topic>(new[] {
+        new Topic
+        {
+            ...
+        }
+    })
+};
+repo.Insert(type);
+repo.SaveMany(type, "Topics"); //Manually and completely save topics
 ```
 
--[OneToMany] and [ManyToMany] navigation attributes are supported
--Save only children, not recursive tracing down
--When children is empty, delete all children table data existing in item, and confirm?
--Advantages: simple mechanism, good control and safety
--Disadvantages: not intelligent
+-Savemany only supports onetomany and manytomany navigation properties
+-Save only topics, not downward recursive tracing
+-When topics is empty, delete all table data of topics existing in type, and confirm?
 
-## EnableCascadeSave DbContext/Repository
+---
 
-DbContext/Repository EnableCascadeSave enables recursive tracing of the OneToOne, OneToMany, and ManyToMany navigation properties of objects when they are saved. This document describes the mechanism to prevent misuse.
+## EnableCascadeSave warehouse cascade save
 
-1. OneToOne cascade save
+Dbcontext / repository EnableCascadeSave can realize recursive tracing and save the OneToOne/OneToMany/ManyToMany navigation attributes when saving objects. This document describes the mechanism to prevent misuse.
 
-> v3.2.606 + support, and support [cascade deletion function](https://github.com/dotnetcore/FreeSql/wiki/%e5%88%a0%e9%99%a4#ibaserepository-%E7%BA%A7%E8%81%94%E5%88%A0%E9%99%A4)
+1. Onetoone cascade save
 
-2. OneToMany appends or updates the sub table without deleting the existing data of the sub table
+> v3. 2.606 + support, and support [cascade deletion function](https://github.com/dotnetcore/FreeSql/wiki/%e5%88%a0%e9%99%a4#ibaserepository-%E7%BA%A7%E8%81%94%E5%88%A0%E9%99%A4)
 
-```c#
-var repo = fsql. GetRepository<Cagetory>();
+2. Onetomany appends or updates the sub table without deleting the existing data of the sub table
+
+```csharp
 repo. DbContextOptions. EnableCascadeSave = true; // Manual opening required
-repo. Insert(item);
+repo. Insert(type);
 ```
 
--Do not delete the existing data of children sub table. Are you sure?
--When the children attribute is empty, do not do anything. Confirm?
--When you save children, you will also save the child set attributes of children \ [0 -.. \]. Go down to 18 layers and confirm?
+-Do not delete the existing data in the topics sub table. Are you sure?
+-When the topics attribute is empty, do not do anything. Confirm?
+-When you save topics, you will also save the subordinate collection properties of topics \ [0 -.. \]. Go down to 18 layers and confirm?
 
 >For example, in the [type] table, there is set attribute [article] below and set attribute [comment] below [article].
 
 >When saving the [type] table object, it will retrieve the set attribute [article], and then if the [article] is saved, it will continue to retrieve the set attribute [comment]. Do insertorupdate operation together.
 
-3. ManyToMany completely compares and saves the intermediate table and appends the external table
+3. Manytomany completely compares and saves the intermediate table and appends the external table
 
 Compare and save the intermediate table completely, compare the existing data of the [many to many] intermediate table, and calculate the execution of addition, modification and deletion.
 
@@ -65,9 +67,16 @@ Append external tables, only append without updating.
 
 Test 1: append and save OneToMany
 
-```csharp
+```c#
+class Cagetory
+{
+    public Guid Id { get; set; }
+    public string Name { get; set; }
 
-[Fact]
+    public Guid ParentId { get; set; }
+    [Navigate(nameof(ParentId))]
+    public List<Cagetory> Childs { get; set; }
+}
 public void TestOneToManyParent()
 {
     var repo = fsql.GetRepository<Cagetory>();
@@ -127,7 +136,7 @@ public void TestOneToManyParent()
 
 Test 2: Full save ManyToMany
 
-```csharp
+```c#
 class Song
 {
     public Guid Id { get; set; }
@@ -147,8 +156,6 @@ class SongTag
     public Guid TagId { get; set; }
     public Tag Tag { get; set; }
 }
-
-[Fact]
 public void TestManyToMany()
 {
     var tags = new[]
