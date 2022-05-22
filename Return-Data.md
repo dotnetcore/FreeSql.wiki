@@ -71,6 +71,13 @@ List<ANONYMOUS_TYPE> t10 = fsql.Select<Topic>().ToList(a => new {
     min = fsql.Select<T2>().Min(b => b.Id),
     name = fsql.Select<2>().First(b => b.name)
 });
+
+//Return the records of the subquery v3.2.650+
+List<匿名类> t10 = fsql.Select<Topic>().ToList(a => new {
+    a.Id,
+    list1 = fsql.Select<T2>().ToList(),
+    list2 = fsql.Select<T2>().Where(b => b.TopicId == a.Id).ToList()
+});
 ```
 
 > In the early constant mechanism, we left it to raw SQL. If you really need to return the string, you can write: "'xxx'"
