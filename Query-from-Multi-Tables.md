@@ -182,7 +182,20 @@ fsql.Select<Category>().ToList(a => new  {
 });
 ```
 
-## 9. Collection properties
+## 9、Subtable: ToList
+
+> v3.2.650+
+
+```csharp
+fsql.Select<Topic>().ToList(a => new
+{
+  all = a,
+  list1 = fsql.Select<T2>().ToList(),
+  list2 = fsql.Select<T2>().Where(b => b.TopicId == a.Id).ToList()
+});
+```
+
+## 10. Collection properties
 
 ```csharp
 fsql.Select<Category>()
@@ -200,7 +213,7 @@ fsql.Select<Category>()
 
 Quickly convert the collection properties to `ISelect` for sub-query operations.
 
-## 10. WhereCascade
+## 11. WhereCascade
 
 When querying multiple tables, it is troublesome to add conditions to each table like `ISelect`, and `WhereCascade` came into being. After using `WhereCascade`, when SQL is generated, all tables will be attached to this condition.
 
