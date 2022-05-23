@@ -74,6 +74,19 @@ new List<Song>(new[] { song1, song2, song3 })
 //v3.2.605+
 ```
 
+## Sub queryable ToList
+
+> v3.2.650+
+
+```csharp
+fsql.Select<Song>().ToList(a => new
+{
+  all = a,
+  list1 = fsql.Select<Tag>().ToList(),
+  list2 = fsql.Select<SongTag>().Where(b => b.SongId == a.Id).ToList()
+});
+```
+
 ## Comparison of the Two Ways of IncludeMany
 
 **Way 1: IncludeMany extensions**
