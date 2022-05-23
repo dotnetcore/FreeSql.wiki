@@ -92,7 +92,7 @@ fsql.Select<Song>().ToList(a => new
 **Way 1: IncludeMany extensions**
 
 ```csharp
-var list111 = fsql.Select<SysModule>()
+var list = fsql.Select<SysModule>()
     .Page(1, 10)
     .ToList(a => new { Id = a.Id }) //Query data id
     .Select(a => new SysModule { Id = a.Id }).ToList() //Memory operation
@@ -116,7 +116,7 @@ WHERE ((a."SysModuleId") in ('menu1','menu2'))
 **Way 2: Directly IncludeMany + ToList**
 
 ```csharp
-var list222 = fsql.Select<SysModule>()
+var list = fsql.Select<SysModule>()
     .IncludeMany(m => m.Permissions, then => then.Include(a => a.Button))
     .Page(1, 10)
     .ToList();
