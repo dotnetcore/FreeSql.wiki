@@ -20,6 +20,8 @@ FreeSql has made great efforts in querying data, especially the functions such a
 
 ## Special introduction to WhereDynamicFilter
 
+[《高效理解 FreeSql WhereDynamicFilter，深入了解设计初衷》](https://www.cnblogs.com/FreeSql/p/16485310.html)
+
 The `ISelect.WhereDynamicFilter` method implements dynamic filter conditions (interacting with the front-end), supported operators:
 
 - Contains/StartsWith/EndsWith/NotContains/NotStartsWith/NotEndsWith: include/not include, `like'%xx%'`, or `like'xx%'`, or `like'%xx'`
