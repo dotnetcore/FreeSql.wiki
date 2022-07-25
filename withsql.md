@@ -36,6 +36,8 @@
 - 返回`List<object>` 且能支持分页
 - 返回`List<TestClassDto>`且能支持分页
 
+> v3.2.666 [WithTempQuery + FromQuery Nested Query](%e5%b5%8c%e5%a5%97%e6%9f%a5%e8%af%a2)
+
 ### 1.返回DataTable
 
 ```csharp

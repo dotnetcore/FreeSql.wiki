@@ -37,6 +37,8 @@ Different query results:
 - Return `List<object>` and support paging.
 - Return `List<TestClassDto>` and support paging.
 
+> v3.2.666 [WithTempQuery + FromQuery 嵌套查询](%e5%b5%8c%e5%a5%97%e6%9f%a5%e8%af%a2)
+
 ### Return to DataTable with specified columns
 
 ```csharp

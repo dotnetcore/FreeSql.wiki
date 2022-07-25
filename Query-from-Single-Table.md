@@ -55,6 +55,8 @@ fsql.Select<Topic>()
 
 > When `WithSql` is used multiple times, it will be converted to `UNION ALL` query
 
+> v3.2.666 [WithTempQuery + FromQuery Nested Query](%e5%b5%8c%e5%a5%97%e6%9f%a5%e8%af%a2)
+
 ## Reference
 
 - [《Query from Multi Tables》](Query-from-Multi-Tables)
