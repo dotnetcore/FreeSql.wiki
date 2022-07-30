@@ -25,6 +25,7 @@
 * [仓储层](Repository) [Repository Layer](Repository-Layer)
     * [工作单元](%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83) [Unit of Work](Unit-of-Work)
     * [联级保存](%e8%81%94%e7%ba%a7%e4%bf%9d%e5%ad%98) [Cascade Saving](Cascade-Saving)
+    * [联级删除](%E8%81%94%E7%BA%A7%E5%88%A0%E9%99%A4)
     * [工作单元管理器](DI-UnitOfWorkManager事务) [UoW Manager](Unit-of-Work-Manager)
 * [DbContext](DbContext)
 * [CodeFirst](CodeFirst)
