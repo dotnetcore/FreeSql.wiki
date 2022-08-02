@@ -59,6 +59,8 @@ fsql.Select<Topic>()
 
 > v3.2.666 WithMemory Query using memory data
 
+> If the cross server or data table is cached
+
 ```c#
 var list = new List<Topic>();
 list.Add(new Topic { ... });
