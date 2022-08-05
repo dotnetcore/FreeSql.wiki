@@ -26,6 +26,15 @@ var list = fsql.Select<Topic>()
     .Tolist();
 ```
 
+> Count(out var total) is a synchronous method, because out does not support asynchrony. If you mind, you can execute it separately as follows:
+
+```c#
+var select = fsql.Select<Topic>()
+    .Where(a => a.Id > 10);
+var total = await select.CountAsync();
+var list = await select.Page(1, 20).ToListAsync();
+```
+
 ## Optimization
 
 For the previous versions of `SqlServer 2012`, use `row_number` for pagination;
