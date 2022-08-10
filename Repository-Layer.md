@@ -109,6 +109,17 @@ repo.Update(item); //Compare with snapshots to get changes
 //WHERE (`Id` = 1)
 ```
 
+repo.CompareState(item) can obtain the status change information
+
+```csharp
+/// <summary>
+/// Compare entities and calculate the attributes with changed values and the values before and after the attribute changes
+/// </summary>
+/// <param name="newdata">The latest entity object, which will be compared with the state of the attached entity</param>
+/// <returns>Key: property name, value: [old value, new value]</returns>
+Dictionary<string, object[]> CompareState(TEntity newdata);
+```
+
 ## Filtering and Verification
 
 Suppose we have two entities: `User` and `Topic`, and two repositories are defined in the domain class:
