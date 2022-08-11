@@ -11,7 +11,7 @@
 
 FreeSql is a powerful **.NET ORM** that supports all *.NET Standard* runtime platforms like *.NET Framework 4.0+*, *.NET Core 2.1+* and *Xamarin*, etc.
 
-QQ Groups：4336577(full)、8578575(full)、**52508226(available)**
+QQ Groups：4336577(full)、8578575(full)、52508226(full)
 
 ## Features
 
