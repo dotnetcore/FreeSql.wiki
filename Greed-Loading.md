@@ -33,6 +33,8 @@ Select<Tag>().IncludeMany(a => a.Songs,
 
 In fact, in `Then`, you can continue to use `Include`/`IncludeMany`. As long as you like it, it’s okay to go down 100 levels.
 
+> IncludeByPropertyName realize dynamic Include/IncludeMany
+
 ## Mutations
 
 It can also be greedily loaded without configuring the navigation relationship.
@@ -69,7 +71,8 @@ new List<Song>(new[] { song1, song2, song3 })
         property: "Tags", 
         where: "ParentId=Code", 
         take: 5, 
-        select: "id,name"
+        select: "id,name",
+        then => then.IncludeByPropertyName("Parent")
     );
 //v3.2.605+
 ```
