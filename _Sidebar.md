@@ -25,7 +25,7 @@
 * [仓储层](Repository) [Repository Layer](Repository-Layer)
     * [工作单元](%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83) [Unit of Work](Unit-of-Work)
     * [联级保存](%e8%81%94%e7%ba%a7%e4%bf%9d%e5%ad%98) [Cascade Saving](Cascade-Saving)
-    * [联级删除](%E8%81%94%E7%BA%A7%E5%88%A0%E9%99%A4)
+    * [联级删除](%E8%81%94%E7%BA%A7%E5%88%A0%E9%99%A4) [Cascade Deletion](Cascade-Deletion)
     * [工作单元管理器](DI-UnitOfWorkManager事务) [UoW Manager](Unit-of-Work-Manager)
 * [DbContext](DbContext)
 * [CodeFirst](CodeFirst)
@@ -49,7 +49,7 @@
 * [分表分库](%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
 * [租户](%e7%a7%9f%e6%88%b7)
 * [性能](%e6%80%a7%e8%83%bd)
-* [动态操作](%E5%8A%A8%E6%80%81%E6%93%8D%E4%BD%9C)
+* [动态操作](%E5%8A%A8%E6%80%81%E6%93%8D%E4%BD%9C) [Dynamic Operations](Dynamic-Operations)
 * [*你不知道的功能✨*](%E9%AA%9A%E6%93%8D%E4%BD%9C)
 * [API参考](API)
 
