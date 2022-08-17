@@ -15,7 +15,7 @@
     * [单表](%e5%8d%95%e8%a1%a8%e6%9f%a5%e8%af%a2) [Single Table](Query-from-Single-Table)
     * [多表](%e5%a4%9a%e8%a1%a8%e6%9f%a5%e8%af%a2) [Multi Tables](Query-from-Multi-Tables)
     * [分组聚合](%e5%88%86%e7%bb%84%e8%81%9a%e5%90%88%e6%9f%a5%e8%af%a2) [Group Aggregation](Group-Aggregation-Query)
-    * [嵌套查询](%e5%b5%8c%e5%a5%97%e6%9f%a5%e8%af%a2)
+    * [嵌套查询](%e5%b5%8c%e5%a5%97%e6%9f%a5%e8%af%a2) [Nested Query](Nested-Query)
     * [返回数据](%e8%bf%94%e5%9b%9e%e6%95%b0%e6%8d%ae) [Return Data](Return-Data) ✨
     * [延时加载](%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd) [Lazy Loading](Lazy-Loading)
     * [贪婪加载](%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd) [Greed Loading](Greed-Loading) ✨
@@ -25,7 +25,7 @@
 * [仓储层](Repository) [Repository Layer](Repository-Layer)
     * [工作单元](%e5%b7%a5%e4%bd%9c%e5%8d%95%e5%85%83) [Unit of Work](Unit-of-Work)
     * [联级保存](%e8%81%94%e7%ba%a7%e4%bf%9d%e5%ad%98) [Cascade Saving](Cascade-Saving)
-    * [联级删除](%E8%81%94%E7%BA%A7%E5%88%A0%E9%99%A4)
+    * [联级删除](%E8%81%94%E7%BA%A7%E5%88%A0%E9%99%A4) [Cascade Deletion](Cascade-Deletion)
     * [工作单元管理器](DI-UnitOfWorkManager事务) [UoW Manager](Unit-of-Work-Manager)
 * [DbContext](DbContext)
 * [CodeFirst](CodeFirst)
@@ -49,7 +49,7 @@
 * [分表分库](%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
 * [租户](%e7%a7%9f%e6%88%b7)
 * [性能](%e6%80%a7%e8%83%bd)
-* [动态操作](%E5%8A%A8%E6%80%81%E6%93%8D%E4%BD%9C)
+* [动态操作](%E5%8A%A8%E6%80%81%E6%93%8D%E4%BD%9C) [Dynamic Operations](Dynamic-Operations)
 * [*你不知道的功能✨*](%E9%AA%9A%E6%93%8D%E4%BD%9C)
 * [API参考](API)
 
