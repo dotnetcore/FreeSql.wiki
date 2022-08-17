@@ -46,6 +46,8 @@ class Order {
 
 如果命名规范，可以在 aop 里判断，if (e.Property.Name == "createtime") e.Value = DateTime.Now;
 
+v3.2.666 可设置 e.ObjectAuditBreak 审计方式：false 基于属性（默认）、true 基于对象
+
 ## 审计命令
 
 fsql.Aop.CommandBefore、fsql.Aop.CommandAfterHandler 这两个事件触发所有 SQL 命令的执行前、和执行后。
