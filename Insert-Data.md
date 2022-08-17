@@ -43,6 +43,8 @@ repo.Insert(items[0]);
 ```
 > In the internal implementation, after inserting the data, the self-incremental value will be assigned to `items[0].Id` (support batch insert backfill)
 
+> DbFirst sequence: [Column(IsIdentity = true, InsertValueSql = "seqname.nextval")]
+
 ## 2. Batch Insert
 
 ```csharp
