@@ -46,7 +46,7 @@ class Order {
 
 如果命名规范，可以在 aop 里判断，if (e.Property.Name == "createtime") e.Value = DateTime.Now;
 
-v3.2.666 可设置 e.ObjectAuditBreak 审计方式：false 基于属性（默认）、true 基于对象
+> v3.2.666 可设置 e.ObjectAuditBreak = true 中断对象审计，变相实现每个对象只触发一次 AuditValue 事件
 
 ## 审计命令
 
