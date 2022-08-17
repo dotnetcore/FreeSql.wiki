@@ -18,6 +18,18 @@ fsql.InsertOrUpdate<T>()
   .SetSource(items) //Data to be processed
   //.IfExistsDoNothing() //If the data exists, do nothing (that means, insert the data if and only if the data does not exist)
   .ExecuteAffrows();
+
+//or..
+var sql = fsql.Select<T2, T3>()
+  .ToSql((a, b) => new
+  {
+    id = a.id + 1,
+    name = "xxx"
+  }, FieldAliasOptions.AsProperty);
+
+fsql.InsertOrUpdate<T>()
+  .SetSource(sql)
+  .ExecuteAffrows();
 ```
 
 When the entity class has auto-increment properties, batch `InsertOrUpdate` can be split into two executions at most. Internally, FreeSql will calculate the data without self-increment and with self-increment, and execute the two commands of `insert into` and `merge into` mentioned above (using transaction execution). 
