@@ -81,22 +81,22 @@ var list = fsql.Select<Topic, Category, Area>()
 
 ## Aggregate
 
+- Distinct
+
 ```csharp
 var list = fsql.Select<Topic>()
     .Aggregate(a => Convert.ToInt32("count(distinct title)"), out var count)
     .ToList();
 ```
 
-## Count(Distinct ..)
+- SqlExt.DistinctCount
 
 ```csharp
-var count = fsql.Select<User1>().First(a => SqlExt.DistinctCount(a.Avatar));
-// SELECT count(distinct a."Avatar") as1 
-// FROM "User1" a
-
-// Or..
-fsql.Select<User1>().Aggregate(a => SqlExt.DistinctCount(a.Avatar), out var count);
+fsql.Select<Topic>()
+    .Aggregate(a => SqlExt.DistinctCount(a.Key.Title), out var count);
 ```
+
+> SELECT count(distinct a."title") as1 FROM "Topic" a
 
 ## API
 
