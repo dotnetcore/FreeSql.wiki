@@ -87,6 +87,17 @@ var list = fsql.Select<Topic>()
     .ToList();
 ```
 
+## Count(Distinct ..)
+
+```csharp
+var count = fsql.Select<User1>().First(a => SqlExt.DistinctCount(a.Avatar));
+// SELECT count(distinct a."Avatar") as1 
+// FROM "User1" a
+
+// Or..
+fsql.Select<User1>().Aggregate(a => SqlExt.DistinctCount(a.Avatar), out var count);
+```
+
 ## API
 
 | Method | Return | Parameter | Description |
