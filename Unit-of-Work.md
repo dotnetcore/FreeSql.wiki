@@ -33,7 +33,7 @@ using (var uow = fsql.CreateUnitOfWork())
 }
 ```
 
-Reference: [Use TransactionalAttribute + UnitOfWorkManager in ASP.NET Core to achieve multiple transaction propagation](https://github.com/dotnetcore/FreeSql/issues/289)
+Reference: [Use TransactionalAttribute + UnitOfWorkManager in ASP.NET Core to achieve multiple transaction propagation](DI-UnitOfWorkManager)
 
 ## Interface Definition
 
