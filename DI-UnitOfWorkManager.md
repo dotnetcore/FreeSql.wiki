@@ -168,7 +168,7 @@ services.AddScoped<ISongRepository, SongRepository>();
 
 ```csharp
 public enum DbEnum { db1, db2 }
-public class FreeSqlCloud : FreeSqlCloud<DbEnum>
+public class FreeSqlCloud : FreeSqlCloud<DbEnum> //DbEnum 换成 string 就是多租户管理
 {
     public FreeSqlCloud() : base(null) { }
     public FreeSqlCloud(string distributeKey) : base(distributeKey) { }
