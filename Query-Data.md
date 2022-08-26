@@ -103,6 +103,10 @@ fsql.Select<Region>().WhereDynamicFilter(dyfilter).ToList();
 | InnerJoin | \<this\> | string, parms | Inner-join query, using native sql syntax, `InnerJoin("type b on b.id = a.id and b.clicks > @clicks", new { clicks = 1 })` |
 | RightJoin | \<this\> | string, parms | Right-join query, using native sql syntax, `RightJoin("type b on b.id = a.id and b.clicks > @clicks", new { clicks = 1 })` |
 | From | \<this\> | Lambda | Multi-table query, more than 3 tables will be very convenient to use (currently supports up to 10 tables by design) |
+| FromQuery | ISelect\<T1, T2\> | ISelect\<T2\> | Query of linking single table to double table |
+| WithTempQuery | ISelect\<T1\> | Lambda | Nested single table or multi table queries into single table queries |
+| WithMemory | ISelect\<T1\> | List\<T1\> | Query using memory data |
+| UnionAll | ISelect\<T1\> | ISelect\<T1\>[] | Union ALL query |
 | 【Other】 |
 | As | \<this\> | string alias = "a" | Specify alias |
 | Master | \<this\> | | Specify query from the main database (default query from the slave database) |
