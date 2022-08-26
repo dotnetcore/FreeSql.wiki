@@ -129,6 +129,8 @@ SELECT ID, Age,BIRTH_DAY as Birthday
 
 ## WithSql+ ToSQL = Union ALL
 
+> v3.2.666 [UnionAll Query](%E8%81%94%E5%90%88%E6%9F%A5%E8%AF%A2)
+
 ### Two-Stage ISelect Query: Use WithSql Multiple Times to Convert to UNION ALL Query
 
 After using `WithSql` multiple times, a query statement based on `UNION ALL` will be generated. So we can use `ISelect.ToSql(FieldAliasOptions.AsProperty)` to get the generated SQL as follows:

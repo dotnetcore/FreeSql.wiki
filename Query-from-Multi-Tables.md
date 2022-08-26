@@ -100,7 +100,7 @@ fsql.Select<Topic, Category, CategoryType>()
 
 > Tip: `ISelect.ToSql` can be used with `WithSql`
 
-> v3.2.666 [WithTempQuery + FromQuery Nested Query](%e5%b5%8c%e5%a5%97%e6%9f%a5%e8%af%a2)
+> v3.2.666 [UnionAll Query](%E8%81%94%E5%90%88%E6%9F%A5%E8%AF%A2)、[WithTempQuery + FromQuery Nested Query](%e5%b5%8c%e5%a5%97%e6%9f%a5%e8%af%a2)
 
 > v3.2.666 WithMemory Query using memory data
 

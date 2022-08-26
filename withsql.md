@@ -128,6 +128,8 @@ SELECT ID,Age,BIRTH_DAY as Birthday
 
 ## 通过 WithSql+ ToSQL实现 Union ALL 查询方法
 
+> v3.2.666 [UnionAll 联合查询](%E8%81%94%E5%90%88%E6%9F%A5%E8%AF%A2)
+
 ### 1、二次 ISelect 查询：WithSql 使用多次，等于 UNION ALL 查询
 
 WithSql 使用多次为 UNION ALL 查询，所以我们可以利用 ISelect.ToSql(FieldAliasOptions.AsProperty) 得到生成的 SQL，如下：

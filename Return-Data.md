@@ -93,6 +93,8 @@ All `ToList` can use `ToSql` to return SQL string. There are two options:
 - FieldAliasOptions.AsIndex, the default option, automatically generates as1, as2, as3 .... etc. field aliases, which can prevent the problem of multiple tables with the same field.
 - FieldAliasOptions.AsProperty, use the property name as the field alias, appropriately use the two-stage structure SQL and execute it again.
 
+> v3.2.666 After the parameterized query function is enabled, use withparameters to share parameterization to avoid multiple query objects from generating the same parameter name, for example: [UnionAll Query](%E8%81%94%E5%90%88%E6%9F%A5%E8%AF%A2)
+
 ## Executing SQL
 
 ```csharp
@@ -123,7 +125,7 @@ fsql.Select<Topic>()
 
 > When `WithSql` is used multiple times, `UNION ALL` query will be used
 
-> v3.2.666 [WithTempQuery + FromQuery Nested Query](%e5%b5%8c%e5%a5%97%e6%9f%a5%e8%af%a2)
+> v3.2.666 [UnionAll Query](%E8%81%94%E5%90%88%E6%9F%A5%E8%AF%A2)、[WithTempQuery + FromQuery Nested Query](%e5%b5%8c%e5%a5%97%e6%9f%a5%e8%af%a2)
 
 > v3.2.666 WithMemory Query using memory data
 
