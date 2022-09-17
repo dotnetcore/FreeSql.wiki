@@ -86,6 +86,68 @@ List<匿名类> t11 = fsql.Select<Topic>().ToList(a => new {
 
 Reference to: https://github.com/dotnetcore/FreeSql/issues/528
 
+## Dto Mapping Returning
+
+```csharp
+fsql.Select<Song>().ToList<Dto>();
+//Case 1: The field with the same property name of Dto and Song is queried, and List<Dto> is returned
+
+fsql.Select<Song>().ToList(a => new Dto { xxx = a.ext }) 
+//Case 2: The field with the same property name of Dto and Song is queried, the mapping ext is adjusted, and List<Dto> is returned
+
+fsql.Select<Song>().ToList(a => new Song { id = a.id }) 
+//Case 3: The type specified by Lambda is the same as the type of Song, only the specified field id is queried, and List<Song> is returned
+
+fsql.Select<Song>().ToList(a => new { id = a.id }) 
+//Case 4: Lambda specifies an anonymous type, only queries the specified field id, and returns List<ANONYMOUS_OBJECT>
+```
+
+> Please handle the difference carefully.
+
+```csharp
+fsql.Select<Song>().ToList(a => new Dto(a.id))
+//Case 5: Only query id and return List<Dto>
+
+fsql.Select<Song>().ToList(a => new Dto(a.id) { xxx = a.ext })
+//Case 6: Query id, ext and return List<Dto>
+
+fsql.Select<Song>().ToList(a => new Song(a.id))
+//Case 7: Query id and return List<Song>
+
+fsql.Select<Song>().ToList(a => new Song(a.id) { xxx = a.ext })
+//Case 8: Query id, ext and return List<Song>
+```
+
+> All methods of GroupBy are not applicable to DTO mapping rules
+
+This kind of mapping supports single table/multi-table, mapping before querying data (not to query all fields first and then to memory mapping).
+
+Searching rules, searching for property names, will loop the internal object `_tables` (it will grow after join query), and check the main table first until the same field is found.
+
+For example:
+
+Suppose A, B, and C all have id. When the queried Dto structure is: `Dto {id, a1, a2, b1, b2 }`, `A.id` is mapped. You can also specify the `id = C.id` mapping.
+
+Dto query only maps default fields (common attributes). For mapping objects, please use:
+
+> Navigation object: ToList(a => new Dto { Catalog = a.Catalog })
+
+> Multi table object: ToList((a, b) => new Dto { Catalog = b })
+
+## ToChunk Returning
+
+Execute queries and return data in blocks, which can reduce memory overhead. For example, if 100,000 pieces of data are read, 100 pieces of data are returned for processing each time.
+
+```csharp
+var testlist1 = fsql.Select<Song>().OrderBy(a => a.Id).ToList();
+var testlist2 = new List<Song>();
+fsql.Select<Song>().OrderBy(a => a.Id).ToChunk(100, done => {
+    testlist2.AddRange(done.Object);
+    //done.IsBreak = true; v1.7.0 stop reading 
+});
+//Here is a demonstration that the final data returned by testlist1 and testlist2 are the same.
+```
+
 ## ToSql
 
 All `ToList` can use `ToSql` to return SQL string. There are two options:
@@ -144,68 +206,6 @@ fsql.Select<Topic>()
 //  SELECT ...
 //) a 
 ```
-
-## ToChunk
-
-Execute queries and return data in blocks, which can reduce memory overhead. For example, if 100,000 pieces of data are read, 100 pieces of data are returned for processing each time.
-
-```csharp
-var testlist1 = fsql.Select<Song>().OrderBy(a => a.Id).ToList();
-var testlist2 = new List<Song>();
-fsql.Select<Song>().OrderBy(a => a.Id).ToChunk(100, done => {
-    testlist2.AddRange(done.Object);
-    //done.IsBreak = true; v1.7.0 stop reading 
-});
-//Here is a demonstration that the final data returned by testlist1 and testlist2 are the same.
-```
-
-## Dto Mapping
-
-```csharp
-fsql.Select<Song>().ToList<Dto>();
-//Case 1: The field with the same property name of Dto and Song is queried, and List<Dto> is returned
-
-fsql.Select<Song>().ToList(a => new Dto { xxx = a.ext }) 
-//Case 2: The field with the same property name of Dto and Song is queried, the mapping ext is adjusted, and List<Dto> is returned
-
-fsql.Select<Song>().ToList(a => new Song { id = a.id }) 
-//Case 3: The type specified by Lambda is the same as the type of Song, only the specified field id is queried, and List<Song> is returned
-
-fsql.Select<Song>().ToList(a => new { id = a.id }) 
-//Case 4: Lambda specifies an anonymous type, only queries the specified field id, and returns List<ANONYMOUS_OBJECT>
-```
-
-> Please handle the difference carefully.
-
-```csharp
-fsql.Select<Song>().ToList(a => new Dto(a.id))
-//Case 5: Only query id and return List<Dto>
-
-fsql.Select<Song>().ToList(a => new Dto(a.id) { xxx = a.ext })
-//Case 6: Query id, ext and return List<Dto>
-
-fsql.Select<Song>().ToList(a => new Song(a.id))
-//Case 7: Query id and return List<Song>
-
-fsql.Select<Song>().ToList(a => new Song(a.id) { xxx = a.ext })
-//Case 8: Query id, ext and return List<Song>
-```
-
-> All methods of GroupBy are not applicable to DTO mapping rules
-
-This kind of mapping supports single table/multi-table, mapping before querying data (not to query all fields first and then to memory mapping).
-
-Searching rules, searching for property names, will loop the internal object `_tables` (it will grow after join query), and check the main table first until the same field is found.
-
-For example:
-
-Suppose A, B, and C all have id. When the queried Dto structure is: `Dto {id, a1, a2, b1, b2 }`, `A.id` is mapped. You can also specify the `id = C.id` mapping.
-
-Dto query only maps default fields (common attributes). For mapping objects, please use:
-
-> Navigation object: ToList(a => new Dto { Catalog = a.Catalog })
-
-> Multi table object: ToList((a, b) => new Dto { Catalog = b })
 
 ## API
 
