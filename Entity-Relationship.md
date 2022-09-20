@@ -53,6 +53,10 @@ Priority: Attribute> FluentApi
 
 2. The string set by Navigate is the property name of the type, NOT THE TABLE IR FIELD NAME.
 
+> extend:
+
+- [Create non primary key navigation attributes OneToOne/ManyToOne](https://github.com/dotnetcore/FreeSql/issues/604)
+
 ## Detect Navigation Properties
 
 How to detect whether a navigation property is configured to take effect:
