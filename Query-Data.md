@@ -18,7 +18,7 @@ FreeSql has made great efforts in querying data, especially the functions such a
 - [《Sharding Tables and Database》](Sharding-Tables-and-Database)
 - [《Tenant》](Tenant)
 
-## SqlServer WithLock、WithIndex
+## SqlServer WithLock/WithIndex
 
 ```csharp
 var list = fsql.Select<Region>()
