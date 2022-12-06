@@ -250,6 +250,20 @@ The benefits of using this program for dang complex update:
 - Data can be previewed before updating to prevent wrong update operations;
 - Support complex update operations, for example: Use `Limit(10)` on `ISelect` to update the first 10 records that meet the conditions;
 
+## 11、BulkCopy Batch Update
+
+FreeSql.Provider.SqlServer、FreeSql.Provider.MySqlConnector、FreeSql.Provider. PostgreSQL
+
+The extension methods ExecuteSqlBulkCopy, ExecuteMySqlBulkCopy, and ExecutePgCopy are implemented to implement batch update (v3.2.685)
+
+Principle: Use BulkCopy to insert data into the temporary table, and then use UPDATE FROM JOIN to update the associated table.
+
+Tip: When the number of updated fields exceeds 3000, the benefits are large.
+
+```csharp
+fsql.Update<T1>().SetSource(list).ExecuteSqlBulkCopy();
+```
+
 ## Reference
 
 - [《Database Transaction》](Database-Transaction)
