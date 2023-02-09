@@ -99,7 +99,7 @@ The benefits of using this method for complex deletion:
 1、Cascade deletion based on \[object\]
 
 ```csharp
-var repo = fsql.GetRepository<Group>();
+var repo = fsql.GetRepository<UserGroup>();
 repo.DbContextOptions.EnableCascadeSave = true; //Key settings
 repo.Insert(new UserGroup
 {
@@ -130,7 +130,7 @@ repo.Delete(groups); //Cascade deletion, recursively traversing the navigation p
 > According to the set navigation properties, recursively delete the corresponding data of OneToOne/OneToMany/ManyToMany, and return the deleted data. This feature does not rely on database foreign keys
 
 ```csharp
-var repo = fsql.GetRepository<Group>();
+var repo = fsql.GetRepository<UserGroup>();
 var ret = repo.DeleteCascadeByDatabase(a => a.Id == 1);
 //SELECT a."id", a."username", a."password", a."groupid" FROM "user" a WHERE (a."groupid" = 1)
 //SELECT a."userid", a."remark" FROM "userext" a WHERE (a."userid" IN (3,4,5))
@@ -147,7 +147,7 @@ var ret = repo.DeleteCascadeByDatabase(a => a.Id == 1);
 //  [5]	{User}  	object {User}
 //  [6]	{UserGroup}	object {UserGroup}
 
-public class Group
+public class UserGroup
 {
     [Column(IsIdentity = true)]
     public int Id { get; set; }
