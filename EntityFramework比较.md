@@ -21,7 +21,7 @@ FreeSql 不愿做自己发光的金子，希望在 2020年 写下这篇完整一
 | 生命周期 | Singleton | Scoped | Scoped |
 | 使用方式 | IFreeSql、Repository | DbContext | SugarClient |
 
-FreeSql .NET ORM 支持 MySql/SqlServer/PostgreSQL/Oracle/Sqlite/Firebird/达梦/人大金仓/神舟通用/南大通用/翰高/Access/ClickHouse。
+FreeSql .NET ORM 支持 MySql/SqlServer/PostgreSQL/Oracle/Sqlite/Firebird/达梦/人大金仓/神舟通用/南大通用/翰高/Access/ClickHouse/QuestDB。
 
 .NET ORM 各有自已看家本领，本文主要按 FreeSql 提供的功能进行列举比较，如有冒犯请见谅，也欢迎向 FreeSql 提出功能建议。
 
