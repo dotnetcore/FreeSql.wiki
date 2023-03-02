@@ -1,6 +1,6 @@
 [中文](%e5%ae%9e%e4%bd%93%e5%85%b3%e7%b3%bb) | **English**
 
-Navigation attribute is one of the features of FreeSql, providing OneToMany, ManyToOne, ManyToMany, OneToOne, Parent, [PgArrayToMany](https://github.com/dotnetcore/FreeSql/issues/1145#issuecomment-1148625334) Six relationships.
+FreeSql provides OneToMany, ManyToOne, ManyToMany, OneToOne, Parent, [PgArrayToMany](https://github.com/dotnetcore/FreeSql/issues/1145#issuecomment-1148625334) Six navigation attribute relationships.
 
 What can navigation attributes do?
 
