@@ -61,12 +61,12 @@ fsql.CodeFirst.ConfigEntity<YOUR_ENTITY>(a => a
 
 ```csharp
 //OneToMany
-[Navigate(nameof(TagSong.SongId), TempPrimary = nameof(Code))]
-public List<TagSong> Item { get; set; }
+[Navigate(nameof(User.GroupId), TempPrimary = nameof(Code))]
+public List<User> Users { get; set; }
 
 //ManyToOne
-[Navigate(nameof(SongId), TempPrimary = nameof(Song.Code))]
-public Song Item { get; set; }
+[Navigate(nameof(GroupId), TempPrimary = nameof(Group.Code))]
+public Group Group { get; set; }
 ```
 
 Non-primary key association rights support OneToMany/ManyToOne relationships and can only be valid when querying. (Cascade saving and deletion are not supported)
