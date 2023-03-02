@@ -1,37 +1,41 @@
 [中文](%e5%ae%9e%e4%bd%93%e5%85%b3%e7%b3%bb) | **English**
 
-Navigation properties are one of FreeSql's characteristic functions, which can be configured by agreement or customized configuration of the relationship between objects.
+Navigation attribute is one of the features of FreeSql, providing OneToMany, ManyToOne, ManyToMany, OneToOne, Parent, [PgArrayToMany](https://github.com/dotnetcore/FreeSql/issues/1145#issuecomment-1148625334) Six relationships.
 
-Navigation properties have six configuration relationships: OneToMany, ManyToOne, ManyToMany, OneToOne, Parent, And [PgArrayToMany](https://www.cnblogs.com/FreeSql/p/16351417.html).
+What can navigation attributes do?
 
-With navigation properties, multi-table query is very convenient. Directly using navigation objects in lambda expressions can get the IDE's BUFF blessing.
+- [《Multi Tables》](Query-from-Multi-Tables) Where(a => a.Parent.Parent.Name == "xx")
+- [《Greed Loading》](Greed-Loading) Include/IncludeMany
+- [《Lazy Loading》](Lazy-Loading)
+- [《Parent-Child Relp》](Parent-Child-Relationship-Query)
+- [《Cascade Saving》](Cascade-Saving)
+- [《Cascade Deletion》](Cascade-Deletion)
 
-- Naming convention,or not (need to specify Navigate attribute association);
-- If there is no association relationship, you can specify the `On` condition when querying, `LeftJoin(a => a.Parent.Id == a.ParentId)`;
-- If there is an association relationship, just use the navigation object directly, and the `On` condition will be automatically attached;
+# Custom Navigation Relationship
 
-[《What problems can navigation properties solve?》](https://www.cnblogs.com/kellynic/p/13575053.html)
-
-> Warm up note: to load navigation attributes, you need to solve the problem of dead cycle reference. When the reference relationship is very complex, it may lead to the failure of using navigation attributes for the first time. The second time is enough. The solution is to preheat all entity classes when the program starts, and while execute fsql.Select\<object\>().Astype (entity type);
-
-OneToMany/ManyToMany supported by collection navigation properties: ICollection\<T\>、List\<T\>、ObservableCollection\<T\>
-
-## Custom Navigation Relationship
+OneToMany/ManyToMany supported types: ICollection\<T\>、List\<T\>、ObservableCollection\<T\>
 
 ```csharp
-//Navigation properties, OneToMany
-[Navigate(nameof(song_tag.song_id))]
-public virtual List<song_tag> Obj_song_tag { get; set; }
-//Find the song_id property in song_tag and associate it with this ENTITY.PrimaryKey
+//OneToMany
+class Group
+{
+    [Navigate(nameof(User.GroupId))]
+    public List<User> Users { get; set; }
+    //Find the GroupId property in User and associate it with this ENTITY.PrimaryKey
+}
 
-//Navigation properties, ManyToOne/OneToOne
-[Navigate(nameof(song_id))]
-public virtual Song Obj_song { get; set; }
-//Find the song_id property in THIS ENTITY and associate it with the Song.PrimaryKey
+//ManyToOne
+class User
+{
+    public int GroupId { get; set; }
+    [Navigate(nameof(GroupId))]
+    public Group Group { get; set; }
+    //Find the GroupId property in THIS ENTITY and associate it with the Group.PrimaryKey
+}
 
-//Navigation properties, ManyToMany
-[Navigate(ManyToMany = typeof(tag_song))]
-public virtual List<tag> tags { get; set; }
+//ManyToMany
+[Navigate(ManyToMany = typeof(TagSong))]
+public List<Tag> Items { get; set; }
 ```
 
 ---
@@ -45,26 +49,34 @@ fsql.CodeFirst.ConfigEntity<YOUR_ENTITY>(a => a
 );
 ```
 
-Priority: Attribute> FluentApi
-
 > Note:
 
 1. Set `Column(IsIgnore = true)` on Property, then the navigation property will be invalid
 
 2. The string set by Navigate is the property name of the type, NOT THE TABLE IR FIELD NAME.
 
-> extend:
+> Warm-up description: The navigation attribute configuration is loaded because it is necessary to solve the dead cycle reference. When the mutual reference relationship is very complex, it may cause the first use of navigation attributes to fail. The second time is enough. The solution is to warm up all entity classes when the program starts, and execute fsql.Select\<object\>().AsType(entityClass) in a loop;
 
-- [Create non primary key navigation attributes OneToOne/ManyToOne](https://github.com/dotnetcore/FreeSql/issues/604)
+# Associate with non-primary key
+
+```csharp
+//OneToMany
+[Navigate(nameof(TagSong.SongId), TempPrimary = nameof(Code))]
+public List<TagSong> Item { get; set; }
+
+//ManyToOne
+[Navigate(nameof(SongId), TempPrimary = nameof(Song.Code))]
+public Song Item { get; set; }
+```
 
 ## Detect Navigation Properties
 
 How to detect whether a navigation property is configured to take effect:
 
 ```csharp
-var tbref = fsql.CodeFirst
-    .GetTableByEntity(typeof(T))
-    .GetTableRef("Children", true);
+fsql.CodeFirst.GetTableByEntity(typeof(T))
+    .TestNavigate("roles")
+    .TestNavigate("users");
 ```
 
 Method signature:
@@ -73,123 +85,76 @@ Method signature:
 GetTableRef(string propertyName, bool isThrow);
 ```
 
-
-## Naming convention (no need to specify Navigate)
-
-### One-to-One
+# PgArrayToMany
 
 ```csharp
 class User
 {
-    public int Id { get; set; }
-    public UserExt Ext { get; set; }
+    public int[] RoleIds { get; set; }
+    [Navigate(nameof(RoleIds))]
+    public List<Role> Roles { get; set; }
 }
+class Role
+{
+    public int Id { get; set; }
+    [Navigate(nameof(User.RoleIds))]
+    public List<User> Users { get; set; }
+}
+```
 
+more.. [#1145](https://github.com/dotnetcore/FreeSql/issues/1145)
+
+## Naming convention (no need to specify Navigate)
+
+Tip: You can understand the content of this section a little. It is not necessary to master it. You can skip it.
+
+```csharp
+class Group
+{
+    public int Id { get; set; } //Id、GroupId、Group_id
+
+    public List<User> AUsers { get; set; }
+    public List<User> BUsers { get; set; }
+
+    public int ParentId { get; set; } //ParentId、Parent_id
+    public Group Parent { get; set; }
+
+    public List<Group> Childs { get; set; }
+}
+class User
+{
+    public int Id { get; set; } //Id、UserId、User_id
+    public UserExt Ext { get; set; }
+
+    public int AGroupId { get; set; }
+    public Group AGroup { get; set; }
+
+    public int BGroupId { get; set; }
+    public Group BGroup { get; set; }
+
+    public List<Role> Roles { get; set; }
+}
 class UserExt
 {
     public int UserId { get; set; }
     public User User { get; set; }
 }
-```
-
-[《How to add data in one-to-one mode?》](https://github.com/2881099/FreeSql/issues/45)
-
-### Many-to-One
-
-```csharp
-class Group
+class Role
 {
-    public int Id { get; set; } //Id、GroupId、Group_id
-}
-
-class User
-{
-    public int Id { get; set; } //Id、UserId、User_id
-
-    public int AGroupId { get; set; }
-    public Group AGroup { get; set; }
-
-    public int BGroupId { get; set; }
-    public Group BGroup { get; set; }
-}
-```
-
-### One-to-Many
-
-```csharp
-class Group
-{
-    public int Id { get; set; } //Id、GroupId、Group_id
-
-    public ICollection<User> AUsers { get; set; }
-    public ICollection<User> BUsers { get; set; }
-}
-
-class User
-{
-    public int Id { get; set; } //Id、UserId、User_id
-
-    public int AGroupId { get; set; }
-    public Group AGroup { get; set; }
-
-    public int BGroupId { get; set; }
-    public Group BGroup { get; set; }
-}
-```
-
-[《How to add data in one-to-many mode?》](https://github.com/2881099/FreeSql/issues/46)
-
-### Parent and Children
-```csharp
-class Group
-{
-    public int Id { get; set; } //Id、GroupId、Group_id
-
-    public int ParentId { get; set; } //ParentId、Parent_id
-    public Group Parent { get; set; }
-
-    public ICollection<Group> Childs { get; set; }
-}
-```
-
-The parent-children relationship is similar to One-to-Many mode. You can also refer to this link:
-
-[《How to add data in one-to-many mode?》](https://github.com/2881099/FreeSql/issues/46)
-
-### Many-to-Many
-
-```csharp
-class Song
-{
-    [Column(IsIdentity = true)]
-    public int Id { get; set; }
-    public string Title { get; set; }
-
-    public virtual ICollection<Tag> Tags { get; set; }
-}
-class Song_tag
-{
-    public int Song_id { get; set; }
-    public virtual Song Song { get; set; }
-
-    public int Tag_id { get; set; }
-    public virtual Tag Tag { get; set; }
-}
-class Tag
-{
-    [Column(IsIdentity = true)]
     public int Id { get; set; }
     public string Name { get; set; }
 
-    public int? Parent_id { get; set; }
-    public virtual Tag Parent { get; set; }
+    public List<User> Users { get; set; }
+}
+class UserRole
+{
+    public int UserId { get; set; }
+    public User User { get; set; }
 
-    public virtual ICollection<Song> Songs { get; set; }
-    public virtual ICollection<Tag> Tags { get; set; }
+    public int RoleId { get; set; }
+    public Role Role { get; set; }
 }
 ```
-
-Song, Tag, Song_tag, these three entities use the four relationships: OneToMany, ManyToOne, Parent, and ManyToMany.
 
 ## Reference
 

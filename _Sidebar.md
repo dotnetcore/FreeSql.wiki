@@ -35,7 +35,7 @@
     * [FluentApi](FluentApi)
     * [自定义特性](%e8%87%aa%e5%ae%9a%e4%b9%89%e7%89%b9%e6%80%a7)
     * [类型映射](%e7%b1%bb%e5%9e%8b%e6%98%a0%e5%b0%84)
-    * [导航配置](%e5%ae%9e%e4%bd%93%e5%85%b3%e7%b3%bb) [Entity Relationship](Entity-Relationship) ✨
+    * [导航属性](%e5%ae%9e%e4%bd%93%e5%85%b3%e7%b3%bb) [Entity Relationship](Entity-Relationship) ✨
     * [迁移结构](CodeFirst#%e8%bf%81%e7%a7%bb%e7%bb%93%e6%9e%84)
 * [DbFirst](DbFirst)
 * [表达式函数](%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0)
