@@ -10,6 +10,7 @@ What can navigation attributes do?
 - [《Parent-Child Relp》](Parent-Child-Relationship-Query)
 - [《Cascade Saving》](Cascade-Saving)
 - [《Cascade Deletion》](Cascade-Deletion)
+- [《AggregateRoot Repository》](%E8%81%9A%E5%90%88%E6%A0%B9%EF%BC%88%E5%AE%9E%E9%AA%8C%E5%AE%A4%EF%BC%89)
 
 # Custom Navigation Relationship
 
