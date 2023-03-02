@@ -69,6 +69,8 @@ public List<TagSong> Item { get; set; }
 public Song Item { get; set; }
 ```
 
+Non-primary key association rights support OneToMany/ManyToOne relationships and can only be valid when querying. (Cascade saving and deletion are not supported)
+
 ## Detect Navigation Properties
 
 How to detect whether a navigation property is configured to take effect:
