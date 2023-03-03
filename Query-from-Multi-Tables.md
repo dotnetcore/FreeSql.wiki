@@ -218,9 +218,9 @@ fsql.Select<Topic>()
   .GroupBy(a => new { a.Author })
   .WithTempQuery(a => new { Author = a.Key.Author, Count = a.Count() })
   .ToList(a => new {
-      a.Author, a.Count,
-      list1 = fsql.Select<T2>().ToList(),
-      list2 = fsql.Select<T2>().Where(b => b.Author == a.Author).ToList()
+    a.Author, a.Count,
+    list1 = fsql.Select<T2>().ToList(),
+    list2 = fsql.Select<T2>().Where(b => b.Author == a.Author).ToList()
   });
 ```
 
