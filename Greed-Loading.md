@@ -77,17 +77,26 @@ new List<Song>(new[] { song1, song2, song3 })
 //v3.2.605+
 ```
 
-## Sub queryable ToList
+## Subtable: ToList
 
 > v3.2.650+
 
 ```csharp
-fsql.Select<Song>().ToList(a => new
+fsql.Select<Topic>().ToList(a => new
 {
     all = a,
-    list1 = fsql.Select<Tag>().ToList(),
-    list2 = fsql.Select<SongTag>().Where(b => b.SongId == a.Id).ToList()
+    list1 = fsql.Select<T2>().ToList(),
+    list2 = fsql.Select<T2>().Where(b => b.TopicId == a.Id).ToList()
 });
+
+fsql.Select<Topic>()
+    .GroupBy(a => new { a.Author })
+    .WithTempQuery(a => new { Author = a.Key.Author, Count = a.Count() })
+    .ToList(a => new {
+        a.Author, a.Count,
+        list1 = fsql.Select<T2>().ToList(),
+        list2 = fsql.Select<T2>().Where(b => b.Author == a.Author).ToList()
+    });
 ```
 
 ## Comparison of the Two Ways of IncludeMany
