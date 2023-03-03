@@ -46,6 +46,16 @@ var list = fsql.Select<Topic>()
 
 > To find the aggregate value without grouping, please use `ToAggregate` instead of `ToList`
 
+```csharp
+var list = fsql.Select<Topic>()
+    .ToAggregate(a => new 
+    {
+        cou1 = a.Count(), 
+        arg1 = a.Avg(a.Value.Clicks), 
+        arg2 = a.Sum(a.Value.Clicks > 100 ? 1 : 0)
+    });
+```
+
 ## Navigation Property Grouping
 
 If `Topic` has the navigation property `Category`, and `Category` has the navigation property `Area`, the navigation property grouping code is as follows:
