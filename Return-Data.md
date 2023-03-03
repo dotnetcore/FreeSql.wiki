@@ -73,11 +73,19 @@ List<ANONYMOUS_TYPE> t10 = fsql.Select<Topic>().ToList(a => new {
 });
 
 //Return the records of the subquery v3.2.650+
-List<匿名类> t11 = fsql.Select<Topic>().ToList(a => new {
+List<ANONYMOUS_TYPE> t11 = fsql.Select<Topic>().ToList(a => new {
     a.Id,
     list1 = fsql.Select<T2>().ToList(),
     list2 = fsql.Select<T2>().Where(b => b.TopicId == a.Id).ToList()
 });
+List<ANONYMOUS_TYPE> t12 = fsql.Select<Topic>()
+    .GroupBy(a => new { a.Author })
+    .WithTempQuery(a => new { Author = a.Key.Author, Count = a.Count() })
+    .ToList(a => new {
+        a.Author, a.Count,
+        list1 = fsql.Select<T2>().ToList(),
+        list2 = fsql.Select<T2>().Where(b => b.Author == a.Author).ToList()
+    });
 ```
 
 > In the early constant mechanism, we left it to raw SQL. If you really need to return the string, you can write: "'xxx'"
