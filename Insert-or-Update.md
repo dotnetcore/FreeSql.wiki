@@ -70,7 +70,21 @@ Disadvantages: does not support batch operations
 
 ---
 
-## 4. Batch Editing: `BeginEdit`
+## 4、BulkCopy
+
+Only in the FreeSql.Provider.SqlServer extension method ExecuteSqlBulkCopy, batch inserts or updates are implemented (v3.2.693). Other databases will be supplemented in the future.
+
+Principle: Use BulkCopy to insert data into a temporary table, and then use MERGE INTO to join the table.
+
+Tip: When the number of updated fields exceeds 3000, the benefits are greater.
+
+```csharp
+fsql.InsertOrUpdate<T1>().SetSource(list).ExecuteSqlBulkCopy();
+```
+
+---
+
+## 5. Batch Editing: `BeginEdit`
 
 ```csharp
 [Fact]
@@ -121,7 +135,7 @@ Use case: In winform, after loading the table data, perform some operations such
 
 Note: This operation is only valid for the variable `cts`, not for comparison and update of the entire table.
 
-## 5. `On Duplicate Key Update` (MySql only)
+## 6. `On Duplicate Key Update` (MySql only)
 
 `FreeSql.Provider.MySql` and `FreeSql.Provider.MySqlConnector` support MySql's unique function `On Duplicate Key Update`.
 
@@ -179,7 +193,7 @@ When a column that does not exist in the `insert` part, it will be set as a cons
 
 ---
 
-## 6. `On Conflict Do Update` (PostgreSQL only)
+## 7. `On Conflict Do Update` (PostgreSQL only)
 
 `FreeSql.Provider.PostgreSQL` supports PostgreSQL 9.5+ unique function `On Conflict(id) Do Update`.
 
