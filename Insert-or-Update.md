@@ -110,7 +110,7 @@ list[0].Name = "123123";
 list.RemoveAt(1);
 
 repo.EndEdit(); //override repo.EndEdit(newlist)
-}
+
 class T
 {
     public Guid Id { get; set; }
