@@ -300,9 +300,9 @@ SET a.`bcode` = b.`xcode`
 
 ## 12、BulkCopy Batch Update
 
-FreeSql.Provider.SqlServer、FreeSql.Provider.MySqlConnector、FreeSql.Provider. PostgreSQL
+FreeSql.Provider.SqlServer、FreeSql.Provider.MySqlConnector、FreeSql.Provider.PostgreSQL、FreeSql.Provider.Oracle
 
-The extension methods ExecuteSqlBulkCopy, ExecuteMySqlBulkCopy, and ExecutePgCopy are implemented to implement batch update (v3.2.685)
+The extension methods ExecuteSqlBulkCopy, ExecuteMySqlBulkCopy, ExecutePgCopy, And ExecuteOracleBulkCopy are implemented to implement batch update (v3.2.693)
 
 Principle: Use BulkCopy to insert data into the temporary table, and then use UPDATE FROM JOIN to update the associated table.
 

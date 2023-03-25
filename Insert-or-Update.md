@@ -72,7 +72,7 @@ Disadvantages: does not support batch operations
 
 ## 4、BulkCopy
 
-Only in the FreeSql.Provider.SqlServer extension method ExecuteSqlBulkCopy, batch inserts or updates are implemented (v3.2.693). Other databases will be supplemented in the future.
+FreeSql.Provider.SqlServer/FreeSql.Provider.Oracle extension method ExecuteSqlBulkCopy/ExecuteOracleBulkCopy, batch inserts or updates are implemented (v3.2.693). Other databases will be supplemented in the future.
 
 Principle: Use BulkCopy to insert data into a temporary table, and then use MERGE INTO to join the table.
 
