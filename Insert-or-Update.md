@@ -100,31 +100,18 @@ DROP TABLE #temp_user1
 ## 5. Batch Editing: `BeginEdit`
 
 ```csharp
-[Fact]
-public void BeginEdit()
-{
-    fsql.Delete<BeginEdit01>().Where("1=1").ExecuteAffrows();
-    var repo = fsql.GetRepository<BeginEdit01>();
-    var cts = new[] {
-        new BeginEdit01 { Name = "Category1" },
-        new BeginEdit01 { Name = "Category1_1" },
-        new BeginEdit01 { Name = "Category1_2" },
-        new BeginEdit01 { Name = "Category1_3" },
-        new BeginEdit01 { Name = "Category2" },
-        new BeginEdit01 { Name = "Category2_1" },
-        new BeginEdit01 { Name = "Category2_2" }
-    }.ToList();
-    repo.Insert(cts);
+var list = fsql.Select<T>().Where(...).ToList();
 
-    repo.BeginEdit(cts); //Start editing `cts`
+var repo = fsql.GetRepository<T>();
+repo.BeginEdit(list); //Start editing `list`
 
-    cts.Add(new BeginEdit01 { Name = "Category2_3" });
-    cts[0].Name = "123123";
-    cts.RemoveAt(1);
+list.Add(new T { Name = "Category2_3" });
+list[0].Name = "123123";
+list.RemoveAt(1);
 
-    Assert.Equal(3, repo.EndEdit()); //override repo.EndEdit(newlist)
-}
-class BeginEdit01
+repo.EndEdit(); //override repo.EndEdit(newlist)
+
+class T
 {
     public Guid Id { get; set; }
     public string Name { get; set; }
@@ -134,19 +121,19 @@ class BeginEdit01
 When the above code `EndEdit` method is executed, 3 SQL statements are generated, as follows:
 
 ```sql
-INSERT INTO "BeginEdit01"("Id", "Name") VALUES('5f26bf07-6ac3-cbe8-00da-7dd74818c3a6', 'Category2_3')
+INSERT INTO "T"("Id", "Name") VALUES('5f26bf07-6ac3-cbe8-00da-7dd74818c3a6', 'Category2_3')
 
 
-UPDATE "BeginEdit01" SET "Name" = '123123' 
+UPDATE "T" SET "Name" = '123123' 
 WHERE ("Id" = '5f26bf00-6ac3-cbe8-00da-7dd01be76e26')
 
 
-DELETE FROM "BeginEdit01" WHERE ("Id" = '5f26bf00-6ac3-cbe8-00da-7dd11bcf54dc')
+DELETE FROM "T" WHERE ("Id" = '5f26bf00-6ac3-cbe8-00da-7dd11bcf54dc')
 ```
 
 Use case: In winform, after loading the table data, perform some operations such as adding, modifying, and deleting, and then click [Save]
 
-Note: This operation is only valid for the variable `cts`, not for comparison and update of the entire table.
+Note: This operation is only valid for the variable `list`, not for comparison and update of the entire table.
 
 ## 6. `On Duplicate Key Update` (MySql only)
 
