@@ -200,11 +200,11 @@ fsql.Insert<Topic>().MySqlIgnoreInto().AppendData(items).ExecuteAffrows();
 
 ## 10. `On Duplicate Key Update` (MySql only)
 
-[More information...](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9#6mysql-%E7%89%B9%E6%9C%89%E5%8A%9F%E8%83%BD-on-duplicate-key-update)
+[More information...](Insert-or-Update#6-on-duplicate-key-update-mysql-only)
 
 ## 11. `On Conflict Do Update` (PostgreSQL only)
 
-[More information...](%e6%b7%bb%e5%8a%a0%e6%88%96%e4%bf%ae%e6%94%b9#7postgresql-%E7%89%B9%E6%9C%89%E5%8A%9F%E8%83%BD-on-conflict-do-update)
+[More information...](Insert-or-Update#7-on-conflict-do-update-postgresql-only)
 
 ## Reference
 
