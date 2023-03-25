@@ -83,6 +83,7 @@ FreeSql adapts to the use of parameterization and non-parameterization of each d
 ## 3. BulkCopy
 
 | package name | method | desc |
+| -- | -- | -- |
 | FreeSql.Provider.SqlServer | ExecuteSqlBulkCopy | |
 | FreeSql.Provider.MySqlConnector | ExecuteMySqlBulkCopy | |
 | FreeSql.Provider.Oracle | ExecuteOracleBulkCopy | |

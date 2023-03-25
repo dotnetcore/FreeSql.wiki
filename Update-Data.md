@@ -300,7 +300,8 @@ SET a.`bcode` = b.`xcode`
 
 ## 12、BulkCopy Batch Update
 
-| v3.2.693 | method | desc |
+| package name | method | desc (v3.2.693) |
+| -- | -- | -- |
 | FreeSql.Provider.SqlServer | ExecuteSqlBulkCopy | |
 | FreeSql.Provider.MySqlConnector | ExecuteMySqlBulkCopy | |
 | FreeSql.Provider.Oracle | ExecuteOracleBulkCopy | |
