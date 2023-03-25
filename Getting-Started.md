@@ -41,6 +41,8 @@ Install-Package FreeSql.Provider.Sqlite
 
 ## Declaring
 
+> Note: IFreeSql should be declared as a singleton in the project, not created every time it is used.
+
 - .NET Core Singleton
 Startup.cs
 ```csharp
