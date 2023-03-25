@@ -91,7 +91,7 @@ FreeSql adapts to the use of parameterization and non-parameterization of each d
 | FreeSql.Provider.PostgreSQL | ExecutePgCopy | |
 | FreeSql.Provider.KingbaseES | ExecuteKdbCopy | 人大金仓 |
 
-### bulk insert test reference (52 fields)
+bulk insert test reference (52 fields)
 
 |  | 18W | 1W | 5K | 2K | 1K | 500 | 100 | 50 | 
 | -- | -- | -- | -- | -- | -- | -- | -- | -- |
@@ -104,7 +104,7 @@ FreeSql adapts to the use of parameterization and non-parameterization of each d
 
 > Explanation of 8W: insert 180000 rows of records, and the number in the table is the execution time (unit: ms)
 
-### bulk insert test reference (10 fields)
+bulk insert test reference (10 fields)
 
 | | 18W | 1W | 5K | 2K | 1K | 500 | 100 | 50 | 
 | -- | -- | -- | -- | -- | -- | -- | -- | -- |
