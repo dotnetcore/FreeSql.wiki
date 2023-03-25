@@ -41,44 +41,32 @@ Install-Package FreeSql.Provider.Sqlite
 
 ## Declaring
 
-```csharp
-IFreeSql fsql = new FreeSql.FreeSqlBuilder()
-    .UseConnectionString(FreeSql.DataType.Sqlite, @"Data Source=db1.db")
-     //Automatically synchronize the entity structure to the database.
-     //FreeSql will not scan the assembly, and will generate a table if and only when the CRUD instruction is executed.
-    .UseAutoSyncStructure(true) 
-     //Be sure to define as singleton mode
-    .Build(); 
-    
-//Note: IFreeSql should be declared as a singleton in the project, not created every time it is used.
-```
-
 - .NET Core Singleton
 Startup.cs
 ```csharp
-public void ConfigureServices(IServiceCollection services)
+services.AddSingleton<IFreeSql>(r =>
 {
     IFreeSql fsql = new FreeSql.FreeSqlBuilder()
-    .UseConnectionString(FreeSql.DataType.Sqlite, @"Data Source=db1.db")
-    //Automatically synchronize the entity structure to the database.
-    //FreeSql will not scan the assembly, and will generate a table if and only when the CRUD instruction is executed.
-    .UseAutoSyncStructure(true)
-    .Build();
-    services.AddSingleton<IFreeSql>(fsql);
-}
+        .UseConnectionString(FreeSql.DataType.Sqlite, @"Data Source=db1.db")
+        //Automatically synchronize the entity structure to the database.
+        //FreeSql will not scan the assembly, and will generate a table if and only when the CRUD instruction is executed.
+        .UseAutoSyncStructure(true)
+        .Build();
+    return fsql;
+});
 ```
 - [.NET Core injects multiple FreeSql instances](https://github.com/dotnetcore/FreeSql/issues/44)
 - .NET Framework Singleton
 ```csharp
 public class DB
 {
-   static Lazy<IFreeSql>sqliteLazy = new Lazy<IFreeSql>(() => new FreeSql.FreeSqlBuilder()
-        .UseConnectionString(FreeSql.DataType.Sqlite, @"Data Source=db1.db")
-        //Automatically synchronize the entity structure to the database.
-        //FreeSql will not scan the assembly, and will generate a table if and only when the CRUD instruction is executed.
-        .UseAutoSyncStructure(true)
-        .Build());
-
+    static Lazy<IFreeSql> sqliteLazy = new Lazy<IFreeSql>(() => {
+        var fsql = new FreeSql.FreeSqlBuilder()
+            .UseConnectionString(FreeSql.DataType.Sqlite, @"Data Source=db1.db")
+            .UseAutoSyncStructure(true)
+            .Build();
+        return fsql;
+    });
     public static IFreeSql Sqlite => sqliteLazy.Value;
 }
 ```
