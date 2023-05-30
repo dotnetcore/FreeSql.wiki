@@ -17,6 +17,7 @@
 fsql.InsertOrUpdate<T>()
   .SetSource(items) //Data to be processed
   //.IfExistsDoNothing() //If the data exists, do nothing (that means, insert the data if and only if the data does not exist)
+  //.UpdateSet((a, b) => a.Count == b.Count + 10) v3.2.697+
   .ExecuteAffrows();
 
 //or..
