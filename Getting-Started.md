@@ -147,6 +147,7 @@ fsql.Delete<Blog>()
 | Methods | Return | Description |
 | -- | -- | -- |
 | UseConnectionString | this | Connection string |
+| UseAdoConnectionPool | this | set up Ado connection pool |
 | UseSlave | this | Set up the slave database, support multipleslace databases. |
 | UseSlaveWeight | this | Set up the slave database weight. |
 | UseConnectionFactory | this | Set up a custom database connection object (abandon the built-in object connection pool technology) |
