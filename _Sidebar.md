@@ -16,7 +16,7 @@
     * [多表](%e5%a4%9a%e8%a1%a8%e6%9f%a5%e8%af%a2) [Multi Tables](Query-from-Multi-Tables)
     * [分组聚合](%e5%88%86%e7%bb%84%e8%81%9a%e5%90%88%e6%9f%a5%e8%af%a2) [Group Aggregation](Group-Aggregation-Query)
     * [嵌套查询](%e5%b5%8c%e5%a5%97%e6%9f%a5%e8%af%a2) [Nested Query](Nested-Query) ✨
-    * [联合查询](%e5%b5%8c%e5%a5%97%e6%9f%a5%e8%af%a2) [Union Query](%e5%b5%8c%e5%a5%97%e6%9f%a5%e8%af%a2)
+    * [联合查询](%E8%81%94%E5%90%88%E6%9F%A5%E8%AF%A2)
     * [返回数据](%e8%bf%94%e5%9b%9e%e6%95%b0%e6%8d%ae) [Return Data](Return-Data) ✨
     * [延时加载](%e5%bb%b6%e6%97%b6%e5%8a%a0%e8%bd%bd) [Lazy Loading](Lazy-Loading)
     * [贪婪加载](%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd) [Greed Loading](Greed-Loading) ✨
