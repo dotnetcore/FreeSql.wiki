@@ -84,6 +84,7 @@ The `ISelect.WhereDynamicFilter` method implements dynamic filter conditions (in
 - Range: Range query
 - DateRange: date range, with special processing value\[1\] + 1
 - Any/NotAny: Does it match any item in `value` (to put it bluntly, `SQL IN`)
+- Custom：[custom parser](https://github.com/dotnetcore/FreeSql/discussions/1550)
 
 ```csharp
 DynamicFilterInfo dyfilter = JsonConvert.DeserializeObject<DynamicFilterInfo>(@"
