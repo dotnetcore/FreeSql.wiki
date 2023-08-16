@@ -158,6 +158,14 @@ fsql.Update<Topic>()
 
 > After the specified `Set` column is updated, `SetSource` will become invalid
 
+> SetSource defaults to relying on the IsPrimary attribute of the entity, and temporary primary keys can use SetSource (items, a=>a. Code)
+
+> Oracle CASE when N '' character set mismatch,
+
+- Reason: Inconsistency between entity primary key Column DbType and table type,
+
+- Solution: [Column (DbType = "varchar2", StingLength = 255)]
+
 ## 4. Custom SQL
 
 ```csharp
