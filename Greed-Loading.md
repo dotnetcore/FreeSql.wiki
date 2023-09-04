@@ -1,8 +1,8 @@
 [中文](%e8%b4%aa%e5%a9%aa%e5%8a%a0%e8%bd%bd) | **English**
 
-## Navigation Properties - ManyToOne
+## Navigation Properties - ManyToOne/OneToOne
 
-ManyToOne navigation properties are loaded by `ToList(includeNestedMembers: false)`, parameter description:
+ManyToOne/OneToOne navigation properties are loaded by `ToList(includeNestedMembers: false)`, parameter description:
 
 `false`: Return the navigation data of Level 2 Join (default);
 
