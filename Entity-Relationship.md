@@ -12,7 +12,7 @@ What can navigation attributes do?
 - [《Cascade Deletion》](Cascade-Deletion)
 - [《AggregateRoot Repository》](%E8%81%9A%E5%90%88%E6%A0%B9%EF%BC%88%E5%AE%9E%E9%AA%8C%E5%AE%A4%EF%BC%89)
 
-# Custom Navigation Relationship
+## Custom Navigation Relationship
 
 OneToMany/ManyToMany supported types: ICollection\<T\>、List\<T\>、ObservableCollection\<T\>
 
@@ -58,7 +58,7 @@ fsql.CodeFirst.ConfigEntity<YOUR_ENTITY>(a => a
 
 > Warm-up description: The navigation attribute configuration is loaded because it is necessary to solve the dead cycle reference. When the mutual reference relationship is very complex, it may cause the first use of navigation attributes to fail. The second time is enough. The solution is to warm up all entity classes when the program starts, and execute fsql.Select\<object\>().AsType(entityClass) in a loop;
 
-# Associate with non-primary key
+## Associate with non-primary key
 
 ```csharp
 //OneToMany
@@ -88,7 +88,30 @@ Method signature:
 GetTableRef(string propertyName, bool isThrow);
 ```
 
-# PgArrayToMany
+## OneToOne
+
+```csharp
+class User
+{
+    [Key]
+    public int Id { get; set; }
+    [Navigate(nameof(Id))]
+    public UserExt Ext { get; set; }
+    //...
+}
+class UserExt
+{
+    [Key]
+    public int UserId { get; set; }
+    [Navigate(nameof(UserId))]
+    public User User { get; set; }
+    //...
+}
+```
+
+OneToOne, Require both sides to use the Navigate feature to associate with their own 'primary key'. (Supports cascading save and deletion)
+
+## PgArrayToMany
 
 ```csharp
 class User
