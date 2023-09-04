@@ -4,7 +4,7 @@ FreeSql provides OneToMany, ManyToOne, ManyToMany, OneToOne, Parent, [PgArrayToM
 
 What can navigation attributes do?
 
-- [《Multi Tables》](Query-from-Multi-Tables) Where(a => a.Parent.Parent.Name == "xx")
+- [《Multi Tables》](Query-from-Multi-Tables) Where(a => a.Parent.Parent.Name == "xx") Where(a => a.Childs.Any(b => b.title == "xxx"))
 - [《Greed Loading》](Greed-Loading) Include/IncludeMany
 - [《Lazy Loading》](Lazy-Loading)
 - [《Parent-Child Relp》](Parent-Child-Relationship-Query)
