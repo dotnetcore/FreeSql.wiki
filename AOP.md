@@ -89,7 +89,7 @@ FreeSql 自带迁移功能，那么迁移的 SQL 语句长啥样，你可能会�
 
 fsql.Aop.SyncStructureBefore、fsql.Aop.SyncStructureAfter 这两个事件将排上用场。
 
-## ConfigEntityProperty
+## ConfigEntity
 
 ### 统一设置架构
 
