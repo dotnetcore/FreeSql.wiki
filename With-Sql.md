@@ -5,30 +5,24 @@
 Define entity class:
 
 ```csharp
-    public class TestClass
-    {
-        [Column(Name = "ID", IsPrimary = true)]
-        public string No { get; set; }
-        public int? Age { get; set; }
-        public string Name { get; set; }
-        [Column(Name = "BIRTH_DAY")]
-        public DateTime? Birthday { get; set; }
-        public decimal Point { get; set; }
-        public Sex? Sex { get; set; }
-    }
-    public enum Sex
-    {
-        Boy,
-        Girl
-    }
-    public class TestClssDto
-    {
-        public string ID { get; set; }
-
-        public int? Age { get; set; }
-
-        public DateTime? Birthday { get; set; }
-    }
+public class TestClass
+{
+    [Column(Name = "ID", IsPrimary = true)]
+    public string No { get; set; }
+    public int? Age { get; set; }
+    public string Name { get; set; }
+    [Column(Name = "BIRTH_DAY")]
+    public DateTime? Birthday { get; set; }
+    public decimal Point { get; set; }
+    public Sex? Sex { get; set; }
+}
+public enum Sex { Boy, Girl }
+public class TestClssDto
+{
+    public string ID { get; set; }
+    public int? Age { get; set; }
+    public DateTime? Birthday { get; set; }
+}
 ```
 
 Different query results:
@@ -43,25 +37,30 @@ Different query results:
 
 ```csharp
 DataTable dt1 = _fsql.Select<object>()
-    .WithSql("select * from TestClass ")
-    .ToDataTable("ID,Age");
+    .WithSql("select * from TestClass")
+    .Where(...)
+    .ToDataTable("ID, Age");
 ```
 
 ```sql
-SELECT ID,Age 
-    FROM(select * from TestClass  ) a
+SELECT ID, Age
+FROM ( select * from TestClass ) a
+WHERE ...
 ```
 
 ### Return to DataTable with all columns
 
 ```csharp
 DataTable dt2 = _fsql.Select<object>()
-    .WithSql("select * from TestClass ")
+    .WithSql("select * from TestClass")
+    .Where(...)
     .ToDataTable("*");
 ```
+
 ```sql
-SELECT * 
-FROM ( select * from TestClass  ) a
+SELECT *
+FROM ( select * from TestClass ) a
+WHERE ...
 ```
 
 ### Return List\<Tuple\> (i.e. List\<(string, string)\>)
@@ -69,13 +68,15 @@ FROM ( select * from TestClass  ) a
 ```csharp
 List<(string,string)> list1 = _fsql
     .Select<object>()
-    .WithSql("select * from TestClass ")
-    .ToList<(string, string)>("ID,Age");
+    .WithSql("select * from TestClass")
+    .Where(...)
+    .ToList<(string, string)>("ID, Age");
 ```
 
 ```sql
 SELECT ID, Age
-    FROM(select * from TestClass  ) a
+FROM ( select * from TestClass ) a
+WHERE ...
 ```
 
 ### Return List\<object\>
@@ -83,28 +84,32 @@ SELECT ID, Age
 ```csharp
 var list2 = _fsql.Select<object>()
     .WithSql("select * from TestClass ")
+    .Where(...)
     .ToList<object>("*");
 ```
+
 ```sql
 SELECT *
-    FROM(select * from TestClass  ) a
+FROM ( select * from TestClass ) a
+WHERE ...
 ```
 
 ### Return List\<object\> and support paging
 
 ```csharp
-  var list3 = _fsql.Select<object>()
+var list3 = _fsql.Select<object>()
     .WithSql("select * from TestClass ")
     .WhereIf(true, "1=1")
     .Page(1, 10).OrderBy("ID DESC")
     .ToList<object>("ID,Age");
 ```
+
 ```sql
 SELECT ID, Age
-    FROM(select * from TestClass  ) a
-    WHERE(1 = 1)
-    ORDER BY ID DESC
-    limit 0,10
+FROM ( select * from TestClass ) a
+WHERE (1 = 1)
+ORDER BY ID DESC
+limit 0,10
 ```
 
 ### Return List\<TestClassDto\> and support paging
@@ -119,15 +124,14 @@ var list4 = _fsql.Select<object>()
 ```
 
 ```sql
-SELECT ID, Age,BIRTH_DAY as Birthday
-    FROM(select * from TestClass  ) a
-    WHERE(1 = 1)
-    ORDER BY ID DESC
-    limit 0,10
+SELECT ID,Age,BIRTH_DAY as Birthday
+FROM ( select * from TestClass ) a
+WHERE (1 = 1)
+ORDER BY ID DESC
+limit 0,10
 ```
 
-
-## WithSql+ ToSQL = Union ALL
+## WithSql + ToSQL = Union ALL
 
 > v3.2.666 [UnionAll Query](%E8%81%94%E5%90%88%E6%9F%A5%E8%AF%A2)
 
