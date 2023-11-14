@@ -38,6 +38,8 @@ List<Topic> t4 = fsql.Select<Topic>().LeftJoin(a => a.Type.Id == a.TypeId).ToLis
 
 > At this time, the common field of `Topic` and the `Type` field of navigation property will be queried
 
+more：[Greed Loading](Greed-Loading)
+
 ## Return the Specify Field
 
 ```csharp
