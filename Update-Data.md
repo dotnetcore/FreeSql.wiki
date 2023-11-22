@@ -327,7 +327,7 @@ fsql.Update<T1>().SetSource(list).ExecuteSqlBulkCopy();
 
 ## Reference
 
-- [《Database Transaction》](Database-Transaction)
+- [《Database Transaction》](%e4%ba%8b%e5%8a%a1)
 - [《FreeSql 101, Part 1: Insert Data》](Insert-Data)
 - [《FreeSql 101, Part 2: Delete Data》](Delete-Data)
 - [《FreeSql 101, Part 4: Query Data》](Query-Data)

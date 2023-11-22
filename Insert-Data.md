@@ -208,14 +208,14 @@ fsql.Insert<Topic>().MySqlIgnoreInto().AppendData(items).ExecuteAffrows();
 
 ## Reference
 
-- [《Database Transaction》](Database-Transaction)
+- [《Database Transaction》](%e4%ba%8b%e5%8a%a1)
 - [《FreeSql 101, Part 2: Delete Data》](Delete-Data)
 - [《FreeSql 101, Part 3: Update Data》](Update-Data)
 - [《FreeSql 101, Part 4: Query Data》](Query-Data)
 - [《Repository Layer》](Repository-Layer)
 - [《Filters and Global Filters》](Filters-and-Global-Filters)
-- [《Sharding Tables and Database》](Sharding-Tables-and-Database)
-- [《Tenant》](Tenant)
+- [《Sharding Tables and Database》](%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
+- [《Tenant》](%e7%a7%9f%e6%88%b7)
 
 ## API
 

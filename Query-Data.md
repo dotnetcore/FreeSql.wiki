@@ -12,11 +12,11 @@ FreeSql has made great efforts in querying data, especially the functions such a
 - [《Filters and Global Filters》](Filters-and-Global-Filters)
 - [《FreeSql Optimization: Lazy Loading》](Lazy-Loading)
 - [《FreeSql Optimization: Greed Loading》](Greed-Loading)
-- [《Expression Function》](Expression-Function)
-- [《Using Read/Write Separation》](Using-Read-Write-Separation)
+- [《Expression Function》](%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0)
+- [《Using Read/Write Separation》](%e8%af%bb%e5%86%99%e5%88%86%e7%a6%bb)
 - [《Performance》](Performance)
-- [《Sharding Tables and Database》](Sharding-Tables-and-Database)
-- [《Tenant》](Tenant)
+- [《Sharding Tables and Database》](%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
+- [《Tenant》](%e7%a7%9f%e6%88%b7)
 
 ## SqlServer WithLock/WithIndex
 
@@ -135,14 +135,14 @@ fsql.Select<Region>().WhereDynamicFilter(dyfilter).ToList();
 | 【Where】 |
 | Where | \<this\> | Lambda | Supports multi-table query expressions, multiple use is equivalent to `AND`. |
 | WhereIf | \<this\> | bool, Lambda | Support multi-table query expression |
-| Where | \<this\> | string, parms | Native Sql syntax conditions, `Where("id = @id", new {id = 1 })` Note that the prefix `@` will be [determined according to the specific database](ActiveX-Data-Objects#parameterization) |
-| WhereIf | \<this\> | bool, string, parms | Native Sql syntax conditions, `WhereIf(true, "id = @id", new {id = 1 })` Note that the prefix `@` will be [determined according to the specific database](ActiveX-Data-Objects#parameterization)|
+| Where | \<this\> | string, parms | Native Sql syntax conditions, `Where("id = @id", new {id = 1 })` Note that the prefix `@` will be [determined according to the specific database](ADO#parameterization) |
+| WhereIf | \<this\> | bool, string, parms | Native Sql syntax conditions, `WhereIf(true, "id = @id", new {id = 1 })` Note that the prefix `@` will be [determined according to the specific database](ADO#parameterization)|
 | WhereCascade | \<this\> | Lambda | When querying multiple tables, add conditions to each table. |
 | WhereDynamicFilter | \<this\> | DynamicFilterInfo | Dynamic filter conditions (interact with the front end) |
 | 【Group】 |
 | GroupBy | \<this\> | Lambda | Group by selected column, `GroupBy(a => a.Name)` | `GroupBy(a => new{a.Name,a.Time})` |
-| GroupBy | \<this\> | string, parms | Group by native sql syntax `GroupBy("concat(name, @cc)", new { cc = 1 })`. Note that the prefix `@` will be [determined according to the specific database](ActiveX-Data-Objects#parameterization)|
-| Having | \<this\> | string, parms | Filter by aggregation conditions of native sql syntax `Having("count(name) = @cc", new { cc = 1 })`. Note that the prefix `@` will be [determined according to the specific database](ActiveX-Data-Objects#parameterization) |
+| GroupBy | \<this\> | string, parms | Group by native sql syntax `GroupBy("concat(name, @cc)", new { cc = 1 })`. Note that the prefix `@` will be [determined according to the specific database](ADO#parameterization)|
+| Having | \<this\> | string, parms | Filter by aggregation conditions of native sql syntax `Having("count(name) = @cc", new { cc = 1 })`. Note that the prefix `@` will be [determined according to the specific database](ADO#parameterization) |
 | Distinct | \<this\> |  | `.Distinct().ToList(x => x.GroupName)` is to perform `DISTINCT` for the specified field. |
 | 【Order】 |
 | OrderBy | \<this\> | Lambda | Sort by column, `OrderBy(a => a.Time)`, can be used multiple times |

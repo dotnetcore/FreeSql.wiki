@@ -121,10 +121,10 @@ int Delete(Expression<Func<TEntity, bool>> predicate);
 
 ## Reference
 
-- [《Tenant》](Tenant)
-- [《Using Read/Write Separation》](Using-Read-Write-Separation)
-- [《Sharding Tables and Database》](Sharding-Tables-and-Database)
+- [《Tenant》](%e7%a7%9f%e6%88%b7)
+- [《Using Read/Write Separation》](%e8%af%bb%e5%86%99%e5%88%86%e7%a6%bb)
+- [《Sharding Tables and Database》](%e5%88%86%e8%a1%a8%e5%88%86%e5%ba%93)
 - [《Repository Layer》](Repository-Layer)
 - [《Filters and Global Filters》](Filters-and-Global-Filters)
-- [《AOP》](Aspect-Oriented-Programming)
+- [《AOP》](AOP)
 - [《DbContext》](Batabase-Context)

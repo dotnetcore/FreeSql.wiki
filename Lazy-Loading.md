@@ -129,4 +129,4 @@ If you want to use data in a loop, use [Greed Loading](Greed-Loading), otherwise
 - [《Filters and Global Filters》](Filters-and-Global-Filters)
 - [《FreeSql Optimization: Lazy Loading》](Lazy-Loading)
 - [《FreeSql Optimization: Greed Loading》](Greed-Loading)
-- [《Expression Function》](Expression-Function)
+- [《Expression Function》](%e8%a1%a8%e8%be%be%e5%bc%8f%e5%87%bd%e6%95%b0)

@@ -180,12 +180,12 @@ public class UserExt
 
 ## Reference
 
-- [《Database Transaction》](Database-Transaction)
+- [《Database Transaction》](%e4%ba%8b%e5%8a%a1)
 - [《FreeSql 101, Part 1: Insert Data》](Insert-Data)
 - [《FreeSql 101, Part 3: Update Data》](Update-Data)
 - [《FreeSql 101, Part 4: Query Data》](Query-Data)
 - [《Repository Layer》](Repository-Layer)
-- [《Tenant》](Tenant)
+- [《Tenant》](%e7%a7%9f%e6%88%b7)
 
 ## API
 
