@@ -61,6 +61,8 @@ FreeSql supports basic CURD. In addition, it also supports creating models based
 
 #### WeChat
 
+![wechat_qrcode](https://github.com/dotnetcore/FreeSql/assets/18613266/d2258f87-5a39-4a03-b7f7-9a7d7d5fca24)
+
 Welcome to follow on Wechat **dotNET搬砖队**, we will share information about .NET Core and FreeSql. 
 
-![分享.NET Core+FreeSql相关技术](https://pic.downk.cc/item/5f80867d1cd1bbb86bc67041.jpg)
+
