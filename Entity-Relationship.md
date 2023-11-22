@@ -184,8 +184,8 @@ class UserRole
 
 ## Reference
 
-- [《CodeFirst Mode, Part 1: Entity Attributes》](Entity-Attributes)
-- [《CodeFirst Mode, Part 2: FluentApi》](FluentApi-Mode)
+- [《CodeFirst Mode, Part 1: Entity Attributes》](%E5%AE%9E%E4%BD%93%E7%89%B9%E6%80%A7)
+- [《CodeFirst Mode, Part 2: FluentApi》](FluentApi)
 - [《CodeFirst Mode, Part 3: Custom Attributes》](Custom-Attributes)
 - [《CodeFirst Mode, Part 4: Type Mapping》](Type-Mapping)
 - [《Import Entity Configuration from Database》](Import-Entity-Configuration-from-Database)
