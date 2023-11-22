@@ -41,7 +41,7 @@ FreeSql supports basic CURD. In addition, it also supports creating models based
     - 🚧 [《CodeFirst Mode, Part 1: Entity Attributes》](%E5%AE%9E%E4%BD%93%E7%89%B9%E6%80%A7)
     - 🚧 [《CodeFirst Mode, Part 2: FluentApi》](FluentApi)
     - 🚧 [《CodeFirst Mode, Part 3: Custom Attributes》](%e8%87%aa%e5%ae%9a%e4%b9%89%e7%89%b9%e6%80%a7)
-    - 🚧 [《CodeFirst Mode, Part 4: Type Mapping》](Type-Mapping)
+    - 🚧 [《CodeFirst Mode, Part 4: Type Mapping》](%e7%b1%bb%e5%9e%8b%e6%98%a0%e5%b0%84)
     - 🚧 [《CodeFirst Mode, Part 5: Migration Structure》](Migration-Structure)
 - 🚧 [《Introduction to DbFirst Mode》](DbFirst)
 
