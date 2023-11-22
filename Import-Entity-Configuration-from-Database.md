@@ -18,7 +18,7 @@ Database configuration> Entity Attribute> FluentApi> Aop (custom entity attribut
 
 ## Reference
 
-- [《Introduction to Codefirst Mode》](CodeFirst-Mode)
+- [《Introduction to Codefirst Mode》](CodeFirst)
 - [《CodeFirst Mode, Part 1: Entity Attributes》](Entity-Attributes)
 - [《CodeFirst Mode, Part 2: FluentApi》](FluentApi-Mode)
 - [《CodeFirst Mode, Part 3: Custom Attributes》](Custom-Attributes)

@@ -10,7 +10,7 @@ QQ Groups：4336577(full)、8578575(full)、52508226(full)
 
 FreeSql uses a model to perform data access. The model is represented by an entity class to represent a database table or view for querying and saving data.
 
-The entity model can be generated from an existing database, and FreeSql provides the `IDbFirst` interface to [generate the entity model](DbFirst-Mode).
+The entity model can be generated from an existing database, and FreeSql provides the `IDbFirst` interface to [generate the entity model](DbFirst).
 
 Or you can create the model manually, and then create or modify the database based on the model. FreeSql provides an API for the `ICodeFirst` synchronization structure (it can even be synchronized automatically during the development phase). 
 
@@ -97,7 +97,7 @@ fsql.GlobalFilter; //Gloabl Filter Object
 
 ## Migration
 
-When the program is running, `FreeSql` will check the `AutoSyncStructure` parameter, and use this condition to determine whether to compare the changes between the entity and the database structure to achieve the purpose of automatic migration. For more information, please refer to the [CodeFirst Documentation](CodeFirst-Mode).
+When the program is running, `FreeSql` will check the `AutoSyncStructure` parameter, and use this condition to determine whether to compare the changes between the entity and the database structure to achieve the purpose of automatic migration. For more information, please refer to the [CodeFirst Documentation](CodeFirst).
 
 > Note: Use this feature in a production environment with **caution**.
 

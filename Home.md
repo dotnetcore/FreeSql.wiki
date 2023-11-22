@@ -25,7 +25,7 @@ QQ Groups：4336577(full)、8578575(full)、52508226(full)
 
 ## Guide
 
-FreeSql supports basic CURD. In addition, it also supports creating models based on existing databases ([DbFirst](DbFirst-Mode)), and supports creating databases based on models ([CodeFirst](CodeFirst-Mode)).
+FreeSql supports basic CURD. In addition, it also supports creating models based on existing databases ([DbFirst](DbFirst)), and supports creating databases based on models ([CodeFirst](CodeFirst)).
 
 #### Getting Started
 
@@ -37,13 +37,13 @@ FreeSql supports basic CURD. In addition, it also supports creating models based
 
 #### Deep Learning
 
-- 🚧 [《Introduction to Codefirst Mode》](CodeFirst-Mode)
+- 🚧 [《Introduction to Codefirst Mode》](CodeFirst)
     - 🚧 [《CodeFirst Mode, Part 1: Entity Attributes》](Entity-Attributes)
     - 🚧 [《CodeFirst Mode, Part 2: FluentApi》](FluentApi-Mode)
     - 🚧 [《CodeFirst Mode, Part 3: Custom Attributes》](Custom-Attributes)
     - 🚧 [《CodeFirst Mode, Part 4: Type Mapping》](Type-Mapping)
     - 🚧 [《CodeFirst Mode, Part 5: Migration Structure》](Migration-Structure)
-- 🚧 [《Introduction to DbFirst Mode》](DbFirst-Mode)
+- 🚧 [《Introduction to DbFirst Mode》](DbFirst)
 
 #### Advanced
 
