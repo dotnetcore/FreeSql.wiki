@@ -225,6 +225,7 @@ fsql.Insert<Topic>().MySqlIgnoreInto().AppendData(items).ExecuteAffrows();
 | InsertIdentity | \<this\> | None | Specify the insert auto-increment column |
 | InsertColumns | \<this\> | Lambda | Specify the inserted columns |
 | IgnoreColumns | \<this\> | Lambda | Specify the ignored columns |
+| IgnoreInsertValueSql | \<this\> | Lambda | Specify the ignored InsertValueSql columns |
 | CommandTimeout | \<this\> | int | Command timeout setting (seconds) |
 | WithTransaction | \<this\> | DbTransaction | Set transaction object |
 | WithConnection | \<this\> | DbConnection | Set the connection object |
