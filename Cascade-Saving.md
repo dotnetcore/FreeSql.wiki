@@ -1,6 +1,6 @@
 [中文](%e8%81%94%e7%ba%a7%e4%bf%9d%e5%ad%98) | **English**
 
-In practice, it has been found that N-to-1 is not suitable for cascading saving, for example: when saving the Topic, do you also save the Category information? The function of saving from bottom to top is too uncontrollable. Therefore, the following will only discuss OneToOne/OneToMany/ManyToMany cascading saves.
+In practice, it has been found that N-to-1 is not suitable for cascading saving, for example: when saving the Topic, do you also save the Type information? The function of saving from bottom to top is too uncontrollable. Therefore, the following will only discuss OneToOne/OneToMany/ManyToMany cascading saves.
 
 ## Savemany save manually
 
@@ -32,6 +32,8 @@ For example:
 -Intermediate table SongTag
 
 ## EnableCascadeSave warehouse cascade save
+
+>This function was implemented earlier and can be used to learn about the latest [AggregateRoot](%E8%81%9A%E5%90%88%E6%A0%B9%EF%BC%88%E5%AE%9E%E9%AA%8C%E5%AE%A4%EF%BC%89) level linkage system
 
 Dbcontext / repository EnableCascadeSave can realize recursive tracing and save the OneToOne/OneToMany/ManyToMany navigation attributes when saving objects. This document describes the mechanism to prevent misuse.
 
