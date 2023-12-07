@@ -61,6 +61,8 @@ var repo = fsql.GetRepository<T>();
 repo.InsertOrUpdate(YOUR_ENTITY);
 ```
 
+State management is a data replica that is automatically generated during queries. Only when using DbContext/Repository queries can state management be implemented.
+
 If there is data in the internal state management, then update it.
 
 If there is no data in the internal state management, query the database to determine whether it exists.
