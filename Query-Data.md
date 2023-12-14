@@ -107,7 +107,7 @@ fsql.Select<Region>().WhereDynamicFilter(dyfilter).ToList();
 //WHERE id = 1 AND (id = 2 OR id = 3)
 ```
 
-> Dynamic tablename：ISelect.AsTable((t, old) => $"{old}_201903")>
+> Dynamic tablename：ISelect.AsTable((t, old) => $"{old}_201903")
 > Dynamic sorting：ISelect.OrderByPropertyName("Parent.Code")
 > Dynamic return data：ISelect.ToDataTableByPropertyName(new string[] { "Parent.Code", "Id" })
 > Dynamic include：ISelect.IncludeByPropertyName("Parent.Parent").IncludeByPropertyName("Parent.Childs")
