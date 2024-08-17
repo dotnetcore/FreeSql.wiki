@@ -17,13 +17,15 @@ dotnet add package FreeSql.Provider.MySqlConnector
 | Package Name | Version | Description | NuGet|
 |--------------|  ------- | --- | ------  |
 | [FreeSql.Repository](Repository) | NETStandard2.0、net45、net40 | Common Repository + UoW |**[![NuGet](https://buildstats.info/nuget/FreeSql.Repository)](https://www.nuget.org/packages/FreeSql.Repository)** |
-| [FreeSql.DbContext](DbContext) | NETStandard2.0、net45、net40 | EfCore Style Implementation |**[![NuGet](https://buildstats.info/nuget/FreeSql.DbContext)](https://www.nuget.org/packages/FreeSql.DbContext)** |
 | FreeSql.Provider.MySql | NETStandard2.0、net45、net40 | Based on MySql.Data (Oracle official) |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.MySql)](https://www.nuget.org/packages/FreeSql.Provider.MySql)** |
 | FreeSql.Provider.MySqlConnector | NETStandard2.0、net45 | Based on MySqlConnector |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.MySqlConnector)](https://www.nuget.org/packages/FreeSql.Provider.MySqlConnector)** |
 | FreeSql.Provider.PostgreSQL | NETStandard2.0、net45 | Based on PostgreSQL 9.5+ |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.PostgreSQL)](https://www.nuget.org/packages/FreeSql.Provider.PostgreSQL)** |
 | FreeSql.Provider.SqlServer | NETStandard2.0、net45、net40 | Support SqlServer 2005+, based on Microsoft.Data.SqlClient |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.SqlServer)](https://www.nuget.org/packages/FreeSql.Provider.SqlServer)** |
 | FreeSql.Provider.SqlServerForSystem | NETStandard2.0、net45、net40 | Support SqlServer 2005+, based on Microsoft.Data.SqlClient |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.SqlServerForSystem)](https://www.nuget.org/packages/FreeSql.Provider.SqlServerForSystem)** |
 | FreeSql.Provider.Sqlite | NETStandard2.0、net45、net40 | |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.Sqlite)](https://www.nuget.org/packages/FreeSql.Provider.Sqlite)** |
+| FreeSql.Provider.Duckdb | NETStandard2.0 | Based on DuckDB.NET.Data.Full |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.Duckdb)](https://www.nuget.org/packages/FreeSql.Provider.Duckdb)** |
+| FreeSql.Provider.ClickHouse | NETStandard2.1 | Based on ClickHouse.Client |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.ClickHouse)](https://www.nuget.org/packages/FreeSql.Provider.ClickHouse)** |
+| FreeSql.Provider.QuestDb | NETStandard2.0 | Based on Npgsql 和 RestApi |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.QuestDb)](https://www.nuget.org/packages/FreeSql.Provider.QuestDb)** |
 | FreeSql.Provider.Oracle | NETStandard2.0、net45、net40 |Oracle.ManagedDataAccess.Core |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.Oracle)](https://www.nuget.org/packages/FreeSql.Provider.Oracle)** |
 | FreeSql.Provider.OracleOledb | NETStandard2.0、net45、net40 | Based on OLEDB. US7ASCII Chinese garbled code problem |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.OracleOledb)](https://www.nuget.org/packages/FreeSql.Provider.OracleOledb)** |
 | FreeSql.Provider.Firebird | NETStandard2.0、net452 | FirebirdSql.Data.FirebirdClient|**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.Firebird)](https://www.nuget.org/packages/FreeSql.Provider.Firebird)** |
@@ -32,7 +34,7 @@ dotnet add package FreeSql.Provider.MySqlConnector
 | FreeSql.Provider.ShenTong | NETStandard2.0、net45、net40 | Based on ShenTong Database |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.ShenTong)](https://www.nuget.org/packages/FreeSql.Provider.ShenTong)** |
 | FreeSql.Provider.KingbaseES | NETStandard2.0、net461 | Based on KingbaseEs V008R003 |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.KingbaseES)](https://www.nuget.org/packages/FreeSql.Provider.KingbaseES)** |
 | FreeSql.Provider.GBase | NETStandard2.0、net461 | Based on GBase |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.GBase)](https://www.nuget.org/packages/FreeSql.Provider.GBase)** |
-| FreeSql.Provider.Xugu | NETStandard2.0、net461 | 基于 虚谷数据库 |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.Xugu)](https://www.nuget.org/packages/FreeSql.Provider.Xugu)** |
+| FreeSql.Provider.Xugu | NETStandard2.0、net461 | Based on Xugu |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.Xugu)](https://www.nuget.org/packages/FreeSql.Provider.Xugu)** |
 | [FreeSql.Provider.Odbc](https://github.com/2881099/FreeSql/tree/master/Providers/FreeSql.Provider.Odbc) | NETStandard2.0、net45、net40 | Based on ODBC |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.Odbc)](https://www.nuget.org/packages/FreeSql.Provider.Odbc)** |
 | [FreeSql.Provider.Custom](https://github.com/2881099/FreeSql/tree/master/Providers/FreeSql.Provider.Custom) | NETStandard2.0、net45、net40 | Custom database provider |**[![NuGet](https://buildstats.info/nuget/FreeSql.Provider.Custom)](https://www.nuget.org/packages/FreeSql.Provider.Custom)** |
 | FreeSql.Extensions.LazyLoading | NETStandard2.0、net45、net40 | Lazy loading extensions |**[![NuGet](https://buildstats.info/nuget/FreeSql.Extensions.LazyLoading )](https://www.nuget.org/packages/FreeSql.Extensions.LazyLoading )** |
