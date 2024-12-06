@@ -257,7 +257,7 @@ class RepositoryCloud<T> : BaseRepository<T, int> where T : class
 {
     public RepositoryCloud(UnitOfWorkManagerCloud uomw) : this(DbEnum.db1, uomw) { } //DI
     public RepositoryCloud(DbEnum db, UnitOfWorkManagerCloud uomw) : this(uomw.GetUnitOfWorkManager(db.ToString())) { }
-    RepositoryCloud(UnitOfWorkManager uomw) : base(uomw.Orm, uomw)
+    RepositoryCloud(UnitOfWorkManager uomw) : base(uomw.Orm)
     {
         uomw.Binding(this);
     }
