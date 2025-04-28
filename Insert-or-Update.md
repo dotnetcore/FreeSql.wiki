@@ -209,6 +209,8 @@ When a column that does not exist in the `insert` part, it will be set as a cons
 
 The usage method is roughly the same as that of MySql's `OnDuplicateKeyUpdate`.
 
+> fsql.InsertOrUpdate MERGE INTO： "(fsql as IPostgreSQLProviderOptions).UseMergeInto = true"
+
 ```csharp
 class TestOnConflictDoUpdateInfo {
     [Column(IsIdentity = true)]
