@@ -35,6 +35,40 @@ using (var uow = fsql.CreateUnitOfWork())
 
 Reference: [Use TransactionalAttribute + UnitOfWorkManager in ASP.NET Core to achieve multiple transaction propagation](DI-UnitOfWorkManager)
 
+## External Transaction
+
+```csharp
+// Scenario: An open Connection and Transaction already exist
+using (var conn = new Microsoft.Data.SqlClient.SqlConnection("..."))
+{
+    conn.Open();
+    using (var tran = conn.BeginTransaction())
+    {
+        // 1. Native/Dapper operation
+        // command.Transaction = tran;
+        // command.ExecuteNonQuery();
+
+        // 2. Bridging to FreeSql
+        // Create an adapter using extension methods, passing in the existing tran
+        using (var uow = fsql.CreateUnitOfWork(tran)) 
+        {
+            // Repositories or Orms obtained under this uow will use the passed-in tran
+            var repo = uow.GetRepository<MyEntity>();
+            repo.Insert(new MyEntity { Name = "FreeSql Insert" });
+            
+            // Or directly use Orm
+            uow.Orm.Insert(new MyEntity { Name = "Direct Orm Insert" }).ExecuteAffrows();
+
+            // The Commit here only triggers FreeSql events, it does not commit the physical transaction
+            uow.Commit(); 
+        }
+
+        // 3. The actual commit is controlled by the outermost layer
+        tran.Commit();
+    }
+}
+```
+
 ## Interface Definition
 
 The `uow.GetOrBeginTransaction()` method can get the transaction object.
