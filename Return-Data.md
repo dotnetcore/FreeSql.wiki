@@ -124,7 +124,7 @@ fsql.Select<Song>().ToList(a => new Dto(a.id) { xxx = a.ext })
 fsql.Select<Song>().ToList(a => new Song(a.id))
 //Case 7: Query id and return List<Song>
 
-fsql.Select<Song>().ToList(a => new Song(a.id) { xxx = a.ext })
+fsql.Select<Song>().ToList(a => new Song(a.id) { ext = a.ext })
 //Case 8: Query id, ext and return List<Song>
 ```
 
